@@ -29,7 +29,13 @@ shares) keep the scorecard verdict, marked as carried. Values the dashboard
 showed from its hard-coded fallback are scored against the run's model
 numbers for the same target, and flagged.
 
+Each claim is scored at its own year (Nov(Y-1)->Nov(Y)) once November of that year is in the
+CES file, and is "Too early" until then. Claims that name a frozen_run (the 2027 forecast) are
+scored against that run, whichever run's row they sit in. The per-run sector table and pattern
+use the latest complete year (or --year).
+
 Usage:
+  python scripts/validation/score_track_record.py            # the standard runs, newest CES pull
   python scripts/validation/score_track_record.py \
       --run baseline-2025-10=data/baselines/2025-10 \
       --run phase2=path/to/run:in_sample
@@ -43,15 +49,24 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "collection"))
 sys.path.insert(0, os.path.join(ROOT, "scripts", "analysis"))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "utils"))
 from collect_bls_refresh_2026 import CES_SUPERSECTORS  # noqa: E402
+import latest_inputs  # noqa: E402
 
-DEFAULT_CES = os.path.join(ROOT, "data", "raw", "bls", "bls_ces_sa_20261215.json")
+DEFAULT_CES = latest_inputs.ces_sa()
 DEFAULT_CLAIMS = os.path.join(ROOT, "data", "track_record", "claims.json")
 DEFAULT_OUT = os.path.join(ROOT, "data", "processed", "track_record.json")
 NATIONAL = "Total Nonfarm"
 TREND_YEARS = (2015, 2019)
 HIT_ABS, HIT_REL, SIGN_FLOOR, PARTIAL_RATIO = 0.5, 0.5, 0.25, 3.0
-SCORER_VERSION = "1.0.0"
+SCORER_VERSION = "1.1.0"
+FIRST_SCORED_YEAR = 2026
+# The runs the published track record shows. Order matters to the website: baseline first.
+DEFAULT_RUNS = [
+    "baseline-2025-10=data/baselines/2025-10",
+    "v2.0.0=data/model_runs/v2.0.0_on_2025-08:in_sample",
+    "data-only-2026-12=data/baselines/2026-12-data-only",
+]
 
 
 # ---------------------------------------------------------------- actuals
@@ -66,6 +81,17 @@ def load_ces(path):
         out[name] = {(int(p["year"]), int(p["period"][1:])): float(p["value"])
                      for p in s["data"] if p["period"].startswith("M") and p["period"] != "M13"}
     return out
+
+
+def latest_month(ces):
+    return max(ces[NATIONAL]) if ces.get(NATIONAL) else None
+
+
+def complete_years(ces, month=11):
+    """Years Y >= FIRST_SCORED_YEAR whose Nov(Y-1)->Nov(Y) window is fully published."""
+    s = ces.get(NATIONAL, {})
+    return [y for y in range(FIRST_SCORED_YEAR, max((k[0] for k in s), default=0) + 1)
+            if (y, month) in s and (y - 1, month) in s]
 
 
 def actuals(ces, year, month=11):
@@ -136,12 +162,18 @@ def low_exposure_sectors():
     return [k for _, k in ranked[: max(1, len(ranked) // 3)]]
 
 
-def score_run(label, run_dir, in_sample, claims, acts, low, year):
+def run_effects(run_dir):
+    """(effects(year) -> {target: pp}, meta) for one run."""
     paths, meta = level_paths(run_dir)
-    if meta["annual_effect_nov"]:
-        effects = {k: meta["annual_effect_nov"].get(k, {}).get(year) for k in paths}
-    else:
-        effects = {k: annual_effect(p, year) for k, p in paths.items()}
+
+    def effects(year):
+        if meta["annual_effect_nov"]:
+            return {k: meta["annual_effect_nov"].get(k, {}).get(year) for k in paths}
+        return {k: annual_effect(p, year) for k, p in paths.items()}
+    return effects, meta
+
+
+def robust_scorer(effects, acts, low):
     low_obs = [acts[s]["gap_pp"] for s in low if s in acts]
     low_mod = [effects[s] for s in low if effects.get(s) is not None]
     base_obs = sum(low_obs) / len(low_obs) if low_obs else None
@@ -152,9 +184,27 @@ def score_run(label, run_dir, in_sample, claims, acts, low, year):
         if None in (m, o, base_obs, base_mod) or target in low:
             return None, None, "Not scoreable"
         return m - base_mod, o - base_obs, verdict(m - base_mod, o - base_obs)
+    return robust
+
+
+_FROZEN = {}
+
+
+def frozen_run(rel):
+    if rel not in _FROZEN:
+        _FROZEN[rel] = run_effects(os.path.join(ROOT, rel))
+    return _FROZEN[rel]
+
+
+def score_run(label, run_dir, in_sample, claims, acts_by_year, low, year):
+    """year: the year for the sector table and pattern (latest complete year)."""
+    own_effects, meta = run_effects(run_dir)
+    acts = acts_by_year.get(year, {})
+    effects = own_effects(year)
+    robust = robust_scorer(effects, acts, low)
 
     targets = []
-    for t in sorted(paths, key=lambda k: (k != NATIONAL, k)):
+    for t in sorted(effects, key=lambda k: (k != NATIONAL, k)):
         m, o = effects[t], acts.get(t, {}).get("gap_pp")
         rm, ro, rv = robust(t)
         targets.append({"target": t, "model_effect_pp": _r(m), "observed_gap_pp": o,
@@ -163,21 +213,31 @@ def score_run(label, run_dir, in_sample, claims, acts, low, year):
 
     scored = []
     for c in claims:
+        cy = c.get("year") or year
         row = {"id": c["id"], "claim": c["claim"], "source": c["source"], "year": c.get("year"),
                "origin": c.get("origin", "scorecard_2026-12"),
                "projected": "; ".join(p["text"] for p in c["published"]),
-               "actual": c["scorecard"]["actual"], "as_of": f"{year}-11",
+               "actual": c["scorecard"]["actual"], "as_of": f"{cy}-11",
                "scorecard_verdict": c["scorecard"]["verdict"]}
+        c_effects = own_effects
+        if c.get("frozen_run"):
+            c_effects, fmeta = frozen_run(c["frozen_run"])
+            row.update(frozen_run=c["frozen_run"], frozen_on=(fmeta["manifest"] or {}).get("run_date"))
         tgt = NATIONAL if c["type"] in ("national", "national_jobs") else c.get("sector")
-        if c.get("year") and c["year"] > year:
+        if cy not in acts_by_year:
             row.update(verdict="Too early", basis="due later")
         elif tgt and c["type"] in ("national", "national_jobs", "sector") and \
                 all(p["provenance"] != "essay_text" for p in c["published"]):
-            m, o = effects.get(tgt), acts.get(tgt, {}).get("gap_pp")
-            rm, ro, rv = robust(tgt)
+            eff, a = c_effects(cy), acts_by_year[cy]
+            m, o = eff.get(tgt), a.get(tgt, {}).get("gap_pp")
+            rm, ro, rv = robust_scorer(eff, a, low)(tgt)
             row.update(target=tgt, model_effect_pp=_r(m), observed_gap_pp=o, verdict=verdict(m, o),
-                       robust_verdict=rv, basis="model run vs trend",
+                       robust_verdict=rv, basis="frozen run vs trend" if c.get("frozen_run") else "model run vs trend",
                        dashboard_fallback=any(p["provenance"] == "dashboard_fallback" for p in c["published"]))
+            if c.get("frozen_run") and o is not None:
+                a_t = a[tgt]
+                row["actual"] = (f"{a_t['growth_pct']:+.1f}% payroll growth vs {a_t['trend_pct']:+.1f}% trend: "
+                                 f"{o:+.2f} pp")
         else:
             row.update(verdict=c["scorecard"]["verdict"], basis="carried from scorecard")
         scored.append(row)
@@ -254,27 +314,38 @@ def _counts(vs):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", action="append", default=[], help="label=dir[:in_sample]")
-    ap.add_argument("--year", type=int, default=2026, help="year to score (Nov->Nov)")
+    ap.add_argument("--year", type=int, help="year for the sector tables (default: latest complete Nov->Nov)")
     ap.add_argument("--ces", default=DEFAULT_CES)
     ap.add_argument("--claims", default=DEFAULT_CLAIMS)
     ap.add_argument("--out", default=DEFAULT_OUT)
     a = ap.parse_args()
     if not a.run:
-        a.run = [f"baseline-2025-10={os.path.join(ROOT, 'data', 'baselines', '2025-10')}"]
+        a.run = list(DEFAULT_RUNS)
 
     claims = json.load(open(a.claims))["claims"]
-    acts = actuals(load_ces(a.ces), a.year)
+    ces = load_ces(a.ces)
+    years = complete_years(ces)
+    if a.year is None:
+        a.year = max(years) if years else FIRST_SCORED_YEAR
+    acts_by_year = {y: actuals(ces, y) for y in sorted(set(years) | {a.year})}
+    acts_by_year = {y: v for y, v in acts_by_year.items() if v}
+    acts = acts_by_year.get(a.year, {})
+    lm = latest_month(ces)
     low = low_exposure_sectors()
     runs = []
     for spec in a.run:
         label, rest = spec.split("=", 1)
         in_sample = rest.endswith(":in_sample")
         run_dir = rest[: -len(":in_sample")] if in_sample else rest
-        runs.append(score_run(label, os.path.abspath(run_dir), in_sample, claims, acts, low, a.year))
+        if not os.path.isabs(run_dir):
+            run_dir = os.path.join(ROOT, run_dir)
+        runs.append(score_run(label, run_dir, in_sample, claims, acts_by_year, low, a.year))
 
     out = {
         "manifest": {"scorer_version": SCORER_VERSION, "run_date": date.today().isoformat(),
-                     "data_vintage": {"ces_sa": os.path.basename(a.ces), "through": f"{a.year}-11"}},
+                     "data_vintage": {"ces_sa": os.path.basename(a.ces),
+                                      "through": f"{lm[0]}-{lm[1]:02d}" if lm else None},
+                     "scored_years": sorted(acts_by_year), "table_year": a.year},
         "method": {
             "official": "AI effect vs trend: model level(Y)-level(Y-1) vs SA growth Nov(Y-1)->Nov(Y) minus 2015-19 trend",
             "thresholds": {"hit": f"|diff| <= max({HIT_ABS}pp, {HIT_REL}*|observed|)",
@@ -290,6 +361,7 @@ def main():
         "published_scorecard_counts": _counts(c["scorecard"]["verdict"] for c in claims
                                               if c.get("origin", "scorecard_2026-12") == "scorecard_2026-12"),
         "actuals": acts,
+        "actuals_by_year": {str(y): v for y, v in acts_by_year.items()},
         "runs": runs,
     }
     os.makedirs(os.path.dirname(a.out), exist_ok=True)

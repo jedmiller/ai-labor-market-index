@@ -219,8 +219,9 @@ All intermediate and final outputs are JSON files committed to the repository.
 
 | Workflow | Trigger | Purpose |
 |---|---|---|
-| `update_ai_labor_index.yml` | Sundays 2 AM UTC + manual | Full weekly index update |
-| `generate_ai_impact_projections.yml` | 7th of month 6 AM UTC | Monthly projection generation |
+| `scheduled_update_v2.yml` | 12th of month 19:23 UTC + manual | Model v2: full run after a new Economic Index release, otherwise BLS refresh; re-scores `track_record.json` and re-exports `data/exports/dashboard_v2.json` (`scripts/run_quarterly_v2.py`) |
+| `update_ai_labor_index.yml` | Manual only | Legacy (v1) index update |
+| `generate_ai_impact_projections.yml` | Manual only | Legacy (v1) projection generation |
 | `verify_history.yml` | After index calculation | Validate and update historical data |
 
 ### Required GitHub Secrets
@@ -231,14 +232,14 @@ All intermediate and final outputs are JSON files committed to the repository.
 | `NEWS_API_KEY` | `collect_news.py` |
 | `PAT_TOKEN` | Git push after workflow runs |
 
-The weekly workflow targets the **previous month's** data (not current month).
+The scheduled v2 workflow uses the latest month BLS has published (normally the previous month).
 
 ### Workflow Behavior
 
 - Data collection failures for non-BLS sources are treated as warnings; the pipeline continues with default values.
 - BLS data failures are fatal and halt the pipeline.
 - The workflow automatically detects the most recent available Anthropic data if the target month isn't yet published.
-- Results are auto-committed to the `master` branch by GitHub Actions Bot.
+- Results are auto-committed to the `main` branch by GitHub Actions Bot. Scheduled runs never write `data/baselines/` or `data/forecasts/`.
 
 ## Output Data Structure
 

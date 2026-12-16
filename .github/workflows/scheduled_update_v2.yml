@@ -1,0 +1,75 @@
+name: Scheduled update (model v2)
+
+# Once a month, after the BLS jobs report:
+#   - a new Anthropic Economic Index release since the last model run -> full run: new model run,
+#     re-scored track record, new dashboard export (about once a quarter, following Anthropic's releases)
+#   - otherwise -> refresh: latest BLS payrolls and JOLTS, re-scored track record, re-exported dashboard
+# The website reads data/exports/dashboard_v2.json and data/processed/track_record.json from main,
+# so it updates without a redeploy. See scripts/run_quarterly_v2.py.
+#
+# Monthly rather than quarterly on purpose: Anthropic's release dates are irregular, and GitHub
+# switches off scheduled workflows in a public repo after 60 days without a commit.
+
+on:
+  schedule:
+    - cron: '23 19 12 * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'auto (full only if there is a new Economic Index release), refresh, or full'
+        required: false
+        default: 'auto'
+        type: choice
+        options: [auto, refresh, full]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-update-v2
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAT_TOKEN || github.token }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Model and scorer tests
+        run: python -m pytest -q tests/test_model_v2.py tests/test_score_track_record.py tests/test_investment.py tests/test_anthropic_v3.py
+
+      - name: Run the update
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: python scripts/run_quarterly_v2.py --mode "${{ github.event.inputs.mode || 'auto' }}"
+
+      - name: Commit results
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          git add data/raw/bls data/raw/bea data/raw/anthropic_index data/model_inputs data/model_runs \
+                  data/processed/track_record.json data/exports
+          if git diff --cached --name-only | grep -E '^data/(baselines|forecasts)/'; then
+            echo "Frozen data changed; not committing." >&2
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          month=$(python -c "import json; print(json.load(open('data/processed/track_record.json'))['manifest']['data_vintage']['through'])")
+          git commit -m "Scheduled update: BLS through ${month} ($(date -u +%Y-%m-%d))"
+          git push

@@ -366,3 +366,27 @@ by stage on the Nov 2026 data, current level: port −6.81% → lag −3.74% →
 build gradually instead of landing in year one) accounts for nearly all of the reduction, exposure mostly moves losses
 between sectors (−0.13 pts nationally), and investment adds +0.24 pts (about 360k construction jobs). Phase 2 outputs stay out of
 `data/processed/*_latest.json`. The live site switches in Phase 3.
+
+## Phase 4: scheduled updates (December 2026)
+
+No change to the model: an offline full run of the new pipeline on the December inputs reproduces
+`data/forecasts/2027-frozen/` exactly (Python 3.10 with the pinned requirements, and 3.13; differences ≤ 1e-15).
+
+- `.github/workflows/scheduled_update_v2.yml` runs `scripts/run_quarterly_v2.py` on the 12th of each month, after the BLS
+  jobs report. If Anthropic has published an Economic Index release newer than the one the newest model run used, it does
+  a **full** run: new model run in `data/model_runs/v<version>_on_<YYYY-MM>/` (inputs in `data/model_inputs/<YYYY-MM>/`).
+  Otherwise a **refresh**: latest BLS payrolls and JOLTS, re-scored track record, re-exported dashboard; the forecast
+  doesn't move. Full runs follow Anthropic's releases, so roughly quarterly. The check is monthly because release dates are
+  irregular and GitHub switches off scheduled workflows in a public repo after 60 days without a commit.
+- The legacy weekly index and monthly projections workflows (model v1) are manual-only.
+- Inputs: the model and scorer read the newest dated file of each source (`scripts/utils/latest_inputs.py`) instead of a
+  hard-coded date. JOLTS and BEA series are cut at the run's data month, so older runs aren't affected by newer pulls.
+  Each run's manifest now also records the JOLTS and BEA files.
+- Scorer 1.1.0: each claim is scored at its own year (Nov to Nov) once that November is published, and is "Too early"
+  until then, so a December 2027 run keeps the 2026 claims on 2026 data. Claims with a `frozen_run` (16–21) are scored
+  against that run and carry `frozen_on`. The standard runs are built in (`DEFAULT_RUNS`). Verdicts on current data are
+  unchanged.
+- The dashboard export shows the newest run (by data month, then run date) and reports the frozen forecast separately
+  (`frozen_forecast`), so the site's "frozen on" date doesn't move with each run.
+- Never written by a scheduled run: `data/baselines/`, `data/forecasts/`. The script and the workflow both stop if either
+  changes.

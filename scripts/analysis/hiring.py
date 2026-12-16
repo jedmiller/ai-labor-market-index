@@ -18,7 +18,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, "scripts", "collection"))
 from collect_bls_refresh_2026 import JOLTS_INDUSTRIES  # noqa: E402
 
-DEFAULT_JOLTS = os.path.join(ROOT, "data", "raw", "bls", "bls_jolts_20261215.json")
+sys.path.insert(0, os.path.join(ROOT, "scripts", "utils"))
+import latest_inputs  # noqa: E402
+
+DEFAULT_JOLTS = latest_inputs.jolts()  # newest pull; hires_gap() cuts at the data month
 BASELINE_YEARS = (2015, 2019)
 
 
