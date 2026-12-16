@@ -23,6 +23,11 @@
     ],
     "caveat": "The trend method counts every non-AI slowdown since 2019 as AI. Read the robustness column alongside it."
   },
+  "sources": {
+    "june_2025_essay": "https://www.jedmiller.me/essays/ai-factor-based-impact",
+    "oct_2025_essay": "https://www.jedmiller.me/essays/ai-labor-market-update-oct-2025",
+    "dashboard": "https://www.jedmiller.me/analysis/ai-labor-impact-projections"
+  },
   "published_scorecard_counts": {
     "Miss": 8,
     "Hit": 2,
@@ -245,6 +250,12 @@
         {
           "id": 1,
           "claim": "US net employment impact, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-8.48% (moderate), at 71% confidence",
+          "actual": "Total nonfarm +0.5% (158.4M to 159.2M); unemployment 4.0%, down from 4.5%",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Total Nonfarm",
           "model_effect_pp": -1.644,
@@ -257,6 +268,12 @@
         {
           "id": 2,
           "claim": "Jobs at risk vs. new jobs, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "16.6M at risk, 5.3M created, -12.5M net",
+          "actual": "No aggregate displacement of this size in payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Total Nonfarm",
           "model_effect_pp": -1.644,
@@ -269,6 +286,12 @@
         {
           "id": 3,
           "claim": "Information / Technology, 2026",
+          "source": "dashboard; oct_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-2.7% (dashboard); -4.45% (essay)",
+          "actual": "-3.8% (2.85M to 2.74M)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Hit",
           "target": "Information",
           "model_effect_pp": -6.168,
@@ -281,6 +304,12 @@
         {
           "id": 4,
           "claim": "Finance, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-6.0%",
+          "actual": "-1.1% (9.19M to 9.08M); mostly slower hiring, not layoffs",
+          "as_of": "2026-11",
           "scorecard_verdict": "Partial",
           "target": "Financial Activities",
           "model_effect_pp": -8.442,
@@ -293,6 +322,12 @@
         {
           "id": 5,
           "claim": "Professional services, 2026",
+          "source": "dashboard; oct_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-3.0% (dashboard); -3.45% (essay)",
+          "actual": "+0.9% (22.39M to 22.59M)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Professional and Business Services",
           "model_effect_pp": -4.656,
@@ -305,6 +340,12 @@
         {
           "id": 6,
           "claim": "Manufacturing, 2026",
+          "source": "dashboard; oct_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-5.8% (dashboard); -11.03% (essay)",
+          "actual": "+0.8% (12.59M to 12.70M)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Manufacturing",
           "model_effect_pp": -14.106,
@@ -317,6 +358,12 @@
         {
           "id": 7,
           "claim": "Healthcare, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-0.7%",
+          "actual": "+1.8% (18.27M to 18.60M), health care subsector",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Education and Health Services",
           "model_effect_pp": -4.297,
@@ -329,6 +376,12 @@
         {
           "id": 8,
           "claim": "Retail and transportation, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-5.0% (retail); -4.3% (transportation)",
+          "actual": "+0.2% and +0.9% (subsectors)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Trade, Transportation, and Utilities",
           "model_effect_pp": -10.112,
@@ -341,6 +394,12 @@
         {
           "id": 9,
           "claim": "Augmentation outweighs automation in US AI use",
+          "source": "oct_2025_essay",
+          "year": null,
+          "origin": "scorecard_2026-12",
+          "projected": "US 51% augmentation vs. 49% global",
+          "actual": "Augmentation just over half of Claude.ai use in Jan 2026 Economic Index; edged up again in Mar 2026",
+          "as_of": "2026-11",
           "scorecard_verdict": "Hit",
           "verdict": "Hit",
           "basis": "carried from scorecard"
@@ -348,6 +407,12 @@
         {
           "id": 10,
           "claim": "Displacement comes 18 to 36 months before creation",
+          "source": "june_2025_essay",
+          "year": null,
+          "origin": "scorecard_2026-12",
+          "projected": "Losses first, new roles later",
+          "actual": "Early losses showed up as fewer hires of 22-25-year-olds in exposed jobs; creation side not yet measurable",
+          "as_of": "2026-11",
           "scorecard_verdict": "Partial",
           "verdict": "Partial",
           "basis": "carried from scorecard"
@@ -355,6 +420,12 @@
         {
           "id": 11,
           "claim": "Information sector, net",
+          "source": "june_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "+12%",
+          "actual": "-3.8%",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "verdict": "Miss",
           "basis": "carried from scorecard"
@@ -362,6 +433,12 @@
         {
           "id": 12,
           "claim": "Quarterly model updates, next in January 2026",
+          "source": "oct_2025_essay",
+          "year": null,
+          "origin": "scorecard_2026-12",
+          "projected": "Update after each Economic Index release",
+          "actual": "Last model run 16 October 2025",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "verdict": "Miss",
           "basis": "carried from scorecard"
@@ -369,6 +446,12 @@
         {
           "id": 13,
           "claim": "US net employment impact, 2028",
+          "source": "dashboard",
+          "year": 2028,
+          "origin": "scorecard_2026-12",
+          "projected": "-5.95%",
+          "actual": "Score in 2028",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -376,6 +459,12 @@
         {
           "id": 14,
           "claim": "Technology, 2028",
+          "source": "dashboard",
+          "year": 2028,
+          "origin": "scorecard_2026-12",
+          "projected": "-12.3% (peak year)",
+          "actual": "Score in 2028",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -383,6 +472,12 @@
         {
           "id": 15,
           "claim": "Information and Professional Services, 2028",
+          "source": "oct_2025_essay",
+          "year": 2028,
+          "origin": "scorecard_2026-12",
+          "projected": "Further -0.60 to -0.66 pp",
+          "actual": "Score in 2028",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -390,6 +485,12 @@
         {
           "id": 16,
           "claim": "US AI effect on payrolls, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-0.90 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -397,6 +498,12 @@
         {
           "id": 17,
           "claim": "Information, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-1.91 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -404,6 +511,12 @@
         {
           "id": 18,
           "claim": "Financial Activities, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-2.14 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -411,6 +524,12 @@
         {
           "id": 19,
           "claim": "Professional and Business Services, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-1.47 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -418,6 +537,12 @@
         {
           "id": 20,
           "claim": "Manufacturing, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-0.40 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -425,6 +550,12 @@
         {
           "id": 21,
           "claim": "Trade, Transportation, and Utilities, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-1.04 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -675,6 +806,12 @@
         {
           "id": 1,
           "claim": "US net employment impact, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-8.48% (moderate), at 71% confidence",
+          "actual": "Total nonfarm +0.5% (158.4M to 159.2M); unemployment 4.0%, down from 4.5%",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Total Nonfarm",
           "model_effect_pp": -1.651,
@@ -687,6 +824,12 @@
         {
           "id": 2,
           "claim": "Jobs at risk vs. new jobs, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "16.6M at risk, 5.3M created, -12.5M net",
+          "actual": "No aggregate displacement of this size in payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Total Nonfarm",
           "model_effect_pp": -1.651,
@@ -699,6 +842,12 @@
         {
           "id": 3,
           "claim": "Information / Technology, 2026",
+          "source": "dashboard; oct_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-2.7% (dashboard); -4.45% (essay)",
+          "actual": "-3.8% (2.85M to 2.74M)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Hit",
           "target": "Information",
           "model_effect_pp": -5.348,
@@ -711,6 +860,12 @@
         {
           "id": 4,
           "claim": "Finance, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-6.0%",
+          "actual": "-1.1% (9.19M to 9.08M); mostly slower hiring, not layoffs",
+          "as_of": "2026-11",
           "scorecard_verdict": "Partial",
           "target": "Financial Activities",
           "model_effect_pp": -4.864,
@@ -723,6 +878,12 @@
         {
           "id": 5,
           "claim": "Professional services, 2026",
+          "source": "dashboard; oct_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-3.0% (dashboard); -3.45% (essay)",
+          "actual": "+0.9% (22.39M to 22.59M)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Professional and Business Services",
           "model_effect_pp": -3.042,
@@ -735,6 +896,12 @@
         {
           "id": 6,
           "claim": "Manufacturing, 2026",
+          "source": "dashboard; oct_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-5.8% (dashboard); -11.03% (essay)",
+          "actual": "+0.8% (12.59M to 12.70M)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Manufacturing",
           "model_effect_pp": -0.691,
@@ -747,6 +914,12 @@
         {
           "id": 7,
           "claim": "Healthcare, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-0.7%",
+          "actual": "+1.8% (18.27M to 18.60M), health care subsector",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Education and Health Services",
           "model_effect_pp": -1.006,
@@ -759,6 +932,12 @@
         {
           "id": 8,
           "claim": "Retail and transportation, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-5.0% (retail); -4.3% (transportation)",
+          "actual": "+0.2% and +0.9% (subsectors)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Trade, Transportation, and Utilities",
           "model_effect_pp": -2.154,
@@ -771,6 +950,12 @@
         {
           "id": 9,
           "claim": "Augmentation outweighs automation in US AI use",
+          "source": "oct_2025_essay",
+          "year": null,
+          "origin": "scorecard_2026-12",
+          "projected": "US 51% augmentation vs. 49% global",
+          "actual": "Augmentation just over half of Claude.ai use in Jan 2026 Economic Index; edged up again in Mar 2026",
+          "as_of": "2026-11",
           "scorecard_verdict": "Hit",
           "verdict": "Hit",
           "basis": "carried from scorecard"
@@ -778,6 +963,12 @@
         {
           "id": 10,
           "claim": "Displacement comes 18 to 36 months before creation",
+          "source": "june_2025_essay",
+          "year": null,
+          "origin": "scorecard_2026-12",
+          "projected": "Losses first, new roles later",
+          "actual": "Early losses showed up as fewer hires of 22-25-year-olds in exposed jobs; creation side not yet measurable",
+          "as_of": "2026-11",
           "scorecard_verdict": "Partial",
           "verdict": "Partial",
           "basis": "carried from scorecard"
@@ -785,6 +976,12 @@
         {
           "id": 11,
           "claim": "Information sector, net",
+          "source": "june_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "+12%",
+          "actual": "-3.8%",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "verdict": "Miss",
           "basis": "carried from scorecard"
@@ -792,6 +989,12 @@
         {
           "id": 12,
           "claim": "Quarterly model updates, next in January 2026",
+          "source": "oct_2025_essay",
+          "year": null,
+          "origin": "scorecard_2026-12",
+          "projected": "Update after each Economic Index release",
+          "actual": "Last model run 16 October 2025",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "verdict": "Miss",
           "basis": "carried from scorecard"
@@ -799,6 +1002,12 @@
         {
           "id": 13,
           "claim": "US net employment impact, 2028",
+          "source": "dashboard",
+          "year": 2028,
+          "origin": "scorecard_2026-12",
+          "projected": "-5.95%",
+          "actual": "Score in 2028",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -806,6 +1015,12 @@
         {
           "id": 14,
           "claim": "Technology, 2028",
+          "source": "dashboard",
+          "year": 2028,
+          "origin": "scorecard_2026-12",
+          "projected": "-12.3% (peak year)",
+          "actual": "Score in 2028",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -813,6 +1028,12 @@
         {
           "id": 15,
           "claim": "Information and Professional Services, 2028",
+          "source": "oct_2025_essay",
+          "year": 2028,
+          "origin": "scorecard_2026-12",
+          "projected": "Further -0.60 to -0.66 pp",
+          "actual": "Score in 2028",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -820,6 +1041,12 @@
         {
           "id": 16,
           "claim": "US AI effect on payrolls, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-0.90 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -827,6 +1054,12 @@
         {
           "id": 17,
           "claim": "Information, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-1.91 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -834,6 +1067,12 @@
         {
           "id": 18,
           "claim": "Financial Activities, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-2.14 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -841,6 +1080,12 @@
         {
           "id": 19,
           "claim": "Professional and Business Services, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-1.47 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -848,6 +1093,12 @@
         {
           "id": 20,
           "claim": "Manufacturing, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-0.40 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -855,6 +1106,12 @@
         {
           "id": 21,
           "claim": "Trade, Transportation, and Utilities, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-1.04 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1001,6 +1258,12 @@
         {
           "id": 1,
           "claim": "US net employment impact, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-8.48% (moderate), at 71% confidence",
+          "actual": "Total nonfarm +0.5% (158.4M to 159.2M); unemployment 4.0%, down from 4.5%",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Total Nonfarm",
           "model_effect_pp": null,
@@ -1013,6 +1276,12 @@
         {
           "id": 2,
           "claim": "Jobs at risk vs. new jobs, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "16.6M at risk, 5.3M created, -12.5M net",
+          "actual": "No aggregate displacement of this size in payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Total Nonfarm",
           "model_effect_pp": null,
@@ -1025,6 +1294,12 @@
         {
           "id": 3,
           "claim": "Information / Technology, 2026",
+          "source": "dashboard; oct_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-2.7% (dashboard); -4.45% (essay)",
+          "actual": "-3.8% (2.85M to 2.74M)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Hit",
           "target": "Information",
           "model_effect_pp": null,
@@ -1037,6 +1312,12 @@
         {
           "id": 4,
           "claim": "Finance, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-6.0%",
+          "actual": "-1.1% (9.19M to 9.08M); mostly slower hiring, not layoffs",
+          "as_of": "2026-11",
           "scorecard_verdict": "Partial",
           "target": "Financial Activities",
           "model_effect_pp": null,
@@ -1049,6 +1330,12 @@
         {
           "id": 5,
           "claim": "Professional services, 2026",
+          "source": "dashboard; oct_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-3.0% (dashboard); -3.45% (essay)",
+          "actual": "+0.9% (22.39M to 22.59M)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Professional and Business Services",
           "model_effect_pp": null,
@@ -1061,6 +1348,12 @@
         {
           "id": 6,
           "claim": "Manufacturing, 2026",
+          "source": "dashboard; oct_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-5.8% (dashboard); -11.03% (essay)",
+          "actual": "+0.8% (12.59M to 12.70M)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Manufacturing",
           "model_effect_pp": null,
@@ -1073,6 +1366,12 @@
         {
           "id": 7,
           "claim": "Healthcare, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-0.7%",
+          "actual": "+1.8% (18.27M to 18.60M), health care subsector",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Education and Health Services",
           "model_effect_pp": null,
@@ -1085,6 +1384,12 @@
         {
           "id": 8,
           "claim": "Retail and transportation, 2026",
+          "source": "dashboard",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "-5.0% (retail); -4.3% (transportation)",
+          "actual": "+0.2% and +0.9% (subsectors)",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "target": "Trade, Transportation, and Utilities",
           "model_effect_pp": null,
@@ -1097,6 +1402,12 @@
         {
           "id": 9,
           "claim": "Augmentation outweighs automation in US AI use",
+          "source": "oct_2025_essay",
+          "year": null,
+          "origin": "scorecard_2026-12",
+          "projected": "US 51% augmentation vs. 49% global",
+          "actual": "Augmentation just over half of Claude.ai use in Jan 2026 Economic Index; edged up again in Mar 2026",
+          "as_of": "2026-11",
           "scorecard_verdict": "Hit",
           "verdict": "Hit",
           "basis": "carried from scorecard"
@@ -1104,6 +1415,12 @@
         {
           "id": 10,
           "claim": "Displacement comes 18 to 36 months before creation",
+          "source": "june_2025_essay",
+          "year": null,
+          "origin": "scorecard_2026-12",
+          "projected": "Losses first, new roles later",
+          "actual": "Early losses showed up as fewer hires of 22-25-year-olds in exposed jobs; creation side not yet measurable",
+          "as_of": "2026-11",
           "scorecard_verdict": "Partial",
           "verdict": "Partial",
           "basis": "carried from scorecard"
@@ -1111,6 +1428,12 @@
         {
           "id": 11,
           "claim": "Information sector, net",
+          "source": "june_2025_essay",
+          "year": 2026,
+          "origin": "scorecard_2026-12",
+          "projected": "+12%",
+          "actual": "-3.8%",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "verdict": "Miss",
           "basis": "carried from scorecard"
@@ -1118,6 +1441,12 @@
         {
           "id": 12,
           "claim": "Quarterly model updates, next in January 2026",
+          "source": "oct_2025_essay",
+          "year": null,
+          "origin": "scorecard_2026-12",
+          "projected": "Update after each Economic Index release",
+          "actual": "Last model run 16 October 2025",
+          "as_of": "2026-11",
           "scorecard_verdict": "Miss",
           "verdict": "Miss",
           "basis": "carried from scorecard"
@@ -1125,6 +1454,12 @@
         {
           "id": 13,
           "claim": "US net employment impact, 2028",
+          "source": "dashboard",
+          "year": 2028,
+          "origin": "scorecard_2026-12",
+          "projected": "-5.95%",
+          "actual": "Score in 2028",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1132,6 +1467,12 @@
         {
           "id": 14,
           "claim": "Technology, 2028",
+          "source": "dashboard",
+          "year": 2028,
+          "origin": "scorecard_2026-12",
+          "projected": "-12.3% (peak year)",
+          "actual": "Score in 2028",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1139,6 +1480,12 @@
         {
           "id": 15,
           "claim": "Information and Professional Services, 2028",
+          "source": "oct_2025_essay",
+          "year": 2028,
+          "origin": "scorecard_2026-12",
+          "projected": "Further -0.60 to -0.66 pp",
+          "actual": "Score in 2028",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1146,6 +1493,12 @@
         {
           "id": 16,
           "claim": "US AI effect on payrolls, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-0.90 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1153,6 +1506,12 @@
         {
           "id": 17,
           "claim": "Information, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-1.91 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1160,6 +1519,12 @@
         {
           "id": 18,
           "claim": "Financial Activities, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-2.14 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1167,6 +1532,12 @@
         {
           "id": 19,
           "claim": "Professional and Business Services, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-1.47 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1174,6 +1545,12 @@
         {
           "id": 20,
           "claim": "Manufacturing, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-0.40 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1181,6 +1558,12 @@
         {
           "id": 21,
           "claim": "Trade, Transportation, and Utilities, 2027",
+          "source": "model v2.0.0, frozen 16 Dec 2026",
+          "year": 2027,
+          "origin": "frozen_2027",
+          "projected": "-1.04 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+          "as_of": "2026-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"

@@ -163,7 +163,11 @@ def score_run(label, run_dir, in_sample, claims, acts, low, year):
 
     scored = []
     for c in claims:
-        row = {"id": c["id"], "claim": c["claim"], "scorecard_verdict": c["scorecard"]["verdict"]}
+        row = {"id": c["id"], "claim": c["claim"], "source": c["source"], "year": c.get("year"),
+               "origin": c.get("origin", "scorecard_2026-12"),
+               "projected": "; ".join(p["text"] for p in c["published"]),
+               "actual": c["scorecard"]["actual"], "as_of": f"{year}-11",
+               "scorecard_verdict": c["scorecard"]["verdict"]}
         tgt = NATIONAL if c["type"] in ("national", "national_jobs") else c.get("sector")
         if c.get("year") and c["year"] > year:
             row.update(verdict="Too early", basis="due later")
@@ -282,6 +286,7 @@ def main():
             "low_exposure_sectors": low,
             "caveat": "The trend method counts every non-AI slowdown since 2019 as AI. Read the robustness column alongside it.",
         },
+        "sources": json.load(open(a.claims)).get("sources", {}),
         "published_scorecard_counts": _counts(c["scorecard"]["verdict"] for c in claims
                                               if c.get("origin", "scorecard_2026-12") == "scorecard_2026-12"),
         "actuals": acts,
