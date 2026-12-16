@@ -282,7 +282,8 @@ def main():
             "low_exposure_sectors": low,
             "caveat": "The trend method counts every non-AI slowdown since 2019 as AI. Read the robustness column alongside it.",
         },
-        "published_scorecard_counts": _counts(c["scorecard"]["verdict"] for c in claims),
+        "published_scorecard_counts": _counts(c["scorecard"]["verdict"] for c in claims
+                                              if c.get("origin", "scorecard_2026-12") == "scorecard_2026-12"),
         "actuals": acts,
         "runs": runs,
     }

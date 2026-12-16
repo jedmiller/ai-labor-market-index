@@ -334,3 +334,34 @@ and creation clip [0, 0.5] don't bind either.
 The term barely moves the 2026 backtest. From August 2025, the model holds capex to the adoption curve (+7% a year) and
 can't foresee the 2026 surge (+75% from Q2 2025 to Q3 2026). It matters more for the forward forecast, which starts from
 the Nov 2026 level.
+
+## Phase 2: Result
+
+**Backtest** (Oct 2025 data, scored against Nov 2025 → Nov 2026; v2 is in-sample):
+
+| | Published scorecard | Published model, rescored | Model v2.0.0 |
+|---|---|---|---|
+| 15 claims: Hit / Partial / Miss / Too early | 2 / 2 / 8 / 3 | 2 / 4 / 6 / 3 | **3 / 4 / 5 / 3** |
+| 12 targets (official) | n/a | 1 / 2 / 9 | 3 / 3 / 6 |
+| 9 targets (robust) | n/a | 0 / 0 / 9 | 2 / 1 / 6 |
+| Cross-sector correlation (robust) | n/a | −0.40 (−0.36) | **+0.66 (+0.90)** |
+| Mean absolute error | n/a | 8.1 pp | 1.3 pp |
+
+**Done-when test: met, narrowly, and in-sample.** Model v2 beats the baseline's 2 hits / 8 misses with 3 hits / 5 misses
+on the same claims. The bigger gain is in the pattern: the old model's sector calls ran opposite to what happened, and the
+new model's line up with it. It still misses the 2026 national slowdown in size (−1.65 pp modelled vs −1.04 pp by the
+trend method; the robustness column says less of it was AI). It overshoots Professional Services and TTU. And it can't tell
+that Construction and Leisure and Hospitality slowed for non-AI reasons, which the trend method counts against it.
+Because exposure-based displacement and the S-curve midpoint were chosen after the 2026 data were seen, this is not a
+clean test.
+
+**The clean test is the frozen 2027 forecast** in `data/forecasts/2027-frozen/` (claims 16–21). Moderate, Nov 2026 → Nov
+2027: national −0.90 pp, Information −1.91, Financial Activities −2.14, Professional and Business Services −1.47, TTU
+−1.04, Manufacturing −0.40. The S-curve says most of the adjustment in the exposed sectors has already happened, so the
+effect fades after 2027. Score it in December 2027.
+
+**Headline on current data** (Nov 2026, moderate): level −3.63% against a no-AI world (net −5.8M jobs), with 22.9M jobs
+exposed (14.3%). For comparison, the unchanged model on the same data said −6.81% current and −7.55% for 2027. Of the
+change: the lag stage (losses build gradually instead of landing in year one) accounts for most of the reduction, exposure
+moves the losses between sectors, and investment adds about 360k construction jobs. Phase 2 outputs stay out of
+`data/processed/*_latest.json`. The live site switches in Phase 3.

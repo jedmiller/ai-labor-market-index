@@ -1,268 +1,292 @@
 {
-  "total_impact": -0.018705112982755682,
-  "net_employment_change": -2981777,
-  "jobs_affected": -2981777,
-  "jobs_displaced": 5547369,
+  "total_impact": -0.01643303552547118,
+  "net_employment_change": -2619586,
+  "jobs_affected": -2619586,
+  "jobs_displaced": 5435108,
   "jobs_created": 1726589,
-  "jobs_demand_effect": 838995,
+  "jobs_demand_effect": 1088924,
   "total_employment": 159410000.0,
   "total_employment_thousands": 159410.0,
   "by_industry": {
     "Total Nonfarm": {
-      "impact": -0.016347385869905647,
-      "net_employment_change": -2605936,
-      "jobs_affected": -2605936,
-      "jobs_displaced": 5902666,
+      "impact": -0.011863681011310483,
+      "net_employment_change": -1891189,
+      "jobs_affected": -1891189,
+      "jobs_displaced": 5437848,
       "jobs_created": 1862039,
-      "jobs_demand_effect": 1434690,
+      "jobs_demand_effect": 1684619,
       "components": {
-        "displacement_effect": -0.03702820885142898,
+        "displacement_effect": -0.03411234422622413,
         "creation_effect": 0.01168082298152334,
-        "demand_effect": 0.009
+        "demand_effect": 0.009,
+        "investment_effect": 0.0015678402333903086
       },
       "exposure_share": 0.14284437325054222,
       "jobs_exposed": 22770821,
+      "jobs_investment": 249929,
       "maturity": 0.389360766050778,
       "potential": {
-        "displacement": 0.09509999999999999,
+        "displacement": 0.08761114935184663,
         "creation": 0.03,
         "demand": 0.009
       }
     },
     "Mining and Logging": {
-      "impact": -0.048816114055246385,
-      "net_employment_change": -30119,
-      "jobs_affected": -30119,
-      "jobs_displaced": 24439,
+      "impact": -0.027210155123497726,
+      "net_employment_change": -16788,
+      "jobs_affected": -16788,
+      "jobs_displaced": 11109,
       "jobs_created": 3205,
       "jobs_demand_effect": -8884,
       "components": {
-        "displacement_effect": -0.03961099919566093,
+        "displacement_effect": -0.018005040263912277,
         "creation_effect": 0.005194885140414549,
-        "demand_effect": -0.0144
+        "demand_effect": -0.0144,
+        "investment_effect": 0.0
       },
       "exposure_share": 0.06759808557214098,
       "jobs_exposed": 41708,
+      "jobs_investment": 0,
       "maturity": 0.4329070950345457,
       "potential": {
-        "displacement": 0.0915,
+        "displacement": 0.04159100294365812,
         "creation": 0.012,
         "demand": -0.0144
       }
     },
     "Construction": {
-      "impact": -0.03944103367958066,
-      "net_employment_change": -335445,
-      "jobs_affected": -335445,
-      "jobs_displaced": 312724,
+      "impact": 0.005701039962100411,
+      "net_employment_change": 48487,
+      "jobs_affected": 48487,
+      "jobs_displaced": 178720,
       "jobs_created": 53823,
-      "jobs_demand_effect": -76545,
+      "jobs_demand_effect": 173384,
       "components": {
-        "displacement_effect": -0.036769455186316025,
+        "displacement_effect": -0.0210135557486031,
         "creation_effect": 0.006328421506735362,
-        "demand_effect": -0.009
+        "demand_effect": -0.009,
+        "investment_effect": 0.029386174203968145
       },
       "exposure_share": 0.08095252717525908,
       "jobs_exposed": 688501,
+      "jobs_investment": 249929,
       "maturity": 0.4218947671156908,
       "potential": {
-        "displacement": 0.0871531435141816,
+        "displacement": 0.049807576169440426,
         "creation": 0.015,
         "demand": -0.009
       }
     },
     "Manufacturing": {
-      "impact": -0.053598441480483504,
-      "net_employment_change": -685148,
-      "jobs_affected": -685148,
-      "jobs_displaced": 489323,
+      "impact": -0.036677452496347275,
+      "net_employment_change": -468847,
+      "jobs_affected": -468847,
+      "jobs_displaced": 273022,
       "jobs_created": 149315,
       "jobs_demand_effect": -345141,
       "components": {
-        "displacement_effect": -0.03827926446200684,
+        "displacement_effect": -0.021358275477870614,
         "creation_effect": 0.01168082298152334,
-        "demand_effect": -0.027
+        "demand_effect": -0.027,
+        "investment_effect": 0.0
       },
       "exposure_share": 0.08915567642289118,
       "jobs_exposed": 1139677,
+      "jobs_investment": 0,
       "maturity": 0.389360766050778,
       "potential": {
-        "displacement": 0.09831310136937295,
+        "displacement": 0.05485471917087096,
         "creation": 0.03,
         "demand": -0.027
       }
     },
     "Trade, Transportation, and Utilities": {
-      "impact": -0.032525443606425286,
-      "net_employment_change": -941286,
-      "jobs_affected": -941286,
-      "jobs_displaced": 988646,
+      "impact": -0.031682378928717725,
+      "net_employment_change": -916888,
+      "jobs_affected": -916888,
+      "jobs_displaced": 964248,
       "jobs_created": 255728,
       "jobs_demand_effect": -208368,
       "components": {
-        "displacement_effect": -0.03416194558075884,
+        "displacement_effect": -0.03331888090305129,
         "creation_effect": 0.00883650197433356,
-        "demand_effect": -0.0072
+        "demand_effect": -0.0072,
+        "investment_effect": 0.0
       },
       "exposure_share": 0.14708089784599684,
       "jobs_exposed": 4256521,
+      "jobs_investment": 0,
       "maturity": 0.3681875822638983,
       "potential": {
-        "displacement": 0.09278407862292673,
+        "displacement": 0.09049430917300734,
         "creation": 0.024,
         "demand": -0.0072
       }
     },
     "Information": {
-      "impact": 0.007049233100235655,
-      "net_employment_change": 20795,
-      "jobs_affected": 20795,
-      "jobs_displaced": 92020,
+      "impact": -0.028921067283355608,
+      "net_employment_change": -85317,
+      "jobs_affected": -85317,
+      "jobs_displaced": 198133,
       "jobs_created": 59715,
       "jobs_demand_effect": 53099,
       "components": {
-        "displacement_effect": -0.031193456669559395,
+        "displacement_effect": -0.06716375705315066,
         "creation_effect": 0.02024268976979505,
-        "demand_effect": 0.018
+        "demand_effect": 0.018,
+        "investment_effect": 0.0
       },
       "exposure_share": 0.32355865121582383,
       "jobs_exposed": 954498,
+      "jobs_investment": 0,
       "maturity": 0.3373781628299175,
       "potential": {
-        "displacement": 0.0924584342030606,
+        "displacement": 0.19907559069556593,
         "creation": 0.06,
         "demand": 0.018
       }
     },
     "Financial Activities": {
-      "impact": -0.007501720390869288,
-      "net_employment_change": -69803,
-      "jobs_affected": -69803,
-      "jobs_displaced": 290147,
+      "impact": -0.03961407122031811,
+      "net_employment_change": -368608,
+      "jobs_affected": -368608,
+      "jobs_displaced": 588953,
       "jobs_created": 119850,
       "jobs_demand_effect": 100494,
       "components": {
-        "displacement_effect": -0.031181905044401534,
+        "displacement_effect": -0.06329425587385036,
         "creation_effect": 0.012880184653532245,
-        "demand_effect": 0.0108
+        "demand_effect": 0.0108,
+        "investment_effect": 0.0
       },
       "exposure_share": 0.2875277151743603,
       "jobs_exposed": 2675445,
+      "jobs_investment": 0,
       "maturity": 0.3577829070425624,
       "potential": {
-        "displacement": 0.0871531435141816,
+        "displacement": 0.17690687461019702,
         "creation": 0.036,
         "demand": 0.0108
       }
     },
     "Professional and Business Services": {
-      "impact": 0.012655217498484276,
-      "net_employment_change": 286590,
-      "jobs_affected": 286590,
-      "jobs_displaced": 700060,
+      "impact": -0.007580753564788767,
+      "net_employment_change": -171673,
+      "jobs_affected": -171673,
+      "jobs_displaced": 1158324,
       "jobs_created": 375208,
       "jobs_demand_effect": 611441,
       "components": {
-        "displacement_effect": -0.030913223703391144,
+        "displacement_effect": -0.05114919476666419,
         "creation_effect": 0.016568441201875422,
-        "demand_effect": 0.026999999999999996
+        "demand_effect": 0.026999999999999996,
+        "investment_effect": 0.0
       },
       "exposure_share": 0.225789981130242,
       "jobs_exposed": 5113239,
+      "jobs_investment": 0,
       "maturity": 0.3681875822638983,
       "potential": {
-        "displacement": 0.08396052771066598,
+        "displacement": 0.1389215639814898,
         "creation": 0.045,
         "demand": 0.026999999999999996
       }
     },
     "Education and Health Services": {
-      "impact": -0.005048683148607475,
-      "net_employment_change": -137167,
-      "jobs_affected": -137167,
-      "jobs_displaced": 970083,
+      "impact": -0.0030077733381793266,
+      "net_employment_change": -81718,
+      "jobs_affected": -81718,
+      "jobs_displaced": 914633,
       "jobs_created": 343873,
       "jobs_demand_effect": 489041,
       "components": {
-        "displacement_effect": -0.0357055261620782,
+        "displacement_effect": -0.03366461635165005,
         "creation_effect": 0.012656843013470724,
-        "demand_effect": 0.018
+        "demand_effect": 0.018,
+        "investment_effect": 0.0
       },
       "exposure_share": 0.12968941585399152,
       "jobs_exposed": 3523531,
+      "jobs_investment": 0,
       "maturity": 0.4218947671156908,
       "potential": {
-        "displacement": 0.0846313558382845,
+        "displacement": 0.0797938703572937,
         "creation": 0.03,
         "demand": 0.018
       }
     },
     "Leisure and Hospitality": {
-      "impact": -0.02469990604099529,
-      "net_employment_change": -436891,
-      "jobs_affected": -436891,
-      "jobs_displaced": 665321,
+      "impact": 0.003030881313372569,
+      "net_employment_change": 53610,
+      "jobs_affected": 53610,
+      "jobs_displaced": 174819,
       "jobs_created": 109035,
       "jobs_demand_effect": 119394,
       "components": {
-        "displacement_effect": -0.03761429953011531,
+        "displacement_effect": -0.009883512175747454,
         "creation_effect": 0.006164393489120023,
-        "demand_effect": 0.00675
+        "demand_effect": 0.00675,
+        "investment_effect": 0.0
       },
       "exposure_share": 0.039088338531155745,
       "jobs_exposed": 691394,
+      "jobs_investment": 0,
       "maturity": 0.41095956594133487,
       "potential": {
-        "displacement": 0.09152798145471278,
+        "displacement": 0.02404984089641155,
         "creation": 0.015,
         "demand": 0.00675
       }
     },
     "Other Services": {
-      "impact": -0.021526037441892666,
-      "net_employment_change": -131287,
-      "jobs_affected": -131287,
-      "jobs_displaced": 209337,
+      "impact": -0.01631402342870742,
+      "net_employment_change": -99499,
+      "jobs_affected": -99499,
+      "jobs_displaced": 177549,
       "jobs_created": 45115,
       "jobs_demand_effect": 32934,
       "components": {
-        "displacement_effect": -0.034323309628836694,
+        "displacement_effect": -0.02911129561565145,
         "creation_effect": 0.007397272186944027,
-        "demand_effect": 0.0054
+        "demand_effect": 0.0054,
+        "investment_effect": 0.0
       },
       "exposure_share": 0.11513236973566818,
       "jobs_exposed": 702192,
+      "jobs_investment": 0,
       "maturity": 0.41095956594133487,
       "potential": {
-        "displacement": 0.0835199189249105,
+        "displacement": 0.07083737191752615,
         "creation": 0.018,
         "demand": 0.0054
       }
     },
     "Government": {
-      "impact": -0.022988206066266555,
-      "net_employment_change": -522016,
-      "jobs_affected": -522016,
-      "jobs_displaced": 805269,
+      "impact": -0.022562353811829153,
+      "net_employment_change": -512345,
+      "jobs_affected": -512345,
+      "jobs_displaced": 795598,
       "jobs_created": 211722,
       "jobs_demand_effect": 71530,
       "components": {
-        "displacement_effect": -0.03546191436482953,
+        "displacement_effect": -0.03503606211039213,
         "creation_effect": 0.00932370829856298,
-        "demand_effect": 0.00315
+        "demand_effect": 0.00315,
+        "investment_effect": 0.0
       },
       "exposure_share": 0.1282569499638484,
       "jobs_exposed": 2912458,
+      "jobs_investment": 0,
       "maturity": 0.44398610945538003,
       "potential": {
-        "displacement": 0.07987167528355615,
+        "displacement": 0.07891251857714528,
         "creation": 0.020999999999999998,
         "demand": 0.00315
       }
     }
   },
   "components": {
-    "displacement_effect": -0.03479937895991469,
+    "displacement_effect": -0.034095150868828805,
     "creation_effect": 0.027671532526190326,
     "market_maturity": 0.398157381530347,
     "adjusted_market_maturity": 0.398157381530347,
@@ -272,21 +296,23 @@
   },
   "date": "2025-08",
   "model": {
-    "stage": "hires",
+    "stage": "invest",
     "stages_on": [
       "port",
       "split",
       "lag",
       "manifest",
-      "hires"
+      "hires",
+      "exposure",
+      "invest"
     ]
   },
   "jobs_exposed": 22699164,
   "exposure_share": 0.14239485603161658,
   "headline": {
     "jobs_exposed": 22699164,
-    "net_employment_change": -2981777,
-    "net_level_pct": -1.8705112982755683,
+    "net_employment_change": -2619586,
+    "net_level_pct": -1.6433035525471178,
     "definitions": {
       "jobs_exposed": "Jobs in tasks Claude is observed performing: sector employment x employment-weighted Anthropic observed exposure (job_exposure.csv) over BLS OEWS occupations. Not a loss estimate.",
       "net_employment_change": "Modelled jobs relative to a no-AI world: displacement offset by creation and demand."
@@ -299,102 +325,140 @@
     "maturity_basis": "data date",
     "annual_effect_nov": {
       "Mining and Logging": {
-        "2025": -0.01348516202104405,
-        "2026": -0.013910455815271283,
-        "2027": -0.011260393197501495,
-        "2028": -0.007458954992894604,
-        "2029": -0.00430731662081002,
-        "2030": -0.002292614595481607
+        "2025": -0.005019364390697122,
+        "2026": -0.005177664641224138,
+        "2027": -0.004191274569232892,
+        "2028": -0.00277632653020575,
+        "2029": -0.0016032430038447412,
+        "2030": -0.0008533429590386124
       },
       "Construction": {
-        "2025": -0.013989240320218158,
-        "2026": -0.014584129977086385,
-        "2027": -0.011010115301315404,
-        "2028": -0.006455453006300502,
-        "2029": -0.0032388366760718323,
-        "2030": -0.0014982425066251415
+        "2025": -0.0012477598748158424,
+        "2026": -0.004867784788035474,
+        "2027": -0.004596511752313376,
+        "2028": -0.002892668056649922,
+        "2029": -0.0014951541770139715,
+        "2030": -0.0007024471216096548
       },
       "Manufacturing": {
-        "2025": -0.017535958287690334,
-        "2026": -0.019005028914238553,
-        "2027": -0.011194852928487112,
-        "2028": -0.004411701452883499,
-        "2029": -0.0014549198479975878,
-        "2030": -0.0004508264666786277
+        "2025": -0.006380201014092111,
+        "2026": -0.006914700797195236,
+        "2027": -0.004073082909708092,
+        "2028": -0.0016051328146302404,
+        "2029": -0.0005293512300455841,
+        "2030": -0.00016402659225653315
       },
       "Trade, Transportation, and Utilities": {
-        "2025": -0.019941621269847522,
-        "2026": -0.02227950699691003,
-        "2027": -0.010867921301913525,
-        "2028": -0.003253491595559141,
-        "2029": -0.0008195555083227862,
-        "2030": -0.00019709111149406044
+        "2025": -0.019277779926331437,
+        "2026": -0.021537839222882653,
+        "2027": -0.010506136501136173,
+        "2028": -0.003145185344894344,
+        "2029": -0.0007922731313099729,
+        "2030": -0.00019053009890240835
       },
       "Information": {
-        "2025": -0.010626344118431968,
-        "2026": -0.012480563990472692,
-        "2027": -0.004492857239183957,
-        "2028": -0.0008913597033129439,
-        "2029": -0.0001522401523712108,
-        "2030": -2.5303556714997844e-05
+        "2025": -0.04553100362019086,
+        "2026": -0.05347583307099671,
+        "2027": -0.019250675203286285,
+        "2028": -0.003819234670561611,
+        "2029": -0.0006523077788087583,
+        "2030": -0.00010841888043094938
       },
       "Financial Activities": {
-        "2025": -0.015549851268096583,
-        "2026": -0.017656389142828893,
-        "2027": -0.007800721523608636,
-        "2028": -0.0020348890755417653,
-        "2029": -0.000449485673298361,
-        "2030": -9.547075085736267e-05
+        "2025": -0.042833749644993896,
+        "2026": -0.048636436396674074,
+        "2027": -0.021487932394447157,
+        "2028": -0.005605322373463312,
+        "2029": -0.001238156974438409,
+        "2030": -0.0002629845244265794
       },
       "Professional and Business Services": {
-        "2025": -0.011295289602389711,
-        "2026": -0.012619509734099504,
-        "2027": -0.0061557842674861,
-        "2028": -0.0018428356096777052,
-        "2029": -0.0004642108425625749,
-        "2030": -0.00011163591727360311
+        "2025": -0.027229386443599776,
+        "2026": -0.030421664195831297,
+        "2027": -0.014839657466360859,
+        "2028": -0.004442496362140641,
+        "2029": -0.0011190661654899847,
+        "2030": -0.00026911904337412196
       },
       "Education and Health Services": {
-        "2025": -0.010592070263590147,
-        "2026": -0.01104249594078182,
-        "2027": -0.008336400848959258,
-        "2028": -0.004887800213655407,
-        "2029": -0.0024523122671403774,
-        "2030": -0.0011344068397434875
+        "2025": -0.009654165916763654,
+        "2026": -0.010064707398510321,
+        "2027": -0.007598231029598862,
+        "2028": -0.004454996337479741,
+        "2029": -0.002235165450900571,
+        "2030": -0.0010339576282496349
       },
       "Leisure and Hospitality": {
-        "2025": -0.01657059858781569,
-        "2026": -0.01748123076739505,
-        "2027": -0.012220272693672762,
-        "2028": -0.006300296088482517,
-        "2029": -0.0027445832892643435,
-        "2030": -0.0011071205724410005
+        "2025": -0.001959561430047348,
+        "2026": -0.0020672485293761417,
+        "2027": -0.0014451122515748852,
+        "2028": -0.0007450435267888512,
+        "2029": -0.000324561573723077,
+        "2030": -0.00013092289700159312
       },
       "Other Services": {
-        "2025": -0.014187023561485301,
-        "2026": -0.014966667104177753,
-        "2027": -0.010462464328861887,
-        "2028": -0.005394038638855084,
-        "2029": -0.0023497924703747564,
-        "2030": -0.000947868332178109
+        "2025": -0.011440872525803867,
+        "2026": -0.012069602177858983,
+        "2027": -0.00843726805510056,
+        "2028": -0.00434992640978886,
+        "2029": -0.0018949482954715505,
+        "2030": -0.0007643915379922442
       },
       "Government": {
-        "2025": -0.008470493216272287,
-        "2026": -0.008657515746568607,
-        "2027": -0.007453083360834542,
-        "2028": -0.00552550473458123,
-        "2029": -0.003659152774204942,
-        "2030": -0.002245486822763522
+        "2025": -0.008332489153437934,
+        "2026": -0.008516464651127834,
+        "2027": -0.007331655274160395,
+        "2028": -0.005435481393187391,
+        "2029": -0.003599536653103315,
+        "2030": -0.0022089026125327524
       },
       "Total Nonfarm": {
-        "2025": -0.01392732600988318,
-        "2026": -0.015082622973772095,
-        "2027": -0.009153457868563156,
-        "2028": -0.004240394724769295,
-        "2029": -0.0018835749022831777,
-        "2030": -0.00085496485082278
+        "2025": -0.014796024053208127,
+        "2026": -0.016514355950029737,
+        "2027": -0.009036637312504078,
+        "2028": -0.0036764286404021435,
+        "2029": -0.00151779639047276,
+        "2030": -0.0006787656887213278
       }
     }
+  },
+  "investment_demand": {
+    "counted": {
+      "Construction": {
+        "jobs": 219404,
+        "channel": "data-center structures",
+        "excess_usd_m": 31011,
+        "ttm_usd_m": 43594,
+        "through": "2025Q2",
+        "comp_per_fte": 84805.0
+      },
+      "Manufacturing": {
+        "jobs": 0,
+        "channel": "computers and peripherals x marginal domestic share",
+        "excess_usd_m": 56071,
+        "domestic_share": 0.0,
+        "net_import_change_usd_m": 66778,
+        "through": "2025Q2",
+        "comp_per_fte": 157725.0
+      }
+    },
+    "not_counted": {
+      "power structures": {
+        "sector": "Utilities (in TTU) / Construction",
+        "excess_over_2022_usd_m": 38351,
+        "through": "2025Q2",
+        "counted": false,
+        "why": "AI share not identifiable from these data (grid and clean-energy investment also grew)"
+      },
+      "electrical transmission apparatus": {
+        "sector": "Manufacturing",
+        "excess_over_2022_usd_m": 14262,
+        "through": "2025Q2",
+        "counted": false,
+        "why": "AI share not identifiable from these data (grid and clean-energy investment also grew)"
+      }
+    },
+    "projection": "observed share x A_nat(t) / A_nat(t_obs): capex follows the national adoption curve"
   },
   "hiring_channel": {
     "method": "Gross displacement goes first through hires not made, up to 12 x the 2015-19 monthly hires rate; any remainder through layoffs. Observed gaps: trailing-12-month JOLTS rate minus 2015-19 average, as of the data month. Lower hiring is partly offset by lower quits, so the observed hires gap is not a net employment effect.",
@@ -402,46 +466,46 @@
       "Total Nonfarm": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 2.4412,
+            "displacement_increment_pp": 2.249,
             "annual_hires_pp": 45.12,
-            "via_hires_pp": 2.4412,
+            "via_hires_pp": 2.249,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2034
+            "predicted_hires_rate_cut_pp_per_month": 0.1874
           },
           "2026": {
-            "displacement_increment_pp": 2.6457,
+            "displacement_increment_pp": 2.4374,
             "annual_hires_pp": 45.12,
-            "via_hires_pp": 2.6457,
+            "via_hires_pp": 2.4374,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2205
+            "predicted_hires_rate_cut_pp_per_month": 0.2031
           },
           "2027": {
-            "displacement_increment_pp": 1.5585,
+            "displacement_increment_pp": 1.4357,
             "annual_hires_pp": 45.12,
-            "via_hires_pp": 1.5585,
+            "via_hires_pp": 1.4357,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1299
+            "predicted_hires_rate_cut_pp_per_month": 0.1196
           },
           "2028": {
-            "displacement_increment_pp": 0.6142,
+            "displacement_increment_pp": 0.5658,
             "annual_hires_pp": 45.12,
-            "via_hires_pp": 0.6142,
+            "via_hires_pp": 0.5658,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0512
+            "predicted_hires_rate_cut_pp_per_month": 0.0471
           },
           "2029": {
-            "displacement_increment_pp": 0.2025,
+            "displacement_increment_pp": 0.1866,
             "annual_hires_pp": 45.12,
-            "via_hires_pp": 0.2025,
+            "via_hires_pp": 0.1866,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0169
+            "predicted_hires_rate_cut_pp_per_month": 0.0155
           },
           "2030": {
-            "displacement_increment_pp": 0.0628,
+            "displacement_increment_pp": 0.0578,
             "annual_hires_pp": 45.12,
-            "via_hires_pp": 0.0628,
+            "via_hires_pp": 0.0578,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0052
+            "predicted_hires_rate_cut_pp_per_month": 0.0048
           }
         },
         "observed_as_of_data_month": {
@@ -462,46 +526,46 @@
       "Mining and Logging": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 1.5521,
+            "displacement_increment_pp": 0.7055,
             "annual_hires_pp": 48.02,
-            "via_hires_pp": 1.5521,
+            "via_hires_pp": 0.7055,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1293
+            "predicted_hires_rate_cut_pp_per_month": 0.0588
           },
           "2026": {
-            "displacement_increment_pp": 1.601,
+            "displacement_increment_pp": 0.7277,
             "annual_hires_pp": 48.02,
-            "via_hires_pp": 1.601,
+            "via_hires_pp": 0.7277,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1334
+            "predicted_hires_rate_cut_pp_per_month": 0.0606
           },
           "2027": {
-            "displacement_increment_pp": 1.296,
+            "displacement_increment_pp": 0.5891,
             "annual_hires_pp": 48.02,
-            "via_hires_pp": 1.296,
+            "via_hires_pp": 0.5891,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.108
+            "predicted_hires_rate_cut_pp_per_month": 0.0491
           },
           "2028": {
-            "displacement_increment_pp": 0.8585,
+            "displacement_increment_pp": 0.3902,
             "annual_hires_pp": 48.02,
-            "via_hires_pp": 0.8585,
+            "via_hires_pp": 0.3902,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0715
+            "predicted_hires_rate_cut_pp_per_month": 0.0325
           },
           "2029": {
-            "displacement_increment_pp": 0.4957,
+            "displacement_increment_pp": 0.2253,
             "annual_hires_pp": 48.02,
-            "via_hires_pp": 0.4957,
+            "via_hires_pp": 0.2253,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0413
+            "predicted_hires_rate_cut_pp_per_month": 0.0188
           },
           "2030": {
-            "displacement_increment_pp": 0.2639,
+            "displacement_increment_pp": 0.1199,
             "annual_hires_pp": 48.02,
-            "via_hires_pp": 0.2639,
+            "via_hires_pp": 0.1199,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.022
+            "predicted_hires_rate_cut_pp_per_month": 0.01
           }
         },
         "observed_as_of_data_month": {
@@ -522,46 +586,46 @@
       "Construction": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 1.6897,
+            "displacement_increment_pp": 0.9657,
             "annual_hires_pp": 63.32,
-            "via_hires_pp": 1.6897,
+            "via_hires_pp": 0.9657,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1408
+            "predicted_hires_rate_cut_pp_per_month": 0.0805
           },
           "2026": {
-            "displacement_increment_pp": 1.7616,
+            "displacement_increment_pp": 1.0067,
             "annual_hires_pp": 63.32,
-            "via_hires_pp": 1.7616,
+            "via_hires_pp": 1.0067,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1468
+            "predicted_hires_rate_cut_pp_per_month": 0.0839
           },
           "2027": {
-            "displacement_increment_pp": 1.3299,
+            "displacement_increment_pp": 0.76,
             "annual_hires_pp": 63.32,
-            "via_hires_pp": 1.3299,
+            "via_hires_pp": 0.76,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1108
+            "predicted_hires_rate_cut_pp_per_month": 0.0633
           },
           "2028": {
-            "displacement_increment_pp": 0.7797,
+            "displacement_increment_pp": 0.4456,
             "annual_hires_pp": 63.32,
-            "via_hires_pp": 0.7797,
+            "via_hires_pp": 0.4456,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.065
+            "predicted_hires_rate_cut_pp_per_month": 0.0371
           },
           "2029": {
-            "displacement_increment_pp": 0.3912,
+            "displacement_increment_pp": 0.2236,
             "annual_hires_pp": 63.32,
-            "via_hires_pp": 0.3912,
+            "via_hires_pp": 0.2236,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0326
+            "predicted_hires_rate_cut_pp_per_month": 0.0186
           },
           "2030": {
-            "displacement_increment_pp": 0.181,
+            "displacement_increment_pp": 0.1034,
             "annual_hires_pp": 63.32,
-            "via_hires_pp": 0.181,
+            "via_hires_pp": 0.1034,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0151
+            "predicted_hires_rate_cut_pp_per_month": 0.0086
           }
         },
         "observed_as_of_data_month": {
@@ -582,46 +646,46 @@
       "Manufacturing": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 2.5237,
+            "displacement_increment_pp": 1.4081,
             "annual_hires_pp": 30.32,
-            "via_hires_pp": 2.5237,
+            "via_hires_pp": 1.4081,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2103
+            "predicted_hires_rate_cut_pp_per_month": 0.1173
           },
           "2026": {
-            "displacement_increment_pp": 2.7351,
+            "displacement_increment_pp": 1.5261,
             "annual_hires_pp": 30.32,
-            "via_hires_pp": 2.7351,
+            "via_hires_pp": 1.5261,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2279
+            "predicted_hires_rate_cut_pp_per_month": 0.1272
           },
           "2027": {
-            "displacement_increment_pp": 1.6111,
+            "displacement_increment_pp": 0.8989,
             "annual_hires_pp": 30.32,
-            "via_hires_pp": 1.6111,
+            "via_hires_pp": 0.8989,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1343
+            "predicted_hires_rate_cut_pp_per_month": 0.0749
           },
           "2028": {
-            "displacement_increment_pp": 0.6349,
+            "displacement_increment_pp": 0.3543,
             "annual_hires_pp": 30.32,
-            "via_hires_pp": 0.6349,
+            "via_hires_pp": 0.3543,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0529
+            "predicted_hires_rate_cut_pp_per_month": 0.0295
           },
           "2029": {
-            "displacement_increment_pp": 0.2094,
+            "displacement_increment_pp": 0.1168,
             "annual_hires_pp": 30.32,
-            "via_hires_pp": 0.2094,
+            "via_hires_pp": 0.1168,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0174
+            "predicted_hires_rate_cut_pp_per_month": 0.0097
           },
           "2030": {
-            "displacement_increment_pp": 0.0649,
+            "displacement_increment_pp": 0.0362,
             "annual_hires_pp": 30.32,
-            "via_hires_pp": 0.0649,
+            "via_hires_pp": 0.0362,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0054
+            "predicted_hires_rate_cut_pp_per_month": 0.003
           }
         },
         "observed_as_of_data_month": {
@@ -642,44 +706,44 @@
       "Trade, Transportation, and Utilities": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 2.69,
+            "displacement_increment_pp": 2.6236,
             "annual_hires_pp": 48.36,
-            "via_hires_pp": 2.69,
+            "via_hires_pp": 2.6236,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2242
+            "predicted_hires_rate_cut_pp_per_month": 0.2186
           },
           "2026": {
-            "displacement_increment_pp": 3.0053,
+            "displacement_increment_pp": 2.9312,
             "annual_hires_pp": 48.36,
-            "via_hires_pp": 3.0053,
+            "via_hires_pp": 2.9312,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2504
+            "predicted_hires_rate_cut_pp_per_month": 0.2443
           },
           "2027": {
-            "displacement_increment_pp": 1.466,
+            "displacement_increment_pp": 1.4298,
             "annual_hires_pp": 48.36,
-            "via_hires_pp": 1.466,
+            "via_hires_pp": 1.4298,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1222
+            "predicted_hires_rate_cut_pp_per_month": 0.1192
           },
           "2028": {
-            "displacement_increment_pp": 0.4389,
+            "displacement_increment_pp": 0.428,
             "annual_hires_pp": 48.36,
-            "via_hires_pp": 0.4389,
+            "via_hires_pp": 0.428,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0366
+            "predicted_hires_rate_cut_pp_per_month": 0.0357
           },
           "2029": {
-            "displacement_increment_pp": 0.1106,
+            "displacement_increment_pp": 0.1078,
             "annual_hires_pp": 48.36,
-            "via_hires_pp": 0.1106,
+            "via_hires_pp": 0.1078,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0092
+            "predicted_hires_rate_cut_pp_per_month": 0.009
           },
           "2030": {
-            "displacement_increment_pp": 0.0266,
+            "displacement_increment_pp": 0.0259,
             "annual_hires_pp": 48.36,
-            "via_hires_pp": 0.0266,
+            "via_hires_pp": 0.0259,
             "via_layoffs_pp": 0.0,
             "predicted_hires_rate_cut_pp_per_month": 0.0022
           }
@@ -702,46 +766,46 @@
       "Information": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 3.0269,
+            "displacement_increment_pp": 6.5174,
             "annual_hires_pp": 36.94,
-            "via_hires_pp": 3.0269,
+            "via_hires_pp": 6.5174,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2522
+            "predicted_hires_rate_cut_pp_per_month": 0.5431
           },
           "2026": {
-            "displacement_increment_pp": 3.5551,
+            "displacement_increment_pp": 7.6546,
             "annual_hires_pp": 36.94,
-            "via_hires_pp": 3.5551,
+            "via_hires_pp": 7.6546,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2963
+            "predicted_hires_rate_cut_pp_per_month": 0.6379
           },
           "2027": {
-            "displacement_increment_pp": 1.2798,
+            "displacement_increment_pp": 2.7556,
             "annual_hires_pp": 36.94,
-            "via_hires_pp": 1.2798,
+            "via_hires_pp": 2.7556,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1066
+            "predicted_hires_rate_cut_pp_per_month": 0.2296
           },
           "2028": {
-            "displacement_increment_pp": 0.2539,
+            "displacement_increment_pp": 0.5467,
             "annual_hires_pp": 36.94,
-            "via_hires_pp": 0.2539,
+            "via_hires_pp": 0.5467,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0212
+            "predicted_hires_rate_cut_pp_per_month": 0.0456
           },
           "2029": {
-            "displacement_increment_pp": 0.0434,
+            "displacement_increment_pp": 0.0934,
             "annual_hires_pp": 36.94,
-            "via_hires_pp": 0.0434,
+            "via_hires_pp": 0.0934,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0036
+            "predicted_hires_rate_cut_pp_per_month": 0.0078
           },
           "2030": {
-            "displacement_increment_pp": 0.0072,
+            "displacement_increment_pp": 0.0155,
             "annual_hires_pp": 36.94,
-            "via_hires_pp": 0.0072,
+            "via_hires_pp": 0.0155,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0006
+            "predicted_hires_rate_cut_pp_per_month": 0.0013
           }
         },
         "observed_as_of_data_month": {
@@ -762,46 +826,46 @@
       "Financial Activities": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 2.6493,
+            "displacement_increment_pp": 5.3777,
             "annual_hires_pp": 29.48,
-            "via_hires_pp": 2.6493,
+            "via_hires_pp": 5.3777,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2208
+            "predicted_hires_rate_cut_pp_per_month": 0.4481
           },
           "2026": {
-            "displacement_increment_pp": 3.0082,
+            "displacement_increment_pp": 6.1062,
             "annual_hires_pp": 29.48,
-            "via_hires_pp": 3.0082,
+            "via_hires_pp": 6.1062,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2507
+            "predicted_hires_rate_cut_pp_per_month": 0.5089
           },
           "2027": {
-            "displacement_increment_pp": 1.3291,
+            "displacement_increment_pp": 2.6978,
             "annual_hires_pp": 29.48,
-            "via_hires_pp": 1.3291,
+            "via_hires_pp": 2.6978,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1108
+            "predicted_hires_rate_cut_pp_per_month": 0.2248
           },
           "2028": {
-            "displacement_increment_pp": 0.3467,
+            "displacement_increment_pp": 0.7037,
             "annual_hires_pp": 29.48,
-            "via_hires_pp": 0.3467,
+            "via_hires_pp": 0.7037,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0289
+            "predicted_hires_rate_cut_pp_per_month": 0.0586
           },
           "2029": {
-            "displacement_increment_pp": 0.0766,
+            "displacement_increment_pp": 0.1554,
             "annual_hires_pp": 29.48,
-            "via_hires_pp": 0.0766,
+            "via_hires_pp": 0.1554,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0064
+            "predicted_hires_rate_cut_pp_per_month": 0.013
           },
           "2030": {
-            "displacement_increment_pp": 0.0163,
+            "displacement_increment_pp": 0.033,
             "annual_hires_pp": 29.48,
-            "via_hires_pp": 0.0163,
+            "via_hires_pp": 0.033,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0014
+            "predicted_hires_rate_cut_pp_per_month": 0.0028
           }
         },
         "observed_as_of_data_month": {
@@ -822,46 +886,46 @@
       "Professional and Business Services": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 2.4342,
+            "displacement_increment_pp": 4.0276,
             "annual_hires_pp": 65.52,
-            "via_hires_pp": 2.4342,
+            "via_hires_pp": 4.0276,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2028
+            "predicted_hires_rate_cut_pp_per_month": 0.3356
           },
           "2026": {
-            "displacement_increment_pp": 2.7195,
+            "displacement_increment_pp": 4.4997,
             "annual_hires_pp": 65.52,
-            "via_hires_pp": 2.7195,
+            "via_hires_pp": 4.4997,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.2266
+            "predicted_hires_rate_cut_pp_per_month": 0.375
           },
           "2027": {
-            "displacement_increment_pp": 1.3266,
+            "displacement_increment_pp": 2.195,
             "annual_hires_pp": 65.52,
-            "via_hires_pp": 1.3266,
+            "via_hires_pp": 2.195,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1105
+            "predicted_hires_rate_cut_pp_per_month": 0.1829
           },
           "2028": {
-            "displacement_increment_pp": 0.3971,
+            "displacement_increment_pp": 0.6571,
             "annual_hires_pp": 65.52,
-            "via_hires_pp": 0.3971,
+            "via_hires_pp": 0.6571,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0331
+            "predicted_hires_rate_cut_pp_per_month": 0.0548
           },
           "2029": {
-            "displacement_increment_pp": 0.1,
+            "displacement_increment_pp": 0.1655,
             "annual_hires_pp": 65.52,
-            "via_hires_pp": 0.1,
+            "via_hires_pp": 0.1655,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0083
+            "predicted_hires_rate_cut_pp_per_month": 0.0138
           },
           "2030": {
-            "displacement_increment_pp": 0.0241,
+            "displacement_increment_pp": 0.0398,
             "annual_hires_pp": 65.52,
-            "via_hires_pp": 0.0241,
+            "via_hires_pp": 0.0398,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.002
+            "predicted_hires_rate_cut_pp_per_month": 0.0033
           }
         },
         "observed_as_of_data_month": {
@@ -882,46 +946,46 @@
       "Education and Health Services": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 1.6409,
+            "displacement_increment_pp": 1.5471,
             "annual_hires_pp": 34.94,
-            "via_hires_pp": 1.6409,
+            "via_hires_pp": 1.5471,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1367
+            "predicted_hires_rate_cut_pp_per_month": 0.1289
           },
           "2026": {
-            "displacement_increment_pp": 1.7106,
+            "displacement_increment_pp": 1.6129,
             "annual_hires_pp": 34.94,
-            "via_hires_pp": 1.7106,
+            "via_hires_pp": 1.6129,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1426
+            "predicted_hires_rate_cut_pp_per_month": 0.1344
           },
           "2027": {
-            "displacement_increment_pp": 1.2914,
+            "displacement_increment_pp": 1.2176,
             "annual_hires_pp": 34.94,
-            "via_hires_pp": 1.2914,
+            "via_hires_pp": 1.2176,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1076
+            "predicted_hires_rate_cut_pp_per_month": 0.1015
           },
           "2028": {
-            "displacement_increment_pp": 0.7572,
+            "displacement_increment_pp": 0.7139,
             "annual_hires_pp": 34.94,
-            "via_hires_pp": 0.7572,
+            "via_hires_pp": 0.7139,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0631
+            "predicted_hires_rate_cut_pp_per_month": 0.0595
           },
           "2029": {
-            "displacement_increment_pp": 0.3799,
+            "displacement_increment_pp": 0.3582,
             "annual_hires_pp": 34.94,
-            "via_hires_pp": 0.3799,
+            "via_hires_pp": 0.3582,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0317
+            "predicted_hires_rate_cut_pp_per_month": 0.0298
           },
           "2030": {
-            "displacement_increment_pp": 0.1757,
+            "displacement_increment_pp": 0.1657,
             "annual_hires_pp": 34.94,
-            "via_hires_pp": 0.1757,
+            "via_hires_pp": 0.1657,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0146
+            "predicted_hires_rate_cut_pp_per_month": 0.0138
           }
         },
         "observed_as_of_data_month": {
@@ -942,46 +1006,46 @@
       "Leisure and Hospitality": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 1.9819,
+            "displacement_increment_pp": 0.5208,
             "annual_hires_pp": 78.14,
-            "via_hires_pp": 1.9819,
+            "via_hires_pp": 0.5208,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1652
+            "predicted_hires_rate_cut_pp_per_month": 0.0434
           },
           "2026": {
-            "displacement_increment_pp": 2.0908,
+            "displacement_increment_pp": 0.5494,
             "annual_hires_pp": 78.14,
-            "via_hires_pp": 2.0908,
+            "via_hires_pp": 0.5494,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1742
+            "predicted_hires_rate_cut_pp_per_month": 0.0458
           },
           "2027": {
-            "displacement_increment_pp": 1.4616,
+            "displacement_increment_pp": 0.384,
             "annual_hires_pp": 78.14,
-            "via_hires_pp": 1.4616,
+            "via_hires_pp": 0.384,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1218
+            "predicted_hires_rate_cut_pp_per_month": 0.032
           },
           "2028": {
-            "displacement_increment_pp": 0.7535,
+            "displacement_increment_pp": 0.198,
             "annual_hires_pp": 78.14,
-            "via_hires_pp": 0.7535,
+            "via_hires_pp": 0.198,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0628
+            "predicted_hires_rate_cut_pp_per_month": 0.0165
           },
           "2029": {
-            "displacement_increment_pp": 0.3283,
+            "displacement_increment_pp": 0.0863,
             "annual_hires_pp": 78.14,
-            "via_hires_pp": 0.3283,
+            "via_hires_pp": 0.0863,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0274
+            "predicted_hires_rate_cut_pp_per_month": 0.0072
           },
           "2030": {
-            "displacement_increment_pp": 0.1324,
+            "displacement_increment_pp": 0.0348,
             "annual_hires_pp": 78.14,
-            "via_hires_pp": 0.1324,
+            "via_hires_pp": 0.0348,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.011
+            "predicted_hires_rate_cut_pp_per_month": 0.0029
           }
         },
         "observed_as_of_data_month": {
@@ -1002,46 +1066,46 @@
       "Other Services": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 1.8085,
+            "displacement_increment_pp": 1.5338,
             "annual_hires_pp": 44.12,
-            "via_hires_pp": 1.8085,
+            "via_hires_pp": 1.5338,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1507
+            "predicted_hires_rate_cut_pp_per_month": 0.1278
           },
           "2026": {
-            "displacement_increment_pp": 1.9078,
+            "displacement_increment_pp": 1.6181,
             "annual_hires_pp": 44.12,
-            "via_hires_pp": 1.9078,
+            "via_hires_pp": 1.6181,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.159
+            "predicted_hires_rate_cut_pp_per_month": 0.1348
           },
           "2027": {
-            "displacement_increment_pp": 1.3337,
+            "displacement_increment_pp": 1.1312,
             "annual_hires_pp": 44.12,
-            "via_hires_pp": 1.3337,
+            "via_hires_pp": 1.1312,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.1111
+            "predicted_hires_rate_cut_pp_per_month": 0.0943
           },
           "2028": {
-            "displacement_increment_pp": 0.6876,
+            "displacement_increment_pp": 0.5832,
             "annual_hires_pp": 44.12,
-            "via_hires_pp": 0.6876,
+            "via_hires_pp": 0.5832,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0573
+            "predicted_hires_rate_cut_pp_per_month": 0.0486
           },
           "2029": {
-            "displacement_increment_pp": 0.2995,
+            "displacement_increment_pp": 0.254,
             "annual_hires_pp": 44.12,
-            "via_hires_pp": 0.2995,
+            "via_hires_pp": 0.254,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.025
+            "predicted_hires_rate_cut_pp_per_month": 0.0212
           },
           "2030": {
-            "displacement_increment_pp": 0.1208,
+            "displacement_increment_pp": 0.1025,
             "annual_hires_pp": 44.12,
-            "via_hires_pp": 0.1208,
+            "via_hires_pp": 0.1025,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0101
+            "predicted_hires_rate_cut_pp_per_month": 0.0085
           }
         },
         "observed_as_of_data_month": {
@@ -1062,46 +1126,46 @@
       "Government": {
         "by_year": {
           "2025": {
-            "displacement_increment_pp": 1.1492,
+            "displacement_increment_pp": 1.1354,
             "annual_hires_pp": 18.92,
-            "via_hires_pp": 1.1492,
+            "via_hires_pp": 1.1354,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0958
+            "predicted_hires_rate_cut_pp_per_month": 0.0946
           },
           "2026": {
-            "displacement_increment_pp": 1.1746,
+            "displacement_increment_pp": 1.1605,
             "annual_hires_pp": 18.92,
-            "via_hires_pp": 1.1746,
+            "via_hires_pp": 1.1605,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0979
+            "predicted_hires_rate_cut_pp_per_month": 0.0967
           },
           "2027": {
-            "displacement_increment_pp": 1.0112,
+            "displacement_increment_pp": 0.999,
             "annual_hires_pp": 18.92,
-            "via_hires_pp": 1.0112,
+            "via_hires_pp": 0.999,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0843
+            "predicted_hires_rate_cut_pp_per_month": 0.0833
           },
           "2028": {
-            "displacement_increment_pp": 0.7496,
+            "displacement_increment_pp": 0.7406,
             "annual_hires_pp": 18.92,
-            "via_hires_pp": 0.7496,
+            "via_hires_pp": 0.7406,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0625
+            "predicted_hires_rate_cut_pp_per_month": 0.0617
           },
           "2029": {
-            "displacement_increment_pp": 0.4964,
+            "displacement_increment_pp": 0.4905,
             "annual_hires_pp": 18.92,
-            "via_hires_pp": 0.4964,
+            "via_hires_pp": 0.4905,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0414
+            "predicted_hires_rate_cut_pp_per_month": 0.0409
           },
           "2030": {
-            "displacement_increment_pp": 0.3046,
+            "displacement_increment_pp": 0.301,
             "annual_hires_pp": 18.92,
-            "via_hires_pp": 0.3046,
+            "via_hires_pp": 0.301,
             "via_layoffs_pp": 0.0,
-            "predicted_hires_rate_cut_pp_per_month": 0.0254
+            "predicted_hires_rate_cut_pp_per_month": 0.0251
           }
         },
         "observed_as_of_data_month": {
@@ -1122,13 +1186,15 @@
     }
   },
   "manifest": {
-    "model_version": "2.0.0+hires",
+    "model_version": "2.0.0+invest",
     "model_stages": [
       "port",
       "split",
       "lag",
       "manifest",
-      "hires"
+      "hires",
+      "exposure",
+      "invest"
     ],
     "parameters": {
       "lag_months": 24,

@@ -6,57 +6,443 @@
     "dashboard": "https://www.jedmiller.me/analysis/ai-labor-impact-projections"
   },
   "claims": [
-    {"id": 1, "claim": "US net employment impact, 2026", "source": "dashboard", "type": "national", "year": 2026,
-     "published": [{"value": -8.48, "text": "-8.48% (moderate), at 71% confidence", "provenance": "model_projection_level"}],
-     "scorecard": {"actual": "Total nonfarm +0.5% (158.4M to 159.2M); unemployment 4.0%, down from 4.5%", "verdict": "Miss"}},
-    {"id": 2, "claim": "Jobs at risk vs. new jobs, 2026", "source": "dashboard", "type": "national_jobs", "year": 2026,
-     "published": [{"value": null, "text": "16.6M at risk, 5.3M created, -12.5M net", "provenance": "model_components_inconsistent",
-                    "note": "16.6M - 5.3M = 11.3M, not 12.5M: the cards omit the market-maturity factor applied to creation in the net figure"}],
-     "scorecard": {"actual": "No aggregate displacement of this size in payrolls", "verdict": "Miss"}},
-    {"id": 3, "claim": "Information / Technology, 2026", "source": "dashboard; oct_2025_essay", "type": "sector", "sector": "Information", "year": 2026,
-     "published": [{"value": -2.74, "text": "-2.7% (dashboard)", "provenance": "dashboard_fallback"},
-                   {"value": -4.45, "text": "-4.45% (essay)", "provenance": "model_current_level"}],
-     "scorecard": {"actual": "-3.8% (2.85M to 2.74M)", "verdict": "Hit"}},
-    {"id": 4, "claim": "Finance, 2026", "source": "dashboard", "type": "sector", "sector": "Financial Activities", "year": 2026,
-     "published": [{"value": -6.00, "text": "-6.0%", "provenance": "dashboard_fallback"}],
-     "scorecard": {"actual": "-1.1% (9.19M to 9.08M); mostly slower hiring, not layoffs", "verdict": "Partial"}},
-    {"id": 5, "claim": "Professional services, 2026", "source": "dashboard; oct_2025_essay", "type": "sector", "sector": "Professional and Business Services", "year": 2026,
-     "published": [{"value": -3.00, "text": "-3.0% (dashboard)", "provenance": "dashboard_fallback"},
-                   {"value": -3.45, "text": "-3.45% (essay)", "provenance": "model_current_level"}],
-     "scorecard": {"actual": "+0.9% (22.39M to 22.59M)", "verdict": "Miss"}},
-    {"id": 6, "claim": "Manufacturing, 2026", "source": "dashboard; oct_2025_essay", "type": "sector", "sector": "Manufacturing", "year": 2026,
-     "published": [{"value": -5.85, "text": "-5.8% (dashboard)", "provenance": "dashboard_fallback"},
-                   {"value": -11.03, "text": "-11.03% (essay)", "provenance": "model_current_level"}],
-     "scorecard": {"actual": "+0.8% (12.59M to 12.70M)", "verdict": "Miss"}},
-    {"id": 7, "claim": "Healthcare, 2026", "source": "dashboard", "type": "sector", "sector": "Education and Health Services", "year": 2026,
-     "published": [{"value": -0.69, "text": "-0.7%", "provenance": "dashboard_fallback"}],
-     "scorecard": {"actual": "+1.8% (18.27M to 18.60M), health care subsector", "verdict": "Miss"},
-     "note": "Scorecard actual is the health care subsector; the model only has the Education and Health Services supersector."},
-    {"id": 8, "claim": "Retail and transportation, 2026", "source": "dashboard", "type": "sector", "sector": "Trade, Transportation, and Utilities", "year": 2026,
-     "published": [{"value": -5.00, "text": "-5.0% (retail)", "provenance": "dashboard_fallback"},
-                   {"value": -4.34, "text": "-4.3% (transportation)", "provenance": "dashboard_fallback"}],
-     "scorecard": {"actual": "+0.2% and +0.9% (subsectors)", "verdict": "Miss"},
-     "note": "Retail and Transportation are subsectors; the model only has Trade, Transportation, and Utilities."},
-    {"id": 9, "claim": "Augmentation outweighs automation in US AI use", "source": "oct_2025_essay", "type": "aei_share",
-     "published": [{"value": 50.93, "text": "US 51% augmentation vs. 49% global", "provenance": "model_input"}],
-     "scorecard": {"actual": "Augmentation just over half of Claude.ai use in Jan 2026 Economic Index; edged up again in Mar 2026", "verdict": "Hit"}},
-    {"id": 10, "claim": "Displacement comes 18 to 36 months before creation", "source": "june_2025_essay", "type": "qualitative",
-     "published": [{"value": null, "text": "Losses first, new roles later", "provenance": "essay_text"}],
-     "scorecard": {"actual": "Early losses showed up as fewer hires of 22-25-year-olds in exposed jobs; creation side not yet measurable", "verdict": "Partial"}},
-    {"id": 11, "claim": "Information sector, net", "source": "june_2025_essay", "type": "sector", "sector": "Information", "year": 2026,
-     "published": [{"value": 12.0, "text": "+12%", "provenance": "essay_text"}],
-     "scorecard": {"actual": "-3.8%", "verdict": "Miss"}},
-    {"id": 12, "claim": "Quarterly model updates, next in January 2026", "source": "oct_2025_essay", "type": "commitment",
-     "published": [{"value": null, "text": "Update after each Economic Index release", "provenance": "essay_text"}],
-     "scorecard": {"actual": "Last model run 16 October 2025", "verdict": "Miss"}},
-    {"id": 13, "claim": "US net employment impact, 2028", "source": "dashboard", "type": "national", "year": 2028,
-     "published": [{"value": -5.95, "text": "-5.95%", "provenance": "model_projection_level"}],
-     "scorecard": {"actual": "Score in 2028", "verdict": "Too early"}},
-    {"id": 14, "claim": "Technology, 2028", "source": "dashboard", "type": "sector", "sector": "Information", "year": 2028,
-     "published": [{"value": -12.26, "text": "-12.3% (peak year)", "provenance": "dashboard_fallback"}],
-     "scorecard": {"actual": "Score in 2028", "verdict": "Too early"}},
-    {"id": 15, "claim": "Information and Professional Services, 2028", "source": "oct_2025_essay", "type": "qualitative", "year": 2028,
-     "published": [{"value": null, "text": "Further -0.60 to -0.66 pp", "provenance": "essay_text"}],
-     "scorecard": {"actual": "Score in 2028", "verdict": "Too early"}}
+    {
+      "id": 1,
+      "claim": "US net employment impact, 2026",
+      "source": "dashboard",
+      "type": "national",
+      "year": 2026,
+      "published": [
+        {
+          "value": -8.48,
+          "text": "-8.48% (moderate), at 71% confidence",
+          "provenance": "model_projection_level"
+        }
+      ],
+      "scorecard": {
+        "actual": "Total nonfarm +0.5% (158.4M to 159.2M); unemployment 4.0%, down from 4.5%",
+        "verdict": "Miss"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 2,
+      "claim": "Jobs at risk vs. new jobs, 2026",
+      "source": "dashboard",
+      "type": "national_jobs",
+      "year": 2026,
+      "published": [
+        {
+          "value": null,
+          "text": "16.6M at risk, 5.3M created, -12.5M net",
+          "provenance": "model_components_inconsistent",
+          "note": "16.6M - 5.3M = 11.3M, not 12.5M: the cards omit the market-maturity factor applied to creation in the net figure"
+        }
+      ],
+      "scorecard": {
+        "actual": "No aggregate displacement of this size in payrolls",
+        "verdict": "Miss"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 3,
+      "claim": "Information / Technology, 2026",
+      "source": "dashboard; oct_2025_essay",
+      "type": "sector",
+      "sector": "Information",
+      "year": 2026,
+      "published": [
+        {
+          "value": -2.74,
+          "text": "-2.7% (dashboard)",
+          "provenance": "dashboard_fallback"
+        },
+        {
+          "value": -4.45,
+          "text": "-4.45% (essay)",
+          "provenance": "model_current_level"
+        }
+      ],
+      "scorecard": {
+        "actual": "-3.8% (2.85M to 2.74M)",
+        "verdict": "Hit"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 4,
+      "claim": "Finance, 2026",
+      "source": "dashboard",
+      "type": "sector",
+      "sector": "Financial Activities",
+      "year": 2026,
+      "published": [
+        {
+          "value": -6.0,
+          "text": "-6.0%",
+          "provenance": "dashboard_fallback"
+        }
+      ],
+      "scorecard": {
+        "actual": "-1.1% (9.19M to 9.08M); mostly slower hiring, not layoffs",
+        "verdict": "Partial"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 5,
+      "claim": "Professional services, 2026",
+      "source": "dashboard; oct_2025_essay",
+      "type": "sector",
+      "sector": "Professional and Business Services",
+      "year": 2026,
+      "published": [
+        {
+          "value": -3.0,
+          "text": "-3.0% (dashboard)",
+          "provenance": "dashboard_fallback"
+        },
+        {
+          "value": -3.45,
+          "text": "-3.45% (essay)",
+          "provenance": "model_current_level"
+        }
+      ],
+      "scorecard": {
+        "actual": "+0.9% (22.39M to 22.59M)",
+        "verdict": "Miss"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 6,
+      "claim": "Manufacturing, 2026",
+      "source": "dashboard; oct_2025_essay",
+      "type": "sector",
+      "sector": "Manufacturing",
+      "year": 2026,
+      "published": [
+        {
+          "value": -5.85,
+          "text": "-5.8% (dashboard)",
+          "provenance": "dashboard_fallback"
+        },
+        {
+          "value": -11.03,
+          "text": "-11.03% (essay)",
+          "provenance": "model_current_level"
+        }
+      ],
+      "scorecard": {
+        "actual": "+0.8% (12.59M to 12.70M)",
+        "verdict": "Miss"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 7,
+      "claim": "Healthcare, 2026",
+      "source": "dashboard",
+      "type": "sector",
+      "sector": "Education and Health Services",
+      "year": 2026,
+      "published": [
+        {
+          "value": -0.69,
+          "text": "-0.7%",
+          "provenance": "dashboard_fallback"
+        }
+      ],
+      "scorecard": {
+        "actual": "+1.8% (18.27M to 18.60M), health care subsector",
+        "verdict": "Miss"
+      },
+      "note": "Scorecard actual is the health care subsector; the model only has the Education and Health Services supersector.",
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 8,
+      "claim": "Retail and transportation, 2026",
+      "source": "dashboard",
+      "type": "sector",
+      "sector": "Trade, Transportation, and Utilities",
+      "year": 2026,
+      "published": [
+        {
+          "value": -5.0,
+          "text": "-5.0% (retail)",
+          "provenance": "dashboard_fallback"
+        },
+        {
+          "value": -4.34,
+          "text": "-4.3% (transportation)",
+          "provenance": "dashboard_fallback"
+        }
+      ],
+      "scorecard": {
+        "actual": "+0.2% and +0.9% (subsectors)",
+        "verdict": "Miss"
+      },
+      "note": "Retail and Transportation are subsectors; the model only has Trade, Transportation, and Utilities.",
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 9,
+      "claim": "Augmentation outweighs automation in US AI use",
+      "source": "oct_2025_essay",
+      "type": "aei_share",
+      "published": [
+        {
+          "value": 50.93,
+          "text": "US 51% augmentation vs. 49% global",
+          "provenance": "model_input"
+        }
+      ],
+      "scorecard": {
+        "actual": "Augmentation just over half of Claude.ai use in Jan 2026 Economic Index; edged up again in Mar 2026",
+        "verdict": "Hit"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 10,
+      "claim": "Displacement comes 18 to 36 months before creation",
+      "source": "june_2025_essay",
+      "type": "qualitative",
+      "published": [
+        {
+          "value": null,
+          "text": "Losses first, new roles later",
+          "provenance": "essay_text"
+        }
+      ],
+      "scorecard": {
+        "actual": "Early losses showed up as fewer hires of 22-25-year-olds in exposed jobs; creation side not yet measurable",
+        "verdict": "Partial"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 11,
+      "claim": "Information sector, net",
+      "source": "june_2025_essay",
+      "type": "sector",
+      "sector": "Information",
+      "year": 2026,
+      "published": [
+        {
+          "value": 12.0,
+          "text": "+12%",
+          "provenance": "essay_text"
+        }
+      ],
+      "scorecard": {
+        "actual": "-3.8%",
+        "verdict": "Miss"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 12,
+      "claim": "Quarterly model updates, next in January 2026",
+      "source": "oct_2025_essay",
+      "type": "commitment",
+      "published": [
+        {
+          "value": null,
+          "text": "Update after each Economic Index release",
+          "provenance": "essay_text"
+        }
+      ],
+      "scorecard": {
+        "actual": "Last model run 16 October 2025",
+        "verdict": "Miss"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 13,
+      "claim": "US net employment impact, 2028",
+      "source": "dashboard",
+      "type": "national",
+      "year": 2028,
+      "published": [
+        {
+          "value": -5.95,
+          "text": "-5.95%",
+          "provenance": "model_projection_level"
+        }
+      ],
+      "scorecard": {
+        "actual": "Score in 2028",
+        "verdict": "Too early"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 14,
+      "claim": "Technology, 2028",
+      "source": "dashboard",
+      "type": "sector",
+      "sector": "Information",
+      "year": 2028,
+      "published": [
+        {
+          "value": -12.26,
+          "text": "-12.3% (peak year)",
+          "provenance": "dashboard_fallback"
+        }
+      ],
+      "scorecard": {
+        "actual": "Score in 2028",
+        "verdict": "Too early"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 15,
+      "claim": "Information and Professional Services, 2028",
+      "source": "oct_2025_essay",
+      "type": "qualitative",
+      "year": 2028,
+      "published": [
+        {
+          "value": null,
+          "text": "Further -0.60 to -0.66 pp",
+          "provenance": "essay_text"
+        }
+      ],
+      "scorecard": {
+        "actual": "Score in 2028",
+        "verdict": "Too early"
+      },
+      "origin": "scorecard_2026-12"
+    },
+    {
+      "id": 16,
+      "claim": "US AI effect on payrolls, 2027",
+      "source": "model v2.0.0, frozen 16 Dec 2026",
+      "type": "national",
+      "year": 2027,
+      "origin": "frozen_2027",
+      "published": [
+        {
+          "value": -0.9,
+          "text": "-0.90 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "provenance": "model_annual_effect_frozen"
+        }
+      ],
+      "scorecard": {
+        "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+        "verdict": "Too early"
+      },
+      "frozen_run": "data/forecasts/2027-frozen"
+    },
+    {
+      "id": 17,
+      "claim": "Information, 2027",
+      "source": "model v2.0.0, frozen 16 Dec 2026",
+      "type": "sector",
+      "year": 2027,
+      "origin": "frozen_2027",
+      "published": [
+        {
+          "value": -1.91,
+          "text": "-1.91 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "provenance": "model_annual_effect_frozen"
+        }
+      ],
+      "scorecard": {
+        "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+        "verdict": "Too early"
+      },
+      "frozen_run": "data/forecasts/2027-frozen",
+      "sector": "Information"
+    },
+    {
+      "id": 18,
+      "claim": "Financial Activities, 2027",
+      "source": "model v2.0.0, frozen 16 Dec 2026",
+      "type": "sector",
+      "year": 2027,
+      "origin": "frozen_2027",
+      "published": [
+        {
+          "value": -2.14,
+          "text": "-2.14 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "provenance": "model_annual_effect_frozen"
+        }
+      ],
+      "scorecard": {
+        "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+        "verdict": "Too early"
+      },
+      "frozen_run": "data/forecasts/2027-frozen",
+      "sector": "Financial Activities"
+    },
+    {
+      "id": 19,
+      "claim": "Professional and Business Services, 2027",
+      "source": "model v2.0.0, frozen 16 Dec 2026",
+      "type": "sector",
+      "year": 2027,
+      "origin": "frozen_2027",
+      "published": [
+        {
+          "value": -1.47,
+          "text": "-1.47 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "provenance": "model_annual_effect_frozen"
+        }
+      ],
+      "scorecard": {
+        "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+        "verdict": "Too early"
+      },
+      "frozen_run": "data/forecasts/2027-frozen",
+      "sector": "Professional and Business Services"
+    },
+    {
+      "id": 20,
+      "claim": "Manufacturing, 2027",
+      "source": "model v2.0.0, frozen 16 Dec 2026",
+      "type": "sector",
+      "year": 2027,
+      "origin": "frozen_2027",
+      "published": [
+        {
+          "value": -0.4,
+          "text": "-0.40 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "provenance": "model_annual_effect_frozen"
+        }
+      ],
+      "scorecard": {
+        "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+        "verdict": "Too early"
+      },
+      "frozen_run": "data/forecasts/2027-frozen",
+      "sector": "Manufacturing"
+    },
+    {
+      "id": 21,
+      "claim": "Trade, Transportation, and Utilities, 2027",
+      "source": "model v2.0.0, frozen 16 Dec 2026",
+      "type": "sector",
+      "year": 2027,
+      "origin": "frozen_2027",
+      "published": [
+        {
+          "value": -1.04,
+          "text": "-1.04 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
+          "provenance": "model_annual_effect_frozen"
+        }
+      ],
+      "scorecard": {
+        "actual": "Score in Dec 2027 against Nov 2027 payrolls",
+        "verdict": "Too early"
+      },
+      "frozen_run": "data/forecasts/2027-frozen",
+      "sector": "Trade, Transportation, and Utilities"
+    }
   ]
 }
