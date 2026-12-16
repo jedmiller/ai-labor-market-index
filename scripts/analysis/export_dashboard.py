@@ -56,7 +56,7 @@ def main():
         sectors.append({
             "name": name,
             # jobs_exposed = employment x exposure_share exactly, so this recovers CES employment
-            "employment": int(round(row["jobs_exposed"] / row["exposure_share"])) if row.get("exposure_share") else None,
+            "employment": int(round(row["jobs_exposed"] / row["exposure_share"], -3)) if row.get("exposure_share") else None,
             "exposure_share": row.get("exposure_share"),
             "jobs_exposed": row.get("jobs_exposed"),
             "level_pct": pct(row["impact"]),
