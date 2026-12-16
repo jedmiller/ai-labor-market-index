@@ -156,3 +156,38 @@ Two old-model defects show up here. (a) Sector projection paths don't join the c
 from −4.45% (current) to −10.61% (2026), so the implied one-year effect is −6.2 pp while the national path implies −1.6 pp.
 (b) Every sector is predicted to fall, by 4 to 14 pp. The data-only run (data through Nov 2026) can't be scored on 2026,
 because its data year is the target year. It gets scored on 2027.
+
+## Phase 2 model changes (model v2, `scripts/analysis/model_v2.py`)
+
+Every change is a stage of one module, so each can be switched on alone. All backtest runs use the October 2025
+input set in `data/model_inputs/2025-08/` (data month Aug 2025, BLS pull of 16 Oct 2025 with the file-order fix).
+Headline = moderate scenario, national, as a level against a no-AI world.
+
+### Stage `port` (no model change)
+
+The legacy calculator and projector, ported formula for formula. Reproduces the legacy current impact and all
+projections to 1e-12 on both the Oct 2025 and Nov 2026 inputs (`tests/test_model_v2.py`). The maturity year is passed
+in, not read from the clock. Porting found one more legacy defect, **kept in the port**: capacity utilization compares
+current employment with itself (the input has no `previous` key), so it is always 0.7 and the employment-growth logic
+never runs.
+
+Headline: current −6.85%, 2026 −7.60% (identical to step s1).
+
+### Stage `split` (plan change 1)
+
+Two numbers, where the legacy model had one. **jobs_exposed** = sector employment × Anthropic observed exposure share
+(OEWS-weighted). **net_employment_change** = the old `jobs_affected`, which is kept as a deprecated alias for the
+current dashboard. On Oct 2025 data:
+
+| | Before | After |
+|---|---|---|
+| Headline level, current / 2026 | −6.85% / −7.60% | −6.85% / −7.60% (unchanged by construction) |
+| Jobs exposed | n/a | 22.7M (14.2% of payrolls) |
+| Net employment change | −10.92M ("jobs affected") | −10.92M |
+
+The split shows an inconsistency in the legacy model. In four sectors its net loss is larger than the number of jobs AI
+touches at all: Leisure and Hospitality (−1.37M net vs 0.69M exposed), Construction (−0.75M vs 0.69M), Manufacturing
+(−1.41M vs 1.14M) and Mining (−0.06M vs 0.04M). In Information, the most exposed sector (32%), it predicts the smallest
+loss rate of any sector after Professional Services. Displacement is driven by generic sector parameters, not by
+exposure. Caveat: the exposure file is from Dec 2026, so on Oct 2025 data `jobs_exposed` uses a later vintage. It is
+reported, not scored.

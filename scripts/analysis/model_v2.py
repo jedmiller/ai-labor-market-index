@@ -10,6 +10,12 @@ headline logged (docs/CHANGELOG_MODEL.md):
          ported formula for formula. On the same inputs it reproduces the
          legacy current impact and projections exactly. Nothing else.
 
+  split  (plan change 1) reports two numbers that the legacy model merged:
+         jobs_exposed = sector employment x Anthropic observed exposure share
+         (weighted by BLS OEWS occupation employment, scripts/analysis/exposure.py),
+         and net_employment_change = employment x net level (the old
+         "jobs_affected"). Headline level unchanged by construction.
+
 Later stages are added one commit at a time. `--stage X` runs every stage up to
 and including X.
 
@@ -26,8 +32,11 @@ import argparse
 import json
 import math
 import os
+import sys
 
-STAGES = ["port"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+STAGES = ["port", "split"]
 NATIONAL = "Total Nonfarm"
 PROJECTION_YEARS = 5
 
@@ -257,7 +266,35 @@ def legacy_sector_paths(by_industry, data_year, scenario):
 # ----------------------------------------------------------------------------
 # Run
 # ----------------------------------------------------------------------------
-def run(employment, job_trends, year, month, stage="port", clock_year=None):
+def on(stage, name):
+    return STAGES.index(stage) >= STAGES.index(name)
+
+
+def add_exposure(impact, industries, exposure):
+    """Stage 'split': jobs_exposed next to net_employment_change, by sector and in total."""
+    total = 0
+    for ind, row in impact["by_industry"].items():
+        share = exposure.get(ind, {}).get("exposure_share")
+        row["exposure_share"] = share
+        row["jobs_exposed"] = None if share is None else int(employment_of(industries[ind]) * 1000 * share)
+        if ind != NATIONAL and row["jobs_exposed"] is not None:
+            total += row["jobs_exposed"]
+    impact["jobs_exposed"] = total
+    impact["exposure_share"] = total / impact["total_employment"] if impact["total_employment"] else None
+    impact["headline"] = {
+        "jobs_exposed": total,
+        "net_employment_change": impact["net_employment_change"],
+        "net_level_pct": impact["total_impact"] * 100,
+        "definitions": {
+            "jobs_exposed": "Jobs in tasks Claude is observed performing: sector employment x employment-weighted "
+                            "Anthropic observed exposure (job_exposure.csv) over BLS OEWS occupations. Not a loss estimate.",
+            "net_employment_change": "Modelled jobs relative to a no-AI world: displacement offset by creation and demand.",
+        },
+    }
+    impact["jobs_affected_note"] = "Deprecated: same number as net_employment_change. Kept for the current dashboard."
+
+
+def run(employment, job_trends, year, month, stage="port", clock_year=None, exposure=None):
     if stage not in STAGES:
         raise ValueError(f"unknown stage {stage}; known: {STAGES}")
     industries = employment["industries"]
@@ -267,6 +304,11 @@ def run(employment, job_trends, year, month, stage="port", clock_year=None):
     impact = current_impact(industries, comps, legacy_maturity(clock_year or year))
     impact["date"] = f"{year}-{month:02d}"
     impact["model"] = {"stage": stage, "stages_on": STAGES[: STAGES.index(stage) + 1]}
+    if on(stage, "split"):
+        if exposure is None:
+            from exposure import supersector_exposure
+            exposure = supersector_exposure()
+        add_exposure(impact, industries, exposure)
 
     scenarios = {}
     for sc in SCENARIOS:
@@ -296,6 +338,9 @@ def main():
         with open(os.path.join(a.out_dir, name), "w") as f:
             json.dump(obj, f, indent=2)
     mod = projections["scenarios"]["moderate"]["central_projections"]
+    if "jobs_exposed" in impact:
+        print(f"[{a.stage}] jobs exposed {impact['jobs_exposed']/1e6:.1f}M ({impact['exposure_share']:.1%}); "
+              f"net change {impact['net_employment_change']/1e6:.2f}M")
     print(f"[{a.stage}] current {impact['total_impact']*100:.2f}%  moderate "
           + "  ".join(f"{y} {v*100:.2f}%" for y, v in mod.items()))
 
