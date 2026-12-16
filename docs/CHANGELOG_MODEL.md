@@ -263,3 +263,35 @@ most exposed sector. There, the losses came through job cuts, which the hiring-f
 The hires gap is not a net employment effect (fewer hires partly offsets fewer quits), and it covers every cause of the
 "low-hire, low-fire" market, so it isn't scored. The age split (22–25) remains a stretch goal. The Stanford/ADP results
 are cited in the track record as a benchmark only.
+
+### Stage `exposure` (recalibration; approved by Jed 16 Dec 2026, not in the plan)
+
+Each sector's displacement potential now comes from its measured AI exposure, not from the generic legacy parameters
+(`displacement_factor`, capacity utilization): **D_s = D_national × e_s / e_national**. The national potential is
+unchanged (8.8% at full adoption), so this only moves displacement between sectors. Because D_national / e_national ≈ 0.61,
+no sector can lose more jobs to displacement than it has exposed. Creation and demand are unchanged. **Flags:** set
+after seeing 2026 data, so every 2026 score from here is in-sample. On Oct 2025 data the exposure file (Dec 2026) is
+also look-ahead.
+
+| Oct 2025 data, scoring 2026 | Published | `hires` | `exposure` |
+|---|---:|---:|---:|
+| 2026 level (moderate) | −8.48% | −3.44% | −3.55% |
+| 2026 national AI effect (pp) | −1.64 | −1.51 | −1.66 |
+| Information AI effect (pp; observed −5.02) | −6.17 | −1.25 | **−5.35** |
+| Financial Activities (obs −3.00) | −8.44 | −1.77 | −4.86 |
+| Professional and Business Services (obs −0.97) | −4.66 | −1.26 | −3.04 |
+| Manufacturing (obs −0.07) | −14.11 | −1.90 | −0.69 |
+| Leisure and Hospitality (obs −2.27) | −10.03 | −1.75 | −0.21 |
+| Targets: Hit / Partial / Miss | 1 / 2 / 9 | 6 / 2 / 4 | 3 / 3 / 6 |
+| Robust: Hit / Partial / Miss | 0 / 0 / 9 | 4 / 0 / 5 | 2 / 1 / 6 |
+| **Cross-sector correlation, model vs observed** | **−0.40** | **−0.07** | **+0.67** |
+| Robust correlation | −0.36 | −0.19 | **+0.90** |
+| Mean absolute error (pp) | 8.10 | 1.38 | 1.26 |
+
+**The hit count falls and the model gets better.** Before this stage, the model gave every sector a similar ~1.5 pp
+loss. In a year when nearly every sector grew below trend, that collects hits without knowing where AI matters. Its
+predictions were uncorrelated with what happened. With exposure, the model puts the losses where they occurred
+(Information, Finance) and largely clears Manufacturing. It now "misses" Construction and Leisure and Hospitality
+because it says, correctly, that AI isn't why those sectors slowed. The trend method charges it for that. Professional
+Services (−3.0 vs −1.0) and TTU (−2.2 vs −0.3) are now the largest overshoots. The scorer reports these pattern statistics
+as a diagnostic next to the verdicts (`pattern` in `track_record.json`). The verdict rule is unchanged.

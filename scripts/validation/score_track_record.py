@@ -181,11 +181,37 @@ def score_run(label, run_dir, in_sample, claims, acts, low, year):
     hiring = hiring_check(run_dir, year)
     return {"label": label, "run_dir": os.path.relpath(run_dir, ROOT), "in_sample": in_sample,
             "hiring_check": hiring,
+            "pattern": pattern_stats(targets),
             "data_date": meta["data_date"], "manifest": meta["manifest"], "scored_year": year,
             "targets": targets, "claims": scored,
             "claim_counts": _counts(r["verdict"] for r in scored),
             "target_counts": _counts(t["verdict"] for t in targets),
             "robust_target_counts": _counts(t["robust_verdict"] for t in targets)}
+
+
+def _corr(x, y):
+    if len(x) < 3:
+        return None
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    den = (sum((a - mx) ** 2 for a in x) * sum((b - my) ** 2 for b in y)) ** 0.5
+    return round(sum((a - mx) * (b - my) for a, b in zip(x, y)) / den, 3) if den else None
+
+
+def pattern_stats(targets):
+    """Diagnostic, not a verdict: does the model get the cross-sector pattern right?"""
+    t = [r for r in targets if r["target"] != NATIONAL and r["model_effect_pp"] is not None
+         and r["observed_gap_pp"] is not None]
+    if not t:
+        return None
+    m, o = [r["model_effect_pp"] for r in t], [r["observed_gap_pp"] for r in t]
+    rb = [(r["robust_model_pp"], r["robust_observed_pp"]) for r in t if r["robust_model_pp"] is not None]
+
+    def ranks(v):
+        s = sorted(v)
+        return [s.index(a) for a in v]
+    return {"sectors": len(t), "pearson": _corr(m, o), "spearman": _corr(ranks(m), ranks(o)),
+            "mean_abs_error_pp": round(sum(abs(a - b) for a, b in zip(m, o)) / len(t), 3),
+            "robust_pearson": _corr([a for a, _ in rb], [b for _, b in rb])}
 
 
 def hiring_check(run_dir, year):
@@ -250,6 +276,9 @@ def main():
             "thresholds": {"hit": f"|diff| <= max({HIT_ABS}pp, {HIT_REL}*|observed|)",
                            "partial": f"same sign, both beyond {SIGN_FLOOR}pp, size within {PARTIAL_RATIO:g}x", "miss": "otherwise"},
             "robustness": "difference-in-differences against the mean of the low-exposure supersectors",
+            "pattern": "Diagnostic: correlation and mean absolute error of model vs observed across the 11 supersectors. "
+                       "Hit counts reward a uniform small loss in a year of broad slowdown; the pattern shows whether "
+                       "the model knows WHERE the effect is.",
             "low_exposure_sectors": low,
             "caveat": "The trend method counts every non-AI slowdown since 2019 as AI. Read the robustness column alongside it.",
         },
@@ -266,6 +295,7 @@ def main():
         print(f"\n[{r['label']}] data {r['data_date']}{' (in-sample)' if r['in_sample'] else ''}")
         print("  claims :", r["claim_counts"])
         print("  targets:", r["target_counts"], " robust:", r["robust_target_counts"])
+        print("  pattern:", r["pattern"])
         for t in r["targets"]:
             print(f"    {t['target'][:36]:36s} model {t['model_effect_pp']!s:>8} obs {t['observed_gap_pp']!s:>7}  "
                   f"{t['verdict']:8s} | robust {t['robust_verdict']}")

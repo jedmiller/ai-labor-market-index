@@ -62,3 +62,17 @@ class TestLag(unittest.TestCase):
         a, _ = model_v2.run(self.emp, self.jt, 2025, 8, stage="lag", lag_months=18, exposure=self.exp)
         b, _ = model_v2.run(self.emp, self.jt, 2025, 8, stage="lag", lag_months=36, exposure=self.exp)
         self.assertLess(a["total_impact"], b["total_impact"])
+
+
+class TestExposure(unittest.TestCase):
+    def test_national_potential_unchanged_and_reallocated(self):
+        inp = os.path.join(ROOT, "data", "model_inputs", "2025-08")
+        emp = load(os.path.join(inp, "employment_stats_202508.json"))
+        jt = load(os.path.join(inp, "job_trends_202508.json"))
+        ind = emp["industries"]
+        exp = {k: {"exposure_share": 0.3 if k == "Information" else 0.1} for k in ind}
+        legacy = model_v2.components_by_industry(ind, jt)
+        new = model_v2.model_components(ind, jt, "exposure", exp)
+        w = lambda c: model_v2.weighted(ind, {k: v["displacement"] for k, v in c.items()})  # noqa: E731
+        self.assertAlmostEqual(w(legacy), w(new), places=12)
+        self.assertAlmostEqual(new["Information"]["displacement"] / new["Manufacturing"]["displacement"], 3.0)

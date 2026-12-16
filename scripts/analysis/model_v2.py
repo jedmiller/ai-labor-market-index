@@ -42,6 +42,15 @@ headline logged (docs/CHANGELOG_MODEL.md):
          (trailing 12 months vs 2015-19, as of the data month) are reported
          as inputs. Headline level unchanged.
 
+  exposure (recalibration approved by Jed, 16 Dec 2026; not in the plan)
+         each sector's displacement potential is set by its measured AI
+         exposure instead of the generic legacy sector parameters:
+             D_s = D_national x e_s / e_national
+         D_national (the legacy employment-weighted potential) is unchanged,
+         so this only reallocates displacement across sectors. Because
+         D_national / e_national < 1, displacement can no longer exceed the
+         jobs exposed. Creation and demand are unchanged.
+
 Later stages are added one commit at a time. `--stage X` runs every stage up to
 and including X.
 
@@ -64,7 +73,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-STAGES = ["port", "split", "lag", "manifest", "hires"]
+STAGES = ["port", "split", "lag", "manifest", "hires", "exposure"]
 MODEL_VERSION = "2.0.0"
 LAG_MONTHS = 24
 S_CURVE_MIDPOINT = 2024.0
@@ -376,6 +385,34 @@ def lag_run(impact, industries, comps, year, month, lag_months):
 # ----------------------------------------------------------------------------
 # Run
 # ----------------------------------------------------------------------------
+def load_exposure(exposure):
+    if exposure is None:
+        from exposure import supersector_exposure
+        exposure = supersector_exposure()
+    return exposure
+
+
+def exposure_displacement(comps, industries, exposure):
+    """Stage 'exposure': D_s = D_national x e_s / e_national (employment-weighted with this run's employment)."""
+    d_nat = weighted(industries, {k: c["displacement"] for k, c in comps.items()})
+    shares = {k: exposure[k]["exposure_share"] for k in industries if k in exposure}
+    e_nat = weighted(industries, shares)
+    out = {}
+    for k, c in comps.items():
+        c = dict(c)
+        c["legacy_displacement"] = c["displacement"]
+        c["displacement"] = d_nat if k == NATIONAL else d_nat * shares[k] / e_nat
+        out[k] = c
+    return out
+
+
+def model_components(industries, job_trends, stage, exposure=None):
+    comps = components_by_industry(industries, job_trends)
+    if on(stage, "exposure"):
+        comps = exposure_displacement(comps, industries, load_exposure(exposure))
+    return comps
+
+
 def on(stage, name):
     return STAGES.index(stage) >= STAGES.index(name)
 
@@ -457,7 +494,7 @@ def run(employment, job_trends, year, month, stage="port", clock_year=None, expo
         if jolts is None:
             from hiring import load_jolts
             jolts = load_jolts()
-        comps = components_by_industry(employment["industries"], job_trends)
+        comps = model_components(employment["industries"], job_trends, stage, exposure)
         ch = hiring_channel(employment["industries"], comps, year, month, lag_months, jolts)
         impact["hiring_channel"] = {
             "method": "Gross displacement goes first through hires not made, up to 12 x the 2015-19 monthly hires "
@@ -475,16 +512,15 @@ def _run(employment, job_trends, year, month, stage, clock_year, exposure, lag_m
     if stage not in STAGES:
         raise ValueError(f"unknown stage {stage}; known: {STAGES}")
     industries = employment["industries"]
-    comps = components_by_industry(industries, job_trends)
+    if on(stage, "split"):
+        exposure = load_exposure(exposure)
+    comps = model_components(industries, job_trends, stage, exposure)
     # Legacy maturity read the system clock. The port takes the year explicitly
     # (default: the data year) so a historical run can be reproduced.
     impact = current_impact(industries, comps, legacy_maturity(clock_year or year))
     impact["date"] = f"{year}-{month:02d}"
     impact["model"] = {"stage": stage, "stages_on": STAGES[: STAGES.index(stage) + 1]}
     if on(stage, "split"):
-        if exposure is None:
-            from exposure import supersector_exposure
-            exposure = supersector_exposure()
         add_exposure(impact, industries, exposure)
 
     if on(stage, "lag"):
