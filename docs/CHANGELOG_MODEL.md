@@ -110,3 +110,49 @@ not a backtest. These get fixed in Phase 3. The track record will note which num
 
 **The live dashboard reads `data/processed/*_latest.json` from `main` directly** (raw.githubusercontent.com). Any
 `_latest` file merged to `main` changes the site immediately. Phase 2 outputs stay out of `data/processed/` until Phase 3.
+
+## Phase 2, change 5 (built first): backtest scorer
+
+`scripts/validation/score_track_record.py` writes `data/processed/track_record.json`. It is built first, so every
+later model change gets a before-and-after score. The claims registry is `data/track_record/claims.json`: the 15
+scorecard claims, each with its published value, where that value came from (model projection, model current level,
+dashboard fallback, essay text) and the scorecard's own verdict. The dashboard does not read `track_record.json`, so
+writing it to `data/processed/` doesn't change the live site. The rule above applies to `_latest` files.
+
+**Verdict thresholds (proposed here; not in the plan, so open for Jed's review):**
+- Hit: |model − observed| ≤ max(0.5 pp, 0.5 × |observed|).
+- Partial: same sign, both beyond ±0.25 pp, **and** the model's size within 3× of the observed size.
+- Miss: otherwise.
+
+The size test was added after the first run. Without it, the old model's Construction call (−12.5 pp predicted, −2.3 pp
+observed) counted as Partial just because nearly every sector grew below trend. A rule that flattering to a model we
+know missed is too lenient.
+
+**Robustness column.** Difference-in-differences: each side minus the mean of the low-exposure supersectors (bottom third
+by exposure share: Leisure and Hospitality, Mining and Logging, Construction). It strips out slowdowns common to every
+sector, which the trend method would count as AI.
+
+**Baseline score (published model, data through Aug 2025, scoring Nov 2025 → Nov 2026):**
+
+| Target | Model AI effect (pp) | Observed gap vs trend (pp) | Official | Robust |
+|---|---:|---:|---|---|
+| Total Nonfarm | −1.64 | −1.04 | Partial | Miss |
+| Information | −6.17 | −5.02 | Hit | Miss |
+| Financial Activities | −8.44 | −3.00 | Partial | Miss |
+| Professional and Business Services | −4.66 | −0.97 | Miss | Miss |
+| Education and Health Services | −4.30 | −0.57 | Miss | Miss |
+| Trade, Transportation, and Utilities | −10.11 | −0.33 | Miss | Miss |
+| Manufacturing | −14.11 | −0.07 | Miss | Miss |
+| Government | −8.92 | −0.88 | Miss | Miss |
+| Other Services | −10.81 | −0.69 | Miss | Miss |
+| Construction / L&H / Mining | −12.5 / −10.0 / −13.0 | −2.27 / −2.27 / +2.03 | Miss | n/a (reference group) |
+
+Targets: 1 Hit, 2 Partial, 9 Miss. Claims (15): 2 Hit, 4 Partial, 6 Miss, 3 Too early, against the published scorecard's
+2 Hit, 2 Partial, 8 Miss, 3 Too early. Rows 1 and 2 move from Miss to Partial **only because the trend method credits
+the 2026 national slowdown to AI**. The robustness column calls them Misses. The scorecard compared the published *level*
+(−8.48%) with raw growth (+0.5%). This scorer compares the *change* in level (−1.64 pp) with growth minus trend (−1.04 pp).
+
+Two old-model defects show up here. (a) Sector projection paths don't join the current sector levels: Information goes
+from −4.45% (current) to −10.61% (2026), so the implied one-year effect is −6.2 pp while the national path implies −1.6 pp.
+(b) Every sector is predicted to fall, by 4 to 14 pp. The data-only run (data through Nov 2026) can't be scored on 2026,
+because its data year is the target year. It gets scored on 2027.

@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""
+Score published claims and model runs against BLS payrolls.
+
+Writes data/processed/track_record.json.
+
+OFFICIAL VERDICT (chosen by Jed, Dec 2026): "AI effect vs trend".
+  model AI effect in year Y  = level(Y) - level(Y-1), in percentage points.
+      The model's headline is a LEVEL relative to a no-AI world, so the
+      annual effect is the change in level. level(data year) is the run's
+      current impact (e.g. data dated 2025-08 stands for 2025).
+  observed AI effect in Y    = SA payroll growth Nov(Y-1)->Nov(Y)
+                               minus the 2015-2019 average annual growth (pre-AI trend).
+
+Thresholds (proposed here, documented in docs/CHANGELOG_MODEL.md):
+  Hit      |model - observed| <= max(0.5pp, 0.5*|observed|)
+  Partial  not a Hit, but same sign, both beyond +/-0.25pp, and the model's
+           size within a factor of 3 of the observed size
+  Miss     otherwise
+
+ROBUSTNESS COLUMN (not the official verdict): difference-in-differences.
+  Both sides are re-expressed relative to the mean of the low-exposure
+  supersectors (bottom third by Anthropic x OEWS exposure share). This
+  strips out slowdowns that hit every sector (immigration, aging, rates),
+  which the trend method would otherwise count as AI.
+
+Claims that are not a model number (essay text, commitments, AI-usage
+shares) keep the scorecard verdict, marked as carried. Values the dashboard
+showed from its hard-coded fallback are scored against the run's model
+numbers for the same target, and flagged.
+
+Usage:
+  python scripts/validation/score_track_record.py \
+      --run baseline-2025-10=data/baselines/2025-10 \
+      --run phase2=path/to/run:in_sample
+"""
+import argparse
+import json
+import os
+import sys
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "collection"))
+sys.path.insert(0, os.path.join(ROOT, "scripts", "analysis"))
+from collect_bls_refresh_2026 import CES_SUPERSECTORS  # noqa: E402
+
+DEFAULT_CES = os.path.join(ROOT, "data", "raw", "bls", "bls_ces_sa_20261215.json")
+DEFAULT_CLAIMS = os.path.join(ROOT, "data", "track_record", "claims.json")
+DEFAULT_OUT = os.path.join(ROOT, "data", "processed", "track_record.json")
+NATIONAL = "Total Nonfarm"
+TREND_YEARS = (2015, 2019)
+HIT_ABS, HIT_REL, SIGN_FLOOR, PARTIAL_RATIO = 0.5, 0.5, 0.25, 3.0
+SCORER_VERSION = "1.0.0"
+
+
+# ---------------------------------------------------------------- actuals
+def load_ces(path):
+    d = json.load(open(path))
+    names = {f"CES{c}01": n for c, n in CES_SUPERSECTORS.items()}
+    out = {}
+    for s in d["Results"]["series"]:
+        name = names.get(s["seriesID"])
+        if not name:
+            continue
+        out[name] = {(int(p["year"]), int(p["period"][1:])): float(p["value"])
+                     for p in s["data"] if p["period"].startswith("M") and p["period"] != "M13"}
+    return out
+
+
+def actuals(ces, year, month=11):
+    """Nov->Nov growth, 2015-19 trend (CAGR of the same month), and the gap, in %."""
+    res = {}
+    y0, y1 = TREND_YEARS
+    for name, s in ces.items():
+        if (year, month) not in s or (year - 1, month) not in s:
+            continue
+        g = (s[(year, month)] / s[(year - 1, month)] - 1) * 100
+        t = ((s[(y1, month)] / s[(y0, month)]) ** (1 / (y1 - y0)) - 1) * 100
+        res[name] = {"start": s[(year - 1, month)], "end": s[(year, month)],
+                     "growth_pct": round(g, 3), "trend_pct": round(t, 3), "gap_pp": round(g - t, 3)}
+    return res
+
+
+# ---------------------------------------------------------------- model
+def level_paths(run_dir, scenario="moderate"):
+    """{target: {year: level_pct}} with the current level at the data year."""
+    impact = json.load(open(os.path.join(run_dir, "ai_labor_impact_latest.json")))
+    proj = json.load(open(os.path.join(run_dir, "ai_impact_projections_full_latest.json")))
+    data_year = int(str(impact["date"])[:4])
+    sc = proj["scenarios"][scenario]
+    paths = {NATIONAL: {data_year: impact["total_impact"] * 100}}
+    paths[NATIONAL].update({int(y): v * 100 for y, v in sc["central_projections"].items()})
+    for sector, v in impact.get("by_industry", {}).items():
+        if sector == NATIONAL:
+            continue
+        p = {data_year: v["impact"] * 100}
+        for y, cell in sc.get("industry_projections", {}).get(sector, {}).items():
+            p[int(y)] = cell["central"] * 100
+        paths[sector] = p
+    meta = {"data_date": impact["date"], "data_year": data_year,
+            "manifest": impact.get("manifest") or impact.get("metadata", {}).get("manifest")}
+    return paths, meta
+
+
+def annual_effect(path, year):
+    if year in path and (year - 1) in path:
+        return path[year] - path[year - 1]
+    return None
+
+
+# ---------------------------------------------------------------- verdicts
+def verdict(model, observed):
+    if model is None or observed is None:
+        return "Not scoreable"
+    if abs(model - observed) <= max(HIT_ABS, HIT_REL * abs(observed)):
+        return "Hit"
+    if model * observed > 0 and abs(model) > SIGN_FLOOR and abs(observed) > SIGN_FLOOR \
+            and 1 / PARTIAL_RATIO <= abs(model) / abs(observed) <= PARTIAL_RATIO:
+        return "Partial"
+    return "Miss"
+
+
+def low_exposure_sectors():
+    try:
+        from exposure import supersector_exposure
+        ex = supersector_exposure()
+    except Exception as e:  # exposure inputs missing: robustness column is skipped
+        print(f"warning: exposure unavailable ({e}); robustness column skipped")
+        return []
+    ranked = sorted((v["exposure_share"], k) for k, v in ex.items() if k != NATIONAL)
+    return [k for _, k in ranked[: max(1, len(ranked) // 3)]]
+
+
+def score_run(label, run_dir, in_sample, claims, acts, low, year):
+    paths, meta = level_paths(run_dir)
+    effects = {k: annual_effect(p, year) for k, p in paths.items()}
+    low_obs = [acts[s]["gap_pp"] for s in low if s in acts]
+    low_mod = [effects[s] for s in low if effects.get(s) is not None]
+    base_obs = sum(low_obs) / len(low_obs) if low_obs else None
+    base_mod = sum(low_mod) / len(low_mod) if low_mod else None
+
+    def robust(target):
+        m, o = effects.get(target), acts.get(target, {}).get("gap_pp")
+        if None in (m, o, base_obs, base_mod) or target in low:
+            return None, None, "Not scoreable"
+        return m - base_mod, o - base_obs, verdict(m - base_mod, o - base_obs)
+
+    targets = []
+    for t in sorted(paths, key=lambda k: (k != NATIONAL, k)):
+        m, o = effects[t], acts.get(t, {}).get("gap_pp")
+        rm, ro, rv = robust(t)
+        targets.append({"target": t, "model_effect_pp": _r(m), "observed_gap_pp": o,
+                        "verdict": verdict(m, o), "robust_model_pp": _r(rm),
+                        "robust_observed_pp": _r(ro), "robust_verdict": rv})
+
+    scored = []
+    for c in claims:
+        row = {"id": c["id"], "claim": c["claim"], "scorecard_verdict": c["scorecard"]["verdict"]}
+        tgt = NATIONAL if c["type"] in ("national", "national_jobs") else c.get("sector")
+        if c.get("year") and c["year"] > year:
+            row.update(verdict="Too early", basis="due later")
+        elif tgt and c["type"] in ("national", "national_jobs", "sector") and \
+                all(p["provenance"] != "essay_text" for p in c["published"]):
+            m, o = effects.get(tgt), acts.get(tgt, {}).get("gap_pp")
+            rm, ro, rv = robust(tgt)
+            row.update(target=tgt, model_effect_pp=_r(m), observed_gap_pp=o, verdict=verdict(m, o),
+                       robust_verdict=rv, basis="model run vs trend",
+                       dashboard_fallback=any(p["provenance"] == "dashboard_fallback" for p in c["published"]))
+        else:
+            row.update(verdict=c["scorecard"]["verdict"], basis="carried from scorecard")
+        scored.append(row)
+
+    return {"label": label, "run_dir": os.path.relpath(run_dir, ROOT), "in_sample": in_sample,
+            "data_date": meta["data_date"], "manifest": meta["manifest"], "scored_year": year,
+            "targets": targets, "claims": scored,
+            "claim_counts": _counts(r["verdict"] for r in scored),
+            "target_counts": _counts(t["verdict"] for t in targets),
+            "robust_target_counts": _counts(t["robust_verdict"] for t in targets)}
+
+
+def _r(x):
+    return None if x is None else round(x, 3)
+
+
+def _counts(vs):
+    out = {}
+    for v in vs:
+        out[v] = out.get(v, 0) + 1
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--run", action="append", default=[], help="label=dir[:in_sample]")
+    ap.add_argument("--year", type=int, default=2026, help="year to score (Nov->Nov)")
+    ap.add_argument("--ces", default=DEFAULT_CES)
+    ap.add_argument("--claims", default=DEFAULT_CLAIMS)
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    a = ap.parse_args()
+    if not a.run:
+        a.run = [f"baseline-2025-10={os.path.join(ROOT, 'data', 'baselines', '2025-10')}"]
+
+    claims = json.load(open(a.claims))["claims"]
+    acts = actuals(load_ces(a.ces), a.year)
+    low = low_exposure_sectors()
+    runs = []
+    for spec in a.run:
+        label, rest = spec.split("=", 1)
+        in_sample = rest.endswith(":in_sample")
+        run_dir = rest[: -len(":in_sample")] if in_sample else rest
+        runs.append(score_run(label, os.path.abspath(run_dir), in_sample, claims, acts, low, a.year))
+
+    out = {
+        "manifest": {"scorer_version": SCORER_VERSION, "run_date": date.today().isoformat(),
+                     "data_vintage": {"ces_sa": os.path.basename(a.ces), "through": f"{a.year}-11"}},
+        "method": {
+            "official": "AI effect vs trend: model level(Y)-level(Y-1) vs SA growth Nov(Y-1)->Nov(Y) minus 2015-19 trend",
+            "thresholds": {"hit": f"|diff| <= max({HIT_ABS}pp, {HIT_REL}*|observed|)",
+                           "partial": f"same sign, both beyond {SIGN_FLOOR}pp, size within {PARTIAL_RATIO:g}x", "miss": "otherwise"},
+            "robustness": "difference-in-differences against the mean of the low-exposure supersectors",
+            "low_exposure_sectors": low,
+            "caveat": "The trend method counts every non-AI slowdown since 2019 as AI. Read the robustness column alongside it.",
+        },
+        "published_scorecard_counts": _counts(c["scorecard"]["verdict"] for c in claims),
+        "actuals": acts,
+        "runs": runs,
+    }
+    os.makedirs(os.path.dirname(a.out), exist_ok=True)
+    with open(a.out, "w") as f:
+        json.dump(out, f, indent=2)
+    print(f"wrote {os.path.relpath(a.out, ROOT)}")
+    print("published scorecard:", out["published_scorecard_counts"])
+    for r in runs:
+        print(f"\n[{r['label']}] data {r['data_date']}{' (in-sample)' if r['in_sample'] else ''}")
+        print("  claims :", r["claim_counts"])
+        print("  targets:", r["target_counts"], " robust:", r["robust_target_counts"])
+        for t in r["targets"]:
+            print(f"    {t['target'][:36]:36s} model {t['model_effect_pp']!s:>8} obs {t['observed_gap_pp']!s:>7}  "
+                  f"{t['verdict']:8s} | robust {t['robust_verdict']}")
+
+
+if __name__ == "__main__":
+    main()
