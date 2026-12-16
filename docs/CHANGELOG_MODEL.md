@@ -236,3 +236,30 @@ Every model output now carries `manifest`: `model_version` (`2.0.0+<stage>`), th
 `data_vintage` (latest BLS CES month, Economic Index release, exposure and OEWS files) and `run_date`. `track_record.json`
 has its own manifest. `run_date` is recorded only, never used in a calculation. Headline unchanged (verified
 byte-identical apart from the manifest). Built before changes 3 and 4 so their runs are stamped.
+
+### Stage `hires` (plan change 3)
+
+JOLTS hires and layoffs rates by supersector are an input (`scripts/analysis/hiring.py`, `bls_jolts_20261215.json`). Each
+year's gross displacement increment goes first through **hires not made**, up to the sector's normal annual hires
+(12 × its 2015–19 monthly hires rate), and through **layoffs** only beyond that. This adds no new parameter. The
+observed **hires gap** (trailing-12-month rate minus 2015–19 average) is reported per sector, as of the data month, for
+hires and for layoffs. Headline unchanged. The scorer adds a descriptive `hiring_check` (no verdict) for the scored year.
+
+Result on Oct 2025 data: yearly displacement increments of 1–4 pp are small next to annual hires of 15–75% of employment,
+so the model sends all of it through lower hiring and predicts no extra layoffs anywhere. The 2026 data mostly agree:
+
+| Year to Oct 2026, vs 2015–19 | Hires gap (pp/month) | Layoffs gap (pp/month) |
+|---|---:|---:|
+| Total Nonfarm | −0.44 | −0.16 |
+| Construction | −1.32 | −0.85 |
+| Professional and Business Services | −1.06 | −0.04 |
+| Leisure and Hospitality | −0.79 | −0.41 |
+| Financial Activities | −0.52 | −0.12 |
+| **Information** | −0.19 | **+0.67** |
+| Manufacturing | −0.15 | −0.10 |
+
+Hiring is below its 2015–19 pace everywhere, and layoffs are at or below baseline everywhere except **Information**, the
+most exposed sector. There, the losses came through job cuts, which the hiring-first rule says shouldn't happen this early.
+The hires gap is not a net employment effect (fewer hires partly offsets fewer quits), and it covers every cause of the
+"low-hire, low-fire" market, so it isn't scored. The age split (22–25) remains a stretch goal. The Stanford/ADP results
+are cited in the track record as a benchmark only.

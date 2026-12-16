@@ -178,12 +178,36 @@ def score_run(label, run_dir, in_sample, claims, acts, low, year):
             row.update(verdict=c["scorecard"]["verdict"], basis="carried from scorecard")
         scored.append(row)
 
+    hiring = hiring_check(run_dir, year)
     return {"label": label, "run_dir": os.path.relpath(run_dir, ROOT), "in_sample": in_sample,
+            "hiring_check": hiring,
             "data_date": meta["data_date"], "manifest": meta["manifest"], "scored_year": year,
             "targets": targets, "claims": scored,
             "claim_counts": _counts(r["verdict"] for r in scored),
             "target_counts": _counts(t["verdict"] for t in targets),
             "robust_target_counts": _counts(t["robust_verdict"] for t in targets)}
+
+
+def hiring_check(run_dir, year):
+    """Descriptive, no verdict: the model's hiring/layoff split vs JOLTS gaps over Nov(Y-1)..Oct(Y)."""
+    impact = json.load(open(os.path.join(run_dir, "ai_labor_impact_latest.json")))
+    ch = impact.get("hiring_channel", {}).get("by_industry")
+    if not ch:
+        return None
+    from hiring import hires_gap, load_jolts
+    obs = hires_gap(load_jolts(), (year, 10))
+    rows = {}
+    for sector, v in ch.items():
+        m = v["by_year"].get(str(year), {})
+        o = obs.get(sector, {})
+        rows[sector] = {
+            "model_hires_rate_cut_pp_per_month": m.get("predicted_hires_rate_cut_pp_per_month"),
+            "model_layoffs_pp": m.get("via_layoffs_pp"),
+            "observed_hires_gap_pp_per_month": o.get("hires_rate", {}).get("gap_pp"),
+            "observed_layoffs_gap_pp_per_month": o.get("layoffs_rate", {}).get("gap_pp"),
+        }
+    return {"window_end": f"{year}-10", "note": "Observed gaps are vs 2015-19 and include non-AI causes.",
+            "by_industry": rows}
 
 
 def _r(x):

@@ -34,6 +34,14 @@ headline logged (docs/CHANGELOG_MODEL.md):
          (latest BLS month, Economic Index release, exposure and OEWS files)
          and run_date. No effect on any number.
 
+  hires  (plan change 3) the hiring channel. Each year's gross displacement
+         increment (pp of employment, Nov to Nov) goes first through hires
+         that don't happen, up to the sector's normal annual hires (12 x its
+         2015-19 JOLTS monthly hires rate), and through layoffs only beyond
+         that. No new parameter. The observed JOLTS hires and layoffs gaps
+         (trailing 12 months vs 2015-19, as of the data month) are reported
+         as inputs. Headline level unchanged.
+
 Later stages are added one commit at a time. `--stage X` runs every stage up to
 and including X.
 
@@ -56,7 +64,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-STAGES = ["port", "split", "lag", "manifest"]
+STAGES = ["port", "split", "lag", "manifest", "hires"]
 MODEL_VERSION = "2.0.0"
 LAG_MONTHS = 24
 S_CURVE_MIDPOINT = 2024.0
@@ -415,9 +423,48 @@ def build_manifest(employment, job_trends, stage, lag_months, run_date):
     }
 
 
+def hiring_channel(industries, comps, year, month, lag_months, jolts):
+    """Stage 'hires': split each year's gross displacement increment into hires not made vs layoffs."""
+    from hiring import hires_gap
+    observed = hires_gap(jolts, (year, month))
+    base_gap = hires_gap(jolts, (2019, 12))  # only for the 2015-19 baseline rate
+    s = SCENARIOS["moderate"]
+    lag = lag_months / 12.0
+    out = {}
+    for ind in industries:
+        speed = INDUSTRY_PARAMS.get(ind, INDUSTRY_PARAMS[NATIONAL])["adoption_speed"] * (1 + s["implementation_acceleration"])
+        base_rate = base_gap.get(ind, {}).get("hires_rate", {}).get("baseline_avg")
+        yearly = {}
+        for y in range(year, year + PROJECTION_YEARS + 1):
+            t1, t0 = y + 10.5 / 12, y - 1 + 10.5 / 12
+            d = comps[ind]["displacement"] * (adoption(t1 - lag, speed) - adoption(t0 - lag, speed)) * 100
+            if base_rate is None:
+                yearly[str(y)] = {"displacement_increment_pp": round(d, 4)}
+                continue
+            annual_hires = 12 * base_rate
+            via_h = min(d, annual_hires)
+            yearly[str(y)] = {"displacement_increment_pp": round(d, 4), "annual_hires_pp": round(annual_hires, 2),
+                              "via_hires_pp": round(via_h, 4), "via_layoffs_pp": round(d - via_h, 4),
+                              "predicted_hires_rate_cut_pp_per_month": round(via_h / 12, 4)}
+        out[ind] = {"by_year": yearly, "observed_as_of_data_month": observed.get(ind, {})}
+    return out
+
+
 def run(employment, job_trends, year, month, stage="port", clock_year=None, exposure=None,
-        lag_months=LAG_MONTHS, run_date=None):
+        lag_months=LAG_MONTHS, run_date=None, jolts=None):
     impact, projections = _run(employment, job_trends, year, month, stage, clock_year, exposure, lag_months)
+    if on(stage, "hires"):
+        if jolts is None:
+            from hiring import load_jolts
+            jolts = load_jolts()
+        comps = components_by_industry(employment["industries"], job_trends)
+        ch = hiring_channel(employment["industries"], comps, year, month, lag_months, jolts)
+        impact["hiring_channel"] = {
+            "method": "Gross displacement goes first through hires not made, up to 12 x the 2015-19 monthly hires "
+                      "rate; any remainder through layoffs. Observed gaps: trailing-12-month JOLTS rate minus "
+                      "2015-19 average, as of the data month. Lower hiring is partly offset by lower quits, so the "
+                      "observed hires gap is not a net employment effect.",
+            "by_industry": ch}
     if on(stage, "manifest"):
         m = build_manifest(employment, job_trends, stage, lag_months, run_date)
         impact["manifest"] = projections["manifest"] = m
