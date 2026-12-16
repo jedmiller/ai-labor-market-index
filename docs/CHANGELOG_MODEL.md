@@ -295,3 +295,42 @@ predictions were uncorrelated with what happened. With exposure, the model puts 
 because it says, correctly, that AI isn't why those sectors slowed. The trend method charges it for that. Professional
 Services (−3.0 vs −1.0) and TTU (−2.2 vs −0.3) are now the largest overshoots. The scorer reports these pattern statistics
 as a diagnostic next to the verdicts (`pattern` in `track_record.json`). The verdict rule is unchanged.
+
+### Stage `invest` (plan change 4)
+
+New input: BEA NIPA bulk files (no key), extracted by `scripts/collection/collect_bea_ai_investment.py` to
+`data/raw/bea/bea_ai_investment_20261216.json`. (Census construction spending now needs an API key, so BEA's own
+data-center series, Table 5.4.5, is used instead.) `scripts/analysis/investment.py` turns AI capital spending above its
+2022 level into jobs: excess spending × domestic share × 0.6 (the legacy `labor_share`) ÷ BEA compensation per FTE.
+The model sees only quarters published by the data month. Projection: the observed job share grows along the national
+adoption curve (unlagged).
+
+| Channel (as of Aug 2025 data) | Excess over 2022 | Jobs | Status |
+|---|---:|---:|---|
+| Data-center structures → Construction | $31.0B/yr | 219k (2.6% of construction) | counted |
+| Computers and peripherals → Manufacturing | $56.1B/yr, but net imports +$66.8B | 0 (marginal domestic share 0) | counted (= 0) |
+| Power structures → Utilities/Construction | $38.4B/yr | n/a | reported, not counted |
+| Electrical transmission apparatus → Manufacturing | $14.3B/yr | n/a | reported, not counted |
+
+As of Nov 2026 the data-center channel is 360k jobs ($53.4B excess, and an $86B annual rate in Q3 2026). The computer
+hardware boom shows up almost entirely as imports, so it adds no domestic manufacturing jobs in this accounting. Power and
+grid investment grew, but these data can't separate AI demand from grid and clean-energy spending. Counting it would mean
+inventing an AI share, so it is left out and reported. Utilities therefore get no investment term. The 0.6 labor share
+credits supply-chain labor to the producing sector, so the construction figure is an upper bound for construction itself.
+
+**Clip bounds revisited.** The legacy demand clip [−0.2, +0.3] has never bound: legacy demand ranges from −2.7%
+(Manufacturing) to +2.7% (Professional Services), and with investment Construction reaches +2.0%. The bounds now apply
+to legacy demand plus investment, and they are kept as a safety rail rather than tightened. Tightening them to "fit"
+would be a parameter chosen with 2026 in view, and they don't affect any current number. The displacement clip [0, 0.8]
+and creation clip [0, 0.5] don't bind either.
+
+| Oct 2025 data | `exposure` | `invest` |
+|---|---:|---:|
+| Current level / 2026 level | −1.80% / −3.55% | −1.64% / −3.38% |
+| Construction 2026 AI effect (obs −2.27 pp) | −0.70 | −0.49 |
+| Targets H / P / M; robust H / P / M | 3/3/6; 2/1/6 | 3/3/6; 2/1/6 |
+| Correlation; robust correlation | 0.67; 0.90 | 0.66; 0.90 |
+
+The term barely moves the 2026 backtest. From August 2025, the model holds capex to the adoption curve (+7% a year) and
+can't foresee the 2026 surge (+75% from Q2 2025 to Q3 2026). It matters more for the forward forecast, which starts from
+the Nov 2026 level.

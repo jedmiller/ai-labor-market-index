@@ -51,6 +51,16 @@ headline logged (docs/CHANGELOG_MODEL.md):
          D_national / e_national < 1, displacement can no longer exceed the
          jobs exposed. Creation and demand are unchanged.
 
+  invest (plan change 4) AI capital-spending demand (scripts/analysis/investment.py):
+         jobs supported by BEA data-center structures investment above its 2022
+         level (Construction) and by computer investment x its marginal domestic
+         share (Manufacturing; measures ~0). Observed as of the data month, then
+         projected on the national adoption curve (unlagged):
+             invest_s(t) = jobs_s / employment_s x A_nat(t) / A_nat(t_obs)
+         Power structures and grid equipment are reported, not counted (AI share
+         not identifiable). Clip bounds: the legacy demand clip [-0.2, 0.3] now
+         applies to legacy demand + investment; it never binds (see changelog).
+
 Later stages are added one commit at a time. `--stage X` runs every stage up to
 and including X.
 
@@ -73,7 +83,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-STAGES = ["port", "split", "lag", "manifest", "hires", "exposure"]
+STAGES = ["port", "split", "lag", "manifest", "hires", "exposure", "invest"]
 MODEL_VERSION = "2.0.0"
 LAG_MONTHS = 24
 S_CURVE_MIDPOINT = 2024.0
@@ -310,9 +320,16 @@ def adoption(t, speed):
     return 1.0 / (1.0 + math.exp(-speed * (t - S_CURVE_MIDPOINT)))
 
 
-def lagged_level(c, speed, t, lag_years, potential_scale=1.0):
+def investment_level(c, t, inv_speed):
+    if not c.get("invest_share") or inv_speed is None:
+        return 0.0
+    return c["invest_share"] * adoption(t, inv_speed) / adoption(c["invest_t_obs"], inv_speed)
+
+
+def lagged_level(c, speed, t, lag_years, potential_scale=1.0, inv_speed=None):
     a = adoption(t - lag_years, speed)
-    return (-c["displacement"] + c["creation"]) * potential_scale * a + c["demand"], a
+    demand = clip(c["demand"] + investment_level(c, t, inv_speed), CLIP["demand"])
+    return (-c["displacement"] + c["creation"]) * potential_scale * a + demand, a
 
 
 def lag_paths(industries, comps, year, month, lag_months, scenario):
@@ -323,11 +340,14 @@ def lag_paths(industries, comps, year, month, lag_months, scenario):
     t_data = year + (month - 0.5) / 12
     years = list(range(year, year + PROJECTION_YEARS + 1))
     sectors, nov = {}, {}
+    inv_speed = INDUSTRY_PARAMS[NATIONAL]["adoption_speed"] * (1 + s["implementation_acceleration"])
     for ind in industries:
         speed = INDUSTRY_PARAMS.get(ind, INDUSTRY_PARAMS[NATIONAL])["adoption_speed"] \
             * (1 + s["implementation_acceleration"])
-        sectors[ind] = {y: lagged_level(comps[ind], speed, t_data + (y - year), lag, scale) for y in years}
-        nov[ind] = {y: lagged_level(comps[ind], speed, y + 10.5 / 12, lag, scale)[0] for y in [year - 1] + years}
+        sectors[ind] = {y: lagged_level(comps[ind], speed, t_data + (y - year), lag, scale, inv_speed)
+                        for y in years}
+        nov[ind] = {y: lagged_level(comps[ind], speed, y + 10.5 / 12, lag, scale, inv_speed)[0]
+                    for y in [year - 1] + years}
     w = {k: employment_of(v) for k, v in industries.items() if k != NATIONAL}
     tot = sum(w.values())
     national = {y: sum(sectors[k][y][0] * w[k] for k in w) / tot for y in years}
@@ -344,12 +364,14 @@ def lag_run(impact, industries, comps, year, month, lag_months):
     for ind, row in impact["by_industry"].items():
         level, a = sectors[ind][year]
         c, emp = comps[ind], employment_of(industries[ind]) * 1000
+        inv_speed = INDUSTRY_PARAMS[NATIONAL]["adoption_speed"] * (1 + SCENARIOS["moderate"]["implementation_acceleration"])
+        inv = investment_level(c, year + (month - 0.5) / 12, inv_speed)
         row.update({
             "impact": level, "net_employment_change": int(emp * level), "jobs_affected": int(emp * level),
             "jobs_displaced": int(emp * c["displacement"] * a), "jobs_created": int(emp * c["creation"] * a),
-            "jobs_demand_effect": int(emp * c["demand"]), "maturity": a,
+            "jobs_demand_effect": int(emp * (c["demand"] + inv)), "jobs_investment": int(emp * inv), "maturity": a,
             "components": {"displacement_effect": -c["displacement"] * a, "creation_effect": c["creation"] * a,
-                           "demand_effect": c["demand"]},
+                           "demand_effect": c["demand"], "investment_effect": inv},
             "potential": {"displacement": c["displacement"], "creation": c["creation"], "demand": c["demand"]},
         })
     nf = {k: v for k, v in impact["by_industry"].items() if k != NATIONAL}
@@ -406,10 +428,32 @@ def exposure_displacement(comps, industries, exposure):
     return out
 
 
-def model_components(industries, job_trends, stage, exposure=None):
+def add_investment(comps, industries, year, month, invest=None):
+    """Stage 'invest': attach the investment-supported job share and its observation time."""
+    from investment import channels
+    ch, notes = invest if invest is not None else channels(year, month)
+    out = {k: dict(v) for k, v in comps.items()}
+    total_jobs = 0.0
+    for sector, v in ch.items():
+        if sector not in out:
+            continue
+        y, q = int(v["through"][:4]), int(v["through"][-1])
+        emp = employment_of(industries[sector]) * 1000
+        out[sector]["invest_share"] = v["jobs"] / emp if emp else 0.0
+        out[sector]["invest_t_obs"] = y + (3 * q - 6) / 12  # middle of the trailing four quarters
+        total_jobs += v["jobs"]
+    if NATIONAL in out and NATIONAL in industries:
+        out[NATIONAL]["invest_share"] = total_jobs / (employment_of(industries[NATIONAL]) * 1000)
+        out[NATIONAL]["invest_t_obs"] = next((c["invest_t_obs"] for c in out.values() if c.get("invest_t_obs")), None)
+    return out, {"counted": ch, "not_counted": notes}
+
+
+def model_components(industries, job_trends, stage, exposure=None, year=None, month=None, invest=None):
     comps = components_by_industry(industries, job_trends)
     if on(stage, "exposure"):
         comps = exposure_displacement(comps, industries, load_exposure(exposure))
+    if on(stage, "invest"):
+        comps, _ = add_investment(comps, industries, year, month, invest)
     return comps
 
 
@@ -488,13 +532,19 @@ def hiring_channel(industries, comps, year, month, lag_months, jolts):
 
 
 def run(employment, job_trends, year, month, stage="port", clock_year=None, exposure=None,
-        lag_months=LAG_MONTHS, run_date=None, jolts=None):
-    impact, projections = _run(employment, job_trends, year, month, stage, clock_year, exposure, lag_months)
+        lag_months=LAG_MONTHS, run_date=None, jolts=None, invest=None):
+    impact, projections = _run(employment, job_trends, year, month, stage, clock_year, exposure, lag_months, invest)
+    if on(stage, "invest"):
+        from investment import channels
+        ch, notes = invest if invest is not None else channels(year, month)
+        impact["investment_demand"] = {
+            "counted": {k: {**v, "jobs": int(v["jobs"])} for k, v in ch.items()}, "not_counted": notes,
+            "projection": "observed share x A_nat(t) / A_nat(t_obs): capex follows the national adoption curve"}
     if on(stage, "hires"):
         if jolts is None:
             from hiring import load_jolts
             jolts = load_jolts()
-        comps = model_components(employment["industries"], job_trends, stage, exposure)
+        comps = model_components(employment["industries"], job_trends, stage, exposure, year, month, invest)
         ch = hiring_channel(employment["industries"], comps, year, month, lag_months, jolts)
         impact["hiring_channel"] = {
             "method": "Gross displacement goes first through hires not made, up to 12 x the 2015-19 monthly hires "
@@ -508,13 +558,13 @@ def run(employment, job_trends, year, month, stage="port", clock_year=None, expo
     return impact, projections
 
 
-def _run(employment, job_trends, year, month, stage, clock_year, exposure, lag_months):
+def _run(employment, job_trends, year, month, stage, clock_year, exposure, lag_months, invest=None):
     if stage not in STAGES:
         raise ValueError(f"unknown stage {stage}; known: {STAGES}")
     industries = employment["industries"]
     if on(stage, "split"):
         exposure = load_exposure(exposure)
-    comps = model_components(industries, job_trends, stage, exposure)
+    comps = model_components(industries, job_trends, stage, exposure, year, month, invest)
     # Legacy maturity read the system clock. The port takes the year explicitly
     # (default: the data year) so a historical run can be reproduced.
     impact = current_impact(industries, comps, legacy_maturity(clock_year or year))
