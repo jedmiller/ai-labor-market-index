@@ -18,7 +18,7 @@ Outputs (names deliberately do NOT match "*_bls_employment_*", which process_emp
   data/raw/bls/oews/oews_sector_detailed_<vintage>.csv
 
 Usage (from the repo root):
-  BLS_API_KEY=... python3 scripts/collection/collect_bls_refresh_2026.py --oews-zip ~/Downloads/oesm25in4.zip
+  BLS_API_KEY=... python3 scripts/collection/collect_bls_refresh_2026.py --oews ~/Downloads/oesm25in4
   python3 scripts/collection/collect_bls_refresh_2026.py --dry-run     # list series, no requests
 """
 import argparse
@@ -92,19 +92,38 @@ def report(data, labels):
     return ok, bad
 
 
-def reduce_oews(zip_path, out_dir):
-    """Keep sector-level (2-digit NAICS) x detailed-occupation employment from the OEWS zip."""
-    import pandas as pd
-    with zipfile.ZipFile(zip_path) as z:
-        names = [n for n in z.namelist() if n.lower().endswith((".xlsx", ".xls", ".csv"))]
+def _read_oews_source(path):
+    """Return (file name, bytes) of the sector-level file. Accepts the zip, the folder a browser
+    unzipped it into (Safari does this automatically), or the natsector spreadsheet itself."""
+    def pick(names):
+        names = [n for n in names if n.lower().endswith((".xlsx", ".xls", ".csv"))]
         sector = [n for n in names if re.search(r"sector", os.path.basename(n), re.I)]
         if not sector:
-            print("Could not find a sector-level file in the zip. Files inside:")
+            print("Could not find a sector-level (natsector) file. Files found:")
             for n in names:
                 print("  ", n)
             sys.exit("Send this list to Claude.")
-        name = sector[0]
-        raw = z.read(name)
+        return sector[0]
+
+    if os.path.isdir(path):
+        found = [os.path.join(root, f) for root, _, files in os.walk(path) for f in files]
+        name = pick(found)
+        return name, open(name, "rb").read()
+    if os.path.isfile(path) and path.lower().endswith((".xlsx", ".xls", ".csv")):
+        return path, open(path, "rb").read()  # an .xlsx is itself a zip, so check this first
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as z:
+            name = pick(z.namelist())
+            return name, z.read(name)
+    if os.path.isfile(path):
+        return path, open(path, "rb").read()
+    sys.exit(f"Not found: {path}. Point --oews at the OEWS zip, its unzipped folder, or natsector_M*_dl.xlsx")
+
+
+def reduce_oews(zip_path, out_dir):
+    """Keep sector-level (2-digit NAICS) x detailed-occupation employment from the OEWS download."""
+    import pandas as pd
+    name, raw = _read_oews_source(zip_path)
     df = pd.read_excel(io.BytesIO(raw)) if name.lower().endswith(("xlsx", "xls")) else pd.read_csv(io.BytesIO(raw))
     df.columns = [c.upper() for c in df.columns]
     group_col = "O_GROUP" if "O_GROUP" in df.columns else "OCC_GROUP"
@@ -127,7 +146,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--start-year", type=int, default=2015)
     p.add_argument("--end-year", type=int, default=datetime.now().year)
-    p.add_argument("--oews-zip", help="OEWS national industry-specific zip downloaded from bls.gov")
+    p.add_argument("--oews", "--oews-zip", dest="oews_zip",
+                   help="OEWS national industry-specific download: the zip, its unzipped folder, or natsector_M*_dl.xlsx")
     p.add_argument("--output", default="./data/raw/bls")
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
