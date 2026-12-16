@@ -34,9 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      # The built-in token; `permissions: contents: write` above lets it push the results to main.
       - uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.PAT_TOKEN || github.token }}
 
       - uses: actions/setup-python@v5
         with:
