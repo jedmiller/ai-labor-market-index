@@ -361,7 +361,8 @@ clean test.
 effect fades after 2027. Score it in December 2027.
 
 **Headline on current data** (Nov 2026, moderate): level −3.63% against a no-AI world (net −5.8M jobs), with 22.9M jobs
-exposed (14.3%). For comparison, the unchanged model on the same data said −6.81% current and −7.55% for 2027. Of the
-change: the lag stage (losses build gradually instead of landing in year one) accounts for most of the reduction, exposure
-moves the losses between sectors, and investment adds about 360k construction jobs. Phase 2 outputs stay out of
+exposed (14.3%). For comparison, the unchanged model on the same data said −6.81% current and −7.55% for 2027. Stage
+by stage on the Nov 2026 data, current level: port −6.81% → lag −3.74% → exposure −3.87% → invest −3.63%. The lag (losses
+build gradually instead of landing in year one) accounts for nearly all of the reduction, exposure mostly moves losses
+between sectors (−0.13 pts nationally), and investment adds +0.24 pts (about 360k construction jobs). Phase 2 outputs stay out of
 `data/processed/*_latest.json`. The live site switches in Phase 3.
