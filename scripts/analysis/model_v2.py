@@ -30,6 +30,10 @@ headline logged (docs/CHANGELOG_MODEL.md):
          the national path come from the same formula; national is the
          employment-weighted sum of sectors.
 
+  manifest (plan change 6) every output carries model_version, data_vintage
+         (latest BLS month, Economic Index release, exposure and OEWS files)
+         and run_date. No effect on any number.
+
 Later stages are added one commit at a time. `--stage X` runs every stage up to
 and including X.
 
@@ -43,14 +47,17 @@ dashboard can read them:
   ai_labor_impact_latest.json, ai_impact_projections_full_latest.json
 """
 import argparse
+from datetime import date
 import json
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-STAGES = ["port", "split", "lag"]
+STAGES = ["port", "split", "lag", "manifest"]
+MODEL_VERSION = "2.0.0"
 LAG_MONTHS = 24
 S_CURVE_MIDPOINT = 2024.0
 NATIONAL = "Total Nonfarm"
@@ -389,8 +396,35 @@ def add_exposure(impact, industries, exposure):
     impact["jobs_affected_note"] = "Deprecated: same number as net_employment_change. Kept for the current dashboard."
 
 
+def build_manifest(employment, job_trends, stage, lag_months, run_date):
+    from exposure import EXPOSURE_FILE, OEWS_FILE
+    nf = employment["industries"].get(NATIONAL, {})
+    aei = job_trends.get("source_release") or job_trends.get("source_period")
+    return {
+        "model_version": f"{MODEL_VERSION}+{stage}",
+        "model_stages": STAGES[: STAGES.index(stage) + 1],
+        "parameters": {"lag_months": lag_months, "s_curve_midpoint": S_CURVE_MIDPOINT},
+        "data_vintage": {
+            "bls_ces_latest_month": nf.get("current_period"),
+            "economic_index_release": aei,
+            "economic_index_source": job_trends.get("source"),
+            "exposure_file": os.path.relpath(EXPOSURE_FILE, ROOT_DIR),
+            "oews_file": os.path.relpath(OEWS_FILE, ROOT_DIR),
+        },
+        "run_date": run_date,
+    }
+
+
 def run(employment, job_trends, year, month, stage="port", clock_year=None, exposure=None,
-        lag_months=LAG_MONTHS):
+        lag_months=LAG_MONTHS, run_date=None):
+    impact, projections = _run(employment, job_trends, year, month, stage, clock_year, exposure, lag_months)
+    if on(stage, "manifest"):
+        m = build_manifest(employment, job_trends, stage, lag_months, run_date)
+        impact["manifest"] = projections["manifest"] = m
+    return impact, projections
+
+
+def _run(employment, job_trends, year, month, stage, clock_year, exposure, lag_months):
     if stage not in STAGES:
         raise ValueError(f"unknown stage {stage}; known: {STAGES}")
     industries = employment["industries"]
@@ -428,11 +462,13 @@ def main():
     ap.add_argument("--stage", default=STAGES[-1], choices=STAGES)
     ap.add_argument("--clock-year", type=int, help="port only: the year the legacy clock-based maturity reads")
     ap.add_argument("--lag-months", type=int, default=LAG_MONTHS)
+    ap.add_argument("--run-date", default=date.today().isoformat(),
+                    help="recorded in the manifest only; never used in a calculation")
     ap.add_argument("--out-dir", required=True)
     a = ap.parse_args()
     impact, projections = run(json.load(open(a.employment)), json.load(open(a.job_trends)),
                               a.year, a.month, a.stage, a.clock_year,
-                              lag_months=a.lag_months)
+                              lag_months=a.lag_months, run_date=a.run_date)
     os.makedirs(a.out_dir, exist_ok=True)
     for name, obj in (("ai_labor_impact_latest.json", impact),
                       ("ai_impact_projections_full_latest.json", projections)):

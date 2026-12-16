@@ -229,3 +229,10 @@ months: 36 scores one target better, but picking it for that reason would be tun
 method credits that to AI. The robustness column is less impressed: 4 Hit, 5 Miss. Information, the one real AI signal,
 flips from Hit to Miss (−1.2 pp modelled vs −5.0 pp observed), and Manufacturing and TTU are still predicted to fall when they
 didn't. The sector ranking still comes from the generic legacy sector parameters, not from exposure.
+
+### Stage `manifest` (plan change 6)
+
+Every model output now carries `manifest`: `model_version` (`2.0.0+<stage>`), the stages on, the lag and midpoint,
+`data_vintage` (latest BLS CES month, Economic Index release, exposure and OEWS files) and `run_date`. `track_record.json`
+has its own manifest. `run_date` is recorded only, never used in a calculation. Headline unchanged (verified
+byte-identical apart from the manifest). Built before changes 3 and 4 so their runs are stamped.
