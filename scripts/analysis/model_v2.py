@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""
+AI Labor Market Index, model v2.
+
+One self-contained module for the Phase 2 model. It is built in STAGES so each
+change in REFRESH_PLAN_2026.md can be switched on alone and its effect on the
+headline logged (docs/CHANGELOG_MODEL.md):
+
+  port   the October 2025 model (calculate_ai_impact.py + project_impact.py),
+         ported formula for formula. On the same inputs it reproduces the
+         legacy current impact and projections exactly. Nothing else.
+
+Later stages are added one commit at a time. `--stage X` runs every stage up to
+and including X.
+
+Inputs (all files, no network, no system clock):
+  --employment  employment_stats_YYYYMM.json from process_employment.py
+  --job-trends  job_trends_YYYYMM.json from process_anthropic_index_v2/v3.py
+  --year/--month  the data month the run stands for
+
+Outputs in --out-dir, same schema as the legacy files so the scorer and the
+dashboard can read them:
+  ai_labor_impact_latest.json, ai_impact_projections_full_latest.json
+"""
+import argparse
+import json
+import math
+import os
+
+STAGES = ["port"]
+NATIONAL = "Total Nonfarm"
+PROJECTION_YEARS = 5
+
+# ----------------------------------------------------------------------------
+# Legacy parameters, copied from calculate_ai_impact.py / project_impact.py.
+# ----------------------------------------------------------------------------
+INDUSTRY_PARAMS = {
+    "Information": {"weight": 2.0, "adoption_ceiling": 0.95, "adoption_speed": 1.5, "displacement_factor": 0.6},
+    "Professional and Business Services": {"weight": 1.5, "adoption_ceiling": 0.85, "adoption_speed": 1.2, "displacement_factor": 0.5},
+    "Financial Activities": {"weight": 1.2, "adoption_ceiling": 0.85, "adoption_speed": 1.3, "displacement_factor": 0.6},
+    "Education and Health Services": {"weight": 1.0, "adoption_ceiling": 0.75, "adoption_speed": 0.7, "displacement_factor": 0.3},
+    "Manufacturing": {"weight": 1.0, "adoption_ceiling": 0.80, "adoption_speed": 1.0, "displacement_factor": 0.8},
+    "Trade, Transportation, and Utilities": {"weight": 0.8, "adoption_ceiling": 0.70, "adoption_speed": 1.2, "displacement_factor": 0.7},
+    "Leisure and Hospitality": {"weight": 0.5, "adoption_ceiling": 0.65, "adoption_speed": 0.8, "displacement_factor": 0.7},
+    "Construction": {"weight": 0.5, "adoption_ceiling": 0.60, "adoption_speed": 0.7, "displacement_factor": 0.6},
+    "Mining and Logging": {"weight": 0.4, "adoption_ceiling": 0.55, "adoption_speed": 0.6, "displacement_factor": 0.5},
+    "Other Services": {"weight": 0.6, "adoption_ceiling": 0.65, "adoption_speed": 0.8, "displacement_factor": 0.5},
+    "Government": {"weight": 0.7, "adoption_ceiling": 0.60, "adoption_speed": 0.5, "displacement_factor": 0.4},
+    NATIONAL: {"weight": 1.0, "adoption_ceiling": 0.75, "adoption_speed": 1.0, "displacement_factor": 0.6},
+}
+DEFAULTS = {"implementation_rate": 0.12, "efficiency_factor": 0.5, "adoption_rate": 0.3,
+            "capacity_utilization": 0.7, "productivity_gain": 0.15, "labor_share": 0.6,
+            "elasticity_factor": 0.1, "ai_job_ratio": 0.03}
+CAPACITY_DEFAULTS = {
+    "Information": 0.4, "Professional and Business Services": 0.5, "Financial Activities": 0.6,
+    "Education and Health Services": 0.7, "Manufacturing": 0.8, "Trade, Transportation, and Utilities": 0.7,
+    "Leisure and Hospitality": 0.8, "Construction": 0.8, "Mining and Logging": 0.9, "Other Services": 0.7,
+    "Government": 0.8, NATIONAL: 0.7,
+}
+ELASTICITY = {
+    "Manufacturing": -0.3, "Information": 0.1, "Professional and Business Services": 0.2,
+    "Financial Activities": 0.1, "Education and Health Services": 0.2,
+    "Trade, Transportation, and Utilities": -0.1, "Leisure and Hospitality": 0.15, "Construction": -0.2,
+    "Mining and Logging": -0.4, "Other Services": 0.1, "Government": 0.05, NATIONAL: 0.1,
+}
+CLIP = {"displacement": (0, 0.8), "creation": (0, 0.5), "demand": (-0.2, 0.3)}
+SCENARIOS = {
+    "conservative": {"adoption_growth": 0.15, "efficiency_improvement": 0.05, "implementation_acceleration": 0.10},
+    "moderate": {"adoption_growth": 0.30, "efficiency_improvement": 0.10, "implementation_acceleration": 0.20},
+    "aggressive": {"adoption_growth": 0.50, "efficiency_improvement": 0.15, "implementation_acceleration": 0.35},
+}
+# project_impact.get_sector_param: matched by exact name, then by substring, in this order.
+LEGACY_SECTOR_PARAMS = {
+    "Information": (0.95, 1.5), "Professional and Business Services": (0.85, 1.2),
+    "Financial Activities": (0.85, 1.3), "Healthcare": (0.75, 0.7), "Education": (0.70, 0.6),
+    "Manufacturing": (0.80, 1.0), "Retail": (0.70, 1.2), "Government": (0.60, 0.5),
+}
+
+
+def clip(x, bounds):
+    return min(max(x, bounds[0]), bounds[1])
+
+
+def employment_of(d):
+    return d.get("current") or d.get("current_employment") or d.get("employment") or 0
+
+
+def legacy_maturity(year):
+    """calculate_ai_impact.calculate_market_maturity, with the clock replaced by the year passed in."""
+    years = year - 2020
+    return 0.2 if years <= 2 else (0.5 if years <= 5 else 0.8)
+
+
+# ----------------------------------------------------------------------------
+# Current level (calculate_ai_impact.calculate_net_impact, fallback path)
+# ----------------------------------------------------------------------------
+def capacity_utilization(industry, d):
+    # Legacy defect, kept in the port: `previous` falls back to the CURRENT value
+    # (employment_stats files have no "previous" key), so growth is always 0 and
+    # utilization is always 0.7. year_ago_employment is never reached.
+    cur = employment_of(d)
+    prev = d.get("previous", cur) or d.get("year_ago_employment") or cur
+    if prev > 0:
+        g = (cur - prev) / prev
+        return 0.3 if g > 0.05 else 0.5 if g > 0.02 else 0.7 if g > -0.02 else 0.9
+    return CAPACITY_DEFAULTS.get(industry, DEFAULTS["capacity_utilization"])
+
+
+def rates_from_job_trends(job_trends, industries):
+    """Automation/augmentation % by industry, as the legacy fallback reads them."""
+    auto, aug = {}, {}
+    if "industry_impacts" in job_trends:
+        for ind, v in job_trends["industry_impacts"].items():
+            auto[ind], aug[ind] = v.get("automation_rate", 50.0), v.get("augmentation_rate", 50.0)
+    elif "statistics" in job_trends:
+        a = job_trends["statistics"].get("average_automation_rate", 0)
+        g = job_trends["statistics"].get("average_augmentation_rate", 0)
+        if a > 0 or g > 0:
+            auto = {i: a for i in industries}
+            aug = {i: g for i in industries}
+    return {i: (auto.get(i, 30), aug.get(i, 70)) for i in industries}
+
+
+def components_by_industry(industries, job_trends):
+    rates = rates_from_job_trends(job_trends, industries)
+    out = {}
+    for ind, d in industries.items():
+        p = INDUSTRY_PARAMS.get(ind, {})
+        a_pct, g_pct = rates[ind]
+        a = a_pct / 100 if a_pct > 1 else a_pct
+        g = g_pct / 100 if g_pct > 1 else g_pct
+        pure_auto = a * p.get("displacement_factor", 0.6) * DEFAULTS["implementation_rate"]
+        cap_aug = g * DEFAULTS["efficiency_factor"] * DEFAULTS["adoption_rate"] * capacity_utilization(ind, d)
+        disp = clip(pure_auto + cap_aug, CLIP["displacement"])
+        creation = clip(DEFAULTS["ai_job_ratio"] * p.get("weight", 1.0), CLIP["creation"])
+        demand = clip(DEFAULTS["productivity_gain"] * p.get("weight", 1.0) * DEFAULTS["labor_share"]
+                      * ELASTICITY.get(ind, DEFAULTS["elasticity_factor"]), CLIP["demand"])
+        out[ind] = {"displacement": disp, "creation": creation, "demand": demand,
+                    "automation_rate": a, "augmentation_rate": g,
+                    "pure_automation": pure_auto, "capacity_augmentation": cap_aug}
+    return out
+
+
+def weighted(industries, values):
+    emp = {k: employment_of(v) for k, v in industries.items() if k != NATIONAL}
+    tot = sum(emp.values())
+    return sum(values[k] * e for k, e in emp.items()) / tot if tot else 0.0
+
+
+def current_impact(industries, comps, maturity, momentum=1.0):
+    m = maturity * momentum
+    by_ind = {}
+    for ind, d in industries.items():
+        c = comps[ind]
+        emp = employment_of(d) * 1000
+        level = -c["displacement"] + c["creation"] * m + c["demand"]
+        by_ind[ind] = {
+            "impact": level,
+            "net_employment_change": int(emp * level),
+            "jobs_affected": int(emp * level),  # legacy name for the same number
+            "jobs_displaced": int(emp * c["displacement"]),
+            "jobs_created": int(emp * c["creation"] * m),
+            "jobs_demand_effect": int(emp * c["demand"]),
+            "components": {"displacement_effect": -c["displacement"],
+                           "creation_effect": c["creation"] * m, "demand_effect": c["demand"]},
+        }
+    nf = {k: v for k, v in by_ind.items() if k != NATIONAL}
+    total_k = sum(employment_of(industries[k]) for k in nf)
+    return {
+        "total_impact": weighted(industries, {k: v["impact"] for k, v in by_ind.items()}),
+        "net_employment_change": sum(v["net_employment_change"] for v in nf.values()),
+        "jobs_affected": sum(v["jobs_affected"] for v in nf.values()),
+        "jobs_displaced": sum(v["jobs_displaced"] for v in nf.values()),
+        "jobs_created": sum(v["jobs_created"] for v in nf.values()),
+        "jobs_demand_effect": sum(v["jobs_demand_effect"] for v in nf.values()),
+        "total_employment": total_k * 1000,
+        "total_employment_thousands": total_k,
+        "by_industry": by_ind,
+        "components": {
+            "displacement_effect": -weighted(industries, {k: c["displacement"] for k, c in comps.items()}),
+            "creation_effect": weighted(industries, {k: c["creation"] for k, c in comps.items()}),
+            "market_maturity": maturity, "adjusted_market_maturity": m,
+            "demand_effect": weighted(industries, {k: c["demand"] for k, c in comps.items()}),
+            "momentum_factor": momentum,
+        },
+    }
+
+
+# ----------------------------------------------------------------------------
+# Projections (project_impact.py)
+# ----------------------------------------------------------------------------
+def legacy_national_path(components, data_year, scenario):
+    s = SCENARIOS[scenario]
+    D = abs(components["displacement_effect"])
+    C, M, Dm = components["creation_effect"], components["market_maturity"], components["demand_effect"]
+    evo = {k: [] for k in ("market_maturity", "displacement_effect", "creation_effect", "demand_effect")}
+    path = {}
+    for y in range(1, PROJECTION_YEARS + 1):
+        m = min(1.0, M + 0.1 * y)
+        d = min(0.8, D * (1 + s["implementation_acceleration"] * (1 - 0.1 * y)))
+        c = min(0.5, C * (1 + s["adoption_growth"] * y))
+        dm = min(0.3, Dm * (1 + s["efficiency_improvement"] * y))
+        for k, v in zip(evo, (m, d, c, dm)):
+            evo[k].append(v)
+        path[str(data_year + y)] = (1 - d + c * m + dm) - 1
+    return path, evo
+
+
+def _legacy_sector_param(sector):
+    if sector in LEGACY_SECTOR_PARAMS:
+        return LEGACY_SECTOR_PARAMS[sector]
+    sl = sector.lower()
+    ceiling = speed = None
+    for key, (c, k) in LEGACY_SECTOR_PARAMS.items():
+        if key.lower() in sl or sl in key.lower():
+            ceiling = c if ceiling is None else ceiling
+            speed = k if speed is None else speed
+    return (ceiling if ceiling is not None else 0.8, speed if speed is not None else 1.0)
+
+
+def _legacy_variation(sector, year):
+    if sector == "Information" or "Technology" in sector:
+        return 1.0 + (0.1 * math.sin(year * 0.5)) if year <= 3 else 1.0
+    if sector == "Government":
+        return 0.8 if year % 2 == 0 else 1.2
+    if "Healthcare" in sector or "Health" in sector:
+        return 0.7 if year in (2, 4) else 1.0
+    if "Manufacturing" in sector:
+        return 1.0 + (0.15 * math.cos(year * math.pi / 3))
+    if "Financial" in sector or "Finance" in sector:
+        return 1.3 if year == 2 else (0.9 if year == 4 else 1.0)
+    if "Education" in sector:
+        return 1.2 if year % 2 == 1 else 0.8
+    return 1.0
+
+
+def legacy_sector_paths(by_industry, data_year, scenario):
+    s = SCENARIOS[scenario]
+    out = {}
+    for sector, d in by_industry.items():
+        level = d["impact"]
+        ceiling, speed = _legacy_sector_param(sector)
+        ceiling = min(0.95, ceiling * (1 + s["adoption_growth"]))
+        speed *= (1 + s["implementation_acceleration"])
+        a0 = max(0.01, 0.3 + level)
+        t0 = (1 / speed) * math.log((ceiling / a0) - 1)
+        adj = 1 + (s["implementation_acceleration"] if level < 0 else s["adoption_growth"])
+        yearly = {}
+        for y in range(1, PROJECTION_YEARS + 1):
+            a = min(ceiling, ceiling / (1 + math.exp(-speed * (y - t0))) * _legacy_variation(sector, y))
+            v = level * (a / a0) ** 0.7 * adj
+            yearly[str(data_year + y)] = {"central": v, "range": [v * 0.8, v * 1.2]}
+        out[sector] = yearly
+    return out
+
+
+# ----------------------------------------------------------------------------
+# Run
+# ----------------------------------------------------------------------------
+def run(employment, job_trends, year, month, stage="port", clock_year=None):
+    if stage not in STAGES:
+        raise ValueError(f"unknown stage {stage}; known: {STAGES}")
+    industries = employment["industries"]
+    comps = components_by_industry(industries, job_trends)
+    # Legacy maturity read the system clock. The port takes the year explicitly
+    # (default: the data year) so a historical run can be reproduced.
+    impact = current_impact(industries, comps, legacy_maturity(clock_year or year))
+    impact["date"] = f"{year}-{month:02d}"
+    impact["model"] = {"stage": stage, "stages_on": STAGES[: STAGES.index(stage) + 1]}
+
+    scenarios = {}
+    for sc in SCENARIOS:
+        path, evo = legacy_national_path(impact["components"], year, sc)
+        scenarios[sc] = {"central_projections": path, "component_evolution": evo,
+                         "industry_projections": legacy_sector_paths(impact["by_industry"], year, sc)}
+    projections = {"base_impact_date": impact["date"], "projection_years": PROJECTION_YEARS,
+                   "scenarios": scenarios}
+    return impact, projections
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--employment", required=True)
+    ap.add_argument("--job-trends", required=True)
+    ap.add_argument("--year", type=int, required=True)
+    ap.add_argument("--month", type=int, required=True)
+    ap.add_argument("--stage", default=STAGES[-1], choices=STAGES)
+    ap.add_argument("--clock-year", type=int, help="port only: the year the legacy clock-based maturity reads")
+    ap.add_argument("--out-dir", required=True)
+    a = ap.parse_args()
+    impact, projections = run(json.load(open(a.employment)), json.load(open(a.job_trends)),
+                              a.year, a.month, a.stage, a.clock_year)
+    os.makedirs(a.out_dir, exist_ok=True)
+    for name, obj in (("ai_labor_impact_latest.json", impact),
+                      ("ai_impact_projections_full_latest.json", projections)):
+        with open(os.path.join(a.out_dir, name), "w") as f:
+            json.dump(obj, f, indent=2)
+    mod = projections["scenarios"]["moderate"]["central_projections"]
+    print(f"[{a.stage}] current {impact['total_impact']*100:.2f}%  moderate "
+          + "  ".join(f"{y} {v*100:.2f}%" for y, v in mod.items()))
+
+
+if __name__ == "__main__":
+    main()
