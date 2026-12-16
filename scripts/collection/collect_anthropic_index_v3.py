@@ -27,6 +27,7 @@ Output (release month in the file name, data period recorded in the manifest):
     data/raw/anthropic_index/anthropic_index_<YYYY>_<MM>_claude_ai_us_subset.csv
     data/raw/anthropic_index/anthropic_index_v3_manifest.json
     data/raw/anthropic_index/reference/onet_task_statements.csv, soc_structure.csv
+    data/raw/anthropic_index/labor_market_impacts/2026_12/job_exposure.csv (observed exposure)
 
 Usage:
     python scripts/collection/collect_anthropic_index_v3.py --year 2026 --month 11
@@ -51,6 +52,12 @@ logger = logging.getLogger("anthropic-index-collector-v3")
 HF_API = "https://huggingface.co/api/datasets/Anthropic/EconomicIndex/tree/main"
 HF_FILE = "https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main"
 FIRST_V3_RELEASE = (2026, 1)
+# Anthropic's occupation-level "observed exposure" (labor_market_impacts). The 2026_12 vintage
+# (published 15 Dec 2026) re-links Aug/Nov 2025 usage to O*NET 27.2 with a better crosswalk.
+LABOR_MARKET_FILES = [
+    "labor_market_impacts/2026_12/job_exposure.csv",
+    "labor_market_impacts/README.md",
+]
 REFERENCE_FILES = [
     "release_2025_09_15/data/intermediate/onet_task_statements.csv",
     "release_2025_09_15/data/intermediate/soc_structure.csv",
@@ -112,6 +119,13 @@ def collect(year, month, output_dir, force=False):
         if force or not os.path.exists(dest):
             logger.info(f"Downloading reference file {ref}")
             download(ref, dest)
+
+    for lm in LABOR_MARKET_FILES:
+        dest = os.path.join(output_dir, lm)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        if force or not os.path.exists(dest):
+            logger.info(f"Downloading {lm}")
+            download(lm, dest)
 
     wanted = [r for r in list_releases() if FIRST_V3_RELEASE <= (r[0], r[1]) <= (year, month)]
     if not wanted:

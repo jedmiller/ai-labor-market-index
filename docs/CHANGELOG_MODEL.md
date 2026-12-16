@@ -83,3 +83,30 @@ August 2025 (exact match, `tests/test_anthropic_v3.py`).
 - Known, not fixed: the orchestrator passes flags some steps reject; 6 tests in `test_projection_realism.py` already
   failed before these changes; the AI-jobs creation input always falls back to a 3% default (the expected raw files
   have never existed), in both vintages.
+
+## Phase 2: Decisions (16 Dec 2026, Jed)
+
+1. **Maturity is tied to the data date**, not the system clock (done inside model change 2).
+2. **Scoring.** The model's headline is a *level*: employment relative to a no-AI world. The backtest scores the
+   **implied annual AI effect** (change in that level over the year) against **actual growth minus the pre-AI trend**
+   (2015–2019 average annual growth by supersector). Actuals are **seasonally adjusted** CES, November to November.
+3. **jobs_exposed** = Anthropic observed exposure (`labor_market_impacts/2026_12/job_exposure.csv`, 756 occupations)
+   weighted by BLS OEWS sector × occupation employment, rolled up to supersectors.
+4. **Recalibration is allowed**, but labelled. Every parameter set after seeing 2026 data is flagged here. Backtest
+   hits for 2026 under a recalibrated model are reported as **in-sample**. The new model's 2027 forecast is frozen as
+   the first out-of-sample test.
+
+## Phase 2: Findings before any model change
+
+**Most dashboard sector figures never came from the model.** `SectorImpactMatrix.tsx` (portfolio repo) reads
+`projectionsData.by_industry`, a key the projection file has never had (its sector data is under
+`scenarios.<scenario>.industry_projections`). So every sector cell falls back to a hard-coded S-curve. That curve
+reproduces the scorecard's dashboard figures exactly: Technology 2026 −2.74% (peaking at −12.26% in 2028), Finance −6.00%,
+Healthcare −0.69%, Manufacturing −5.85%, Professional Services −3.00%, Retail −5.00%, Transportation −4.34%. The dashboard
+halves of scorecard rows 3–8 and row 14 scored the placeholder, not the model. The essay figures (−4.45% Information,
+−3.45% Professional Services, −11.03% Manufacturing) did come from the model's current-impact output. The national
+cards (row 1, row 2) use real model values. The "Model Accuracy 48%" panel is the median of the confidence-by-year values,
+not a backtest. These get fixed in Phase 3. The track record will note which number each claim used.
+
+**The live dashboard reads `data/processed/*_latest.json` from `main` directly** (raw.githubusercontent.com). Any
+`_latest` file merged to `main` changes the site immediately. Phase 2 outputs stay out of `data/processed/` until Phase 3.
