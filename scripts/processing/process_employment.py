@@ -77,7 +77,10 @@ class EmploymentProcessor:
     def process_employment_data(self, year=None, month=None):
         """Process BLS employment data and calculate industry trends."""
         # Find all BLS data files
-        bls_files = glob.glob(os.path.join(self.input_dir, "*_bls_employment_*.json"))
+        # Sorted by filename (YYYYMMDD prefix), so when several pulls contain the same series the
+        # NEWEST file is loaded last and wins. Before Dec 2026 this used raw glob order, which is
+        # filesystem-dependent: the Oct 2025 run silently used April 2025 employment this way.
+        bls_files = sorted(glob.glob(os.path.join(self.input_dir, "*_bls_employment_*.json")))
         
         if not bls_files:
             logger.warning(f"No BLS data files found in {self.input_dir}")
@@ -195,9 +198,13 @@ def main():
     parser = argparse.ArgumentParser(description='Process employment data')
     parser.add_argument('--year', type=int, help='Year to process (YYYY)')
     parser.add_argument('--month', type=int, help='Month to process (1-12)')
+    parser.add_argument('--input-dir', '--input', dest='input_dir', default='./data/raw/bls',
+                        help='Directory of raw BLS files')
+    parser.add_argument('--output-dir', '--output', dest='output_dir', default='./data/processed',
+                        help='Directory for employment_stats output')
     args = parser.parse_args()
     
-    processor = EmploymentProcessor()
+    processor = EmploymentProcessor(input_dir=args.input_dir, output_dir=args.output_dir)
     stats = processor.process_employment_data(args.year, args.month)
     
     if stats:

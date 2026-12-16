@@ -1,0 +1,358 @@
+{
+  "date_analyzed": "2025-10-16T16:21:42.956655",
+  "source": "Anthropic Economic Index (v2 format)",
+  "source_period": "2025-08",
+  "data_format": "geographic_and_soc_categories",
+  "data_scope": "US-specific",
+  "statistics": {
+    "total_soc_categories_analyzed": 22,
+    "classified_percentage": 82.87928796232868,
+    "us_automation_rate": 49.07382312471334,
+    "us_augmentation_rate": 50.92617687528666,
+    "global_average_automation": 56.712942606868396,
+    "global_average_augmentation": 43.287057393131604,
+    "countries_analyzed": 209
+  },
+  "industry_impacts": {
+    "Professional and Business Services": {
+      "total_weight": 20.77047994519838,
+      "weighted_automation": 971.1109716514864,
+      "weighted_augmentation": 1105.9370228683515,
+      "soc_categories": [
+        "Architecture and Engineering",
+        "Legal",
+        "Life, Physical, and Social Science",
+        "Management",
+        "Office and Administrative Support"
+      ],
+      "automation_rate": 46.754382865186656,
+      "augmentation_rate": 53.24561713481332
+    },
+    "Information": {
+      "total_weight": 35.16931493200098,
+      "weighted_automation": 1336.600840160526,
+      "weighted_augmentation": 2180.330653039572,
+      "soc_categories": [
+        "Arts, Design, Entertainment, Sports, and Media",
+        "Computer and Mathematical"
+      ],
+      "automation_rate": 38.004744839210304,
+      "augmentation_rate": 61.9952551607897
+    },
+    "Other Services": {
+      "total_weight": 1.3997403630127465,
+      "weighted_automation": 66.81452551464221,
+      "weighted_augmentation": 73.15951078663244,
+      "soc_categories": [
+        "Building and Grounds Cleaning and Maintenance",
+        "Farming, Fishing, and Forestry",
+        "Personal Care and Service"
+      ],
+      "automation_rate": 47.733513500198875,
+      "augmentation_rate": 52.266486499801125
+    },
+    "Financial Activities": {
+      "total_weight": 3.429890827916241,
+      "weighted_automation": 185.49324050862418,
+      "weighted_augmentation": 157.4958422829999,
+      "soc_categories": [
+        "Business and Financial Operations"
+      ],
+      "automation_rate": 54.081383290358765,
+      "augmentation_rate": 45.91861670964123
+    },
+    "Education and Health Services": {
+      "total_weight": 16.262760295660417,
+      "weighted_automation": 480.073010941423,
+      "weighted_augmentation": 1146.2030186246186,
+      "soc_categories": [
+        "Community and Social Service",
+        "Educational Instruction and Library",
+        "Healthcare Practitioners and Technical",
+        "Healthcare Support"
+      ],
+      "automation_rate": 29.519774147413738,
+      "augmentation_rate": 70.48022585258626
+    },
+    "Construction": {
+      "total_weight": 0.1322136687855978,
+      "weighted_automation": 7.150298097818457,
+      "weighted_augmentation": 6.071068780741322,
+      "soc_categories": [
+        "Construction and Extraction"
+      ],
+      "automation_rate": 54.081383290358765,
+      "augmentation_rate": 45.91861670964123
+    },
+    "Leisure and Hospitality": {
+      "total_weight": 0.56142905730696,
+      "weighted_automation": 36.01706034239277,
+      "weighted_augmentation": 20.125845388303233,
+      "soc_categories": [
+        "Food Preparation and Serving Related"
+      ],
+      "automation_rate": 64.15246926327242,
+      "augmentation_rate": 35.84753073672757
+    },
+    "Trade, Transportation, and Utilities": {
+      "total_weight": 3.6593486081637123,
+      "weighted_automation": 212.86816613633536,
+      "weighted_augmentation": 153.0666946800359,
+      "soc_categories": [
+        "Installation, Maintenance, and Repair",
+        "Sales and Related",
+        "Transportation and Material Moving"
+      ],
+      "automation_rate": 58.1710541765394,
+      "augmentation_rate": 41.82894582346061
+    },
+    "Manufacturing": {
+      "total_weight": 1.2948316910415651,
+      "weighted_automation": 96.20453624131468,
+      "weighted_augmentation": 33.27863286284182,
+      "soc_categories": [
+        "Production"
+      ],
+      "automation_rate": 74.29887367363365,
+      "augmentation_rate": 25.70112632636634
+    },
+    "Government": {
+      "total_weight": 0.1992785732420609,
+      "weighted_automation": 8.785152100800241,
+      "weighted_augmentation": 11.142705223405848,
+      "soc_categories": [
+        "Protective Service"
+      ],
+      "automation_rate": 44.084780204287384,
+      "augmentation_rate": 55.9152197957126
+    }
+  },
+  "geographic_coverage": {
+    "total_countries": 209,
+    "top_automated_countries": [
+      [
+        "Burundi",
+        100.0
+      ],
+      [
+        "Bahamas",
+        100.0
+      ],
+      [
+        "Belize",
+        100.0
+      ],
+      [
+        "Cabo Verde",
+        100.0
+      ],
+      [
+        "Curacao",
+        100.0
+      ]
+    ],
+    "top_augmented_countries": [
+      [
+        "Andorra",
+        100.0
+      ],
+      [
+        "Japan",
+        56.6533310140894
+      ],
+      [
+        "District of Columbia",
+        56.51927437641724
+      ],
+      [
+        "Vermont",
+        56.39810426540285
+      ],
+      [
+        "Norway",
+        56.1268620855358
+      ]
+    ]
+  },
+  "soc_distribution": [
+    {
+      "category": "Architecture and Engineering",
+      "percentage": 2.346313585912535
+    },
+    {
+      "category": "Arts, Design, Entertainment, Sports, and Media",
+      "percentage": 9.06334280225913
+    },
+    {
+      "category": "Building and Grounds Cleaning and Maintenance",
+      "percentage": 0.2050269936240435
+    },
+    {
+      "category": "Business and Financial Operations",
+      "percentage": 3.429890827916241
+    },
+    {
+      "category": "Community and Social Service",
+      "percentage": 2.566669700555201
+    },
+    {
+      "category": "Computer and Mathematical",
+      "percentage": 26.10597212974185
+    },
+    {
+      "category": "Construction and Extraction",
+      "percentage": 0.1322136687855978
+    },
+    {
+      "category": "Educational Instruction and Library",
+      "percentage": 10.65038586271814
+    },
+    {
+      "category": "Farming, Fishing, and Forestry",
+      "percentage": 0.5322079203652165
+    },
+    {
+      "category": "Food Preparation and Serving Related",
+      "percentage": 0.56142905730696
+    },
+    {
+      "category": "Healthcare Practitioners and Technical",
+      "percentage": 2.7606788884471083
+    },
+    {
+      "category": "Healthcare Support",
+      "percentage": 0.2850258439399669
+    },
+    {
+      "category": "Installation, Maintenance, and Repair",
+      "percentage": 0.4282573184576981
+    },
+    {
+      "category": "Legal",
+      "percentage": 0.46945433119524
+    },
+    {
+      "category": "Life, Physical, and Social Science",
+      "percentage": 7.917970041149106
+    },
+    {
+      "category": "Management",
+      "percentage": 2.6294232897251746
+    },
+    {
+      "category": "Office and Administrative Support",
+      "percentage": 7.407318697216326
+    },
+    {
+      "category": "Personal Care and Service",
+      "percentage": 0.6625054490234865
+    },
+    {
+      "category": "Production",
+      "percentage": 1.2948316910415651
+    },
+    {
+      "category": "Protective Service",
+      "percentage": 0.1992785732420609
+    },
+    {
+      "category": "Sales and Related",
+      "percentage": 3.0586386782465387
+    },
+    {
+      "category": "Transportation and Material Moving",
+      "percentage": 0.1724526114594754
+    }
+  ],
+  "top_augmented_roles": [
+    {
+      "title": "Physicians",
+      "augmentation_rate": 85.46630388810395
+    },
+    {
+      "title": "Software Developers",
+      "augmentation_rate": 75.68825816846639
+    },
+    {
+      "title": "Financial Analysts",
+      "augmentation_rate": 50.92617687528666
+    },
+    {
+      "title": "Teachers",
+      "augmentation_rate": 50.92617687528666
+    },
+    {
+      "title": "Sales Representatives",
+      "augmentation_rate": 50.92617687528666
+    },
+    {
+      "title": "Graphic Designers",
+      "augmentation_rate": 50.92617687528666
+    },
+    {
+      "title": "Lawyers",
+      "augmentation_rate": 50.92617687528666
+    },
+    {
+      "title": "General Managers",
+      "augmentation_rate": 50.92617687528666
+    },
+    {
+      "title": "Assembly Workers",
+      "augmentation_rate": 50.92617687528666
+    },
+    {
+      "title": "Administrative Assistants",
+      "augmentation_rate": 35.84753073672757
+    }
+  ],
+  "top_automated_roles": [
+    {
+      "title": "Administrative Assistants",
+      "automation_rate": 64.15246926327242
+    },
+    {
+      "title": "Financial Analysts",
+      "automation_rate": 49.07382312471334
+    },
+    {
+      "title": "Teachers",
+      "automation_rate": 49.07382312471334
+    },
+    {
+      "title": "Sales Representatives",
+      "automation_rate": 49.07382312471334
+    },
+    {
+      "title": "Graphic Designers",
+      "automation_rate": 49.07382312471334
+    },
+    {
+      "title": "Lawyers",
+      "automation_rate": 49.07382312471334
+    },
+    {
+      "title": "General Managers",
+      "automation_rate": 49.07382312471334
+    },
+    {
+      "title": "Assembly Workers",
+      "automation_rate": 49.07382312471334
+    },
+    {
+      "title": "Software Developers",
+      "automation_rate": 24.311741831533617
+    },
+    {
+      "title": "Physicians",
+      "automation_rate": 14.533696111896061
+    }
+  ],
+  "top_tasks": [],
+  "notes": [
+    "Data uses new August 2025 format with geographic and SOC category breakdowns",
+    "17.1% of data is not classified to specific SOC categories",
+    "Using US-specific SOC distribution from facet data",
+    "Occupation-level rates are estimated from SOC category and US geographic data"
+  ]
+}
