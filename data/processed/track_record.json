@@ -119,6 +119,7 @@
       "label": "baseline-2025-10",
       "run_dir": "data/baselines/2025-10",
       "in_sample": false,
+      "hiring_check": null,
       "data_date": "2025-08",
       "manifest": null,
       "scored_year": 2026,
@@ -396,9 +397,390 @@
       }
     },
     {
+      "label": "v2.0.0+hires",
+      "run_dir": "data/model_runs/v2.0.0+hires_on_2025-08",
+      "in_sample": true,
+      "hiring_check": {
+        "window_end": "2026-10",
+        "note": "Observed gaps are vs 2015-19 and include non-AI causes.",
+        "by_industry": {
+          "Total Nonfarm": {
+            "model_hires_rate_cut_pp_per_month": 0.2205,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -0.443,
+            "observed_layoffs_gap_pp_per_month": -0.163
+          },
+          "Mining and Logging": {
+            "model_hires_rate_cut_pp_per_month": 0.1334,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -0.577,
+            "observed_layoffs_gap_pp_per_month": -0.893
+          },
+          "Construction": {
+            "model_hires_rate_cut_pp_per_month": 0.1468,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -1.318,
+            "observed_layoffs_gap_pp_per_month": -0.855
+          },
+          "Manufacturing": {
+            "model_hires_rate_cut_pp_per_month": 0.2279,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -0.152,
+            "observed_layoffs_gap_pp_per_month": -0.102
+          },
+          "Trade, Transportation, and Utilities": {
+            "model_hires_rate_cut_pp_per_month": 0.2504,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -0.297,
+            "observed_layoffs_gap_pp_per_month": -0.115
+          },
+          "Information": {
+            "model_hires_rate_cut_pp_per_month": 0.2963,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -0.187,
+            "observed_layoffs_gap_pp_per_month": 0.667
+          },
+          "Financial Activities": {
+            "model_hires_rate_cut_pp_per_month": 0.2507,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -0.515,
+            "observed_layoffs_gap_pp_per_month": -0.118
+          },
+          "Professional and Business Services": {
+            "model_hires_rate_cut_pp_per_month": 0.2266,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -1.06,
+            "observed_layoffs_gap_pp_per_month": -0.037
+          },
+          "Education and Health Services": {
+            "model_hires_rate_cut_pp_per_month": 0.1426,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -0.112,
+            "observed_layoffs_gap_pp_per_month": -0.025
+          },
+          "Leisure and Hospitality": {
+            "model_hires_rate_cut_pp_per_month": 0.1742,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -0.787,
+            "observed_layoffs_gap_pp_per_month": -0.405
+          },
+          "Other Services": {
+            "model_hires_rate_cut_pp_per_month": 0.159,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -0.118,
+            "observed_layoffs_gap_pp_per_month": -0.353
+          },
+          "Government": {
+            "model_hires_rate_cut_pp_per_month": 0.0979,
+            "model_layoffs_pp": 0.0,
+            "observed_hires_gap_pp_per_month": -0.202,
+            "observed_layoffs_gap_pp_per_month": -0.148
+          }
+        }
+      },
+      "data_date": "2025-08",
+      "manifest": {
+        "model_version": "2.0.0+hires",
+        "model_stages": [
+          "port",
+          "split",
+          "lag",
+          "manifest",
+          "hires"
+        ],
+        "parameters": {
+          "lag_months": 24,
+          "s_curve_midpoint": 2024.0
+        },
+        "data_vintage": {
+          "bls_ces_latest_month": "2025-M08",
+          "economic_index_release": "2025-08",
+          "economic_index_source": "Anthropic Economic Index (v2 format)",
+          "exposure_file": "data/raw/anthropic_index/labor_market_impacts/2026_12/job_exposure.csv",
+          "oews_file": "data/raw/bls/oews/oews_sector_detailed_may2025.csv"
+        },
+        "run_date": "2026-12-16"
+      },
+      "scored_year": 2026,
+      "targets": [
+        {
+          "target": "Total Nonfarm",
+          "model_effect_pp": -1.508,
+          "observed_gap_pp": -1.036,
+          "verdict": "Hit",
+          "robust_model_pp": 0.024,
+          "robust_observed_pp": -0.199,
+          "robust_verdict": "Hit"
+        },
+        {
+          "target": "Construction",
+          "model_effect_pp": -1.458,
+          "observed_gap_pp": -2.273,
+          "verdict": "Hit",
+          "robust_model_pp": null,
+          "robust_observed_pp": null,
+          "robust_verdict": "Not scoreable"
+        },
+        {
+          "target": "Education and Health Services",
+          "model_effect_pp": -1.104,
+          "observed_gap_pp": -0.565,
+          "verdict": "Partial",
+          "robust_model_pp": 0.428,
+          "robust_observed_pp": 0.272,
+          "robust_verdict": "Hit"
+        },
+        {
+          "target": "Financial Activities",
+          "model_effect_pp": -1.766,
+          "observed_gap_pp": -2.996,
+          "verdict": "Hit",
+          "robust_model_pp": -0.233,
+          "robust_observed_pp": -2.159,
+          "robust_verdict": "Miss"
+        },
+        {
+          "target": "Government",
+          "model_effect_pp": -0.866,
+          "observed_gap_pp": -0.883,
+          "verdict": "Hit",
+          "robust_model_pp": 0.667,
+          "robust_observed_pp": -0.046,
+          "robust_verdict": "Miss"
+        },
+        {
+          "target": "Information",
+          "model_effect_pp": -1.248,
+          "observed_gap_pp": -5.023,
+          "verdict": "Miss",
+          "robust_model_pp": 0.284,
+          "robust_observed_pp": -4.186,
+          "robust_verdict": "Miss"
+        },
+        {
+          "target": "Leisure and Hospitality",
+          "model_effect_pp": -1.748,
+          "observed_gap_pp": -2.266,
+          "verdict": "Hit",
+          "robust_model_pp": null,
+          "robust_observed_pp": null,
+          "robust_verdict": "Not scoreable"
+        },
+        {
+          "target": "Manufacturing",
+          "model_effect_pp": -1.901,
+          "observed_gap_pp": -0.07,
+          "verdict": "Miss",
+          "robust_model_pp": -0.368,
+          "robust_observed_pp": 0.767,
+          "robust_verdict": "Miss"
+        },
+        {
+          "target": "Mining and Logging",
+          "model_effect_pp": -1.391,
+          "observed_gap_pp": 2.029,
+          "verdict": "Miss",
+          "robust_model_pp": null,
+          "robust_observed_pp": null,
+          "robust_verdict": "Not scoreable"
+        },
+        {
+          "target": "Other Services",
+          "model_effect_pp": -1.497,
+          "observed_gap_pp": -0.69,
+          "verdict": "Partial",
+          "robust_model_pp": 0.036,
+          "robust_observed_pp": 0.147,
+          "robust_verdict": "Hit"
+        },
+        {
+          "target": "Professional and Business Services",
+          "model_effect_pp": -1.262,
+          "observed_gap_pp": -0.974,
+          "verdict": "Hit",
+          "robust_model_pp": 0.271,
+          "robust_observed_pp": -0.137,
+          "robust_verdict": "Hit"
+        },
+        {
+          "target": "Trade, Transportation, and Utilities",
+          "model_effect_pp": -2.228,
+          "observed_gap_pp": -0.328,
+          "verdict": "Miss",
+          "robust_model_pp": -0.695,
+          "robust_observed_pp": 0.509,
+          "robust_verdict": "Miss"
+        }
+      ],
+      "claims": [
+        {
+          "id": 1,
+          "claim": "US net employment impact, 2026",
+          "scorecard_verdict": "Miss",
+          "target": "Total Nonfarm",
+          "model_effect_pp": -1.508,
+          "observed_gap_pp": -1.036,
+          "verdict": "Hit",
+          "robust_verdict": "Hit",
+          "basis": "model run vs trend",
+          "dashboard_fallback": false
+        },
+        {
+          "id": 2,
+          "claim": "Jobs at risk vs. new jobs, 2026",
+          "scorecard_verdict": "Miss",
+          "target": "Total Nonfarm",
+          "model_effect_pp": -1.508,
+          "observed_gap_pp": -1.036,
+          "verdict": "Hit",
+          "robust_verdict": "Hit",
+          "basis": "model run vs trend",
+          "dashboard_fallback": false
+        },
+        {
+          "id": 3,
+          "claim": "Information / Technology, 2026",
+          "scorecard_verdict": "Hit",
+          "target": "Information",
+          "model_effect_pp": -1.248,
+          "observed_gap_pp": -5.023,
+          "verdict": "Miss",
+          "robust_verdict": "Miss",
+          "basis": "model run vs trend",
+          "dashboard_fallback": true
+        },
+        {
+          "id": 4,
+          "claim": "Finance, 2026",
+          "scorecard_verdict": "Partial",
+          "target": "Financial Activities",
+          "model_effect_pp": -1.766,
+          "observed_gap_pp": -2.996,
+          "verdict": "Hit",
+          "robust_verdict": "Miss",
+          "basis": "model run vs trend",
+          "dashboard_fallback": true
+        },
+        {
+          "id": 5,
+          "claim": "Professional services, 2026",
+          "scorecard_verdict": "Miss",
+          "target": "Professional and Business Services",
+          "model_effect_pp": -1.262,
+          "observed_gap_pp": -0.974,
+          "verdict": "Hit",
+          "robust_verdict": "Hit",
+          "basis": "model run vs trend",
+          "dashboard_fallback": true
+        },
+        {
+          "id": 6,
+          "claim": "Manufacturing, 2026",
+          "scorecard_verdict": "Miss",
+          "target": "Manufacturing",
+          "model_effect_pp": -1.901,
+          "observed_gap_pp": -0.07,
+          "verdict": "Miss",
+          "robust_verdict": "Miss",
+          "basis": "model run vs trend",
+          "dashboard_fallback": true
+        },
+        {
+          "id": 7,
+          "claim": "Healthcare, 2026",
+          "scorecard_verdict": "Miss",
+          "target": "Education and Health Services",
+          "model_effect_pp": -1.104,
+          "observed_gap_pp": -0.565,
+          "verdict": "Partial",
+          "robust_verdict": "Hit",
+          "basis": "model run vs trend",
+          "dashboard_fallback": true
+        },
+        {
+          "id": 8,
+          "claim": "Retail and transportation, 2026",
+          "scorecard_verdict": "Miss",
+          "target": "Trade, Transportation, and Utilities",
+          "model_effect_pp": -2.228,
+          "observed_gap_pp": -0.328,
+          "verdict": "Miss",
+          "robust_verdict": "Miss",
+          "basis": "model run vs trend",
+          "dashboard_fallback": true
+        },
+        {
+          "id": 9,
+          "claim": "Augmentation outweighs automation in US AI use",
+          "scorecard_verdict": "Hit",
+          "verdict": "Hit",
+          "basis": "carried from scorecard"
+        },
+        {
+          "id": 10,
+          "claim": "Displacement comes 18 to 36 months before creation",
+          "scorecard_verdict": "Partial",
+          "verdict": "Partial",
+          "basis": "carried from scorecard"
+        },
+        {
+          "id": 11,
+          "claim": "Information sector, net",
+          "scorecard_verdict": "Miss",
+          "verdict": "Miss",
+          "basis": "carried from scorecard"
+        },
+        {
+          "id": 12,
+          "claim": "Quarterly model updates, next in January 2026",
+          "scorecard_verdict": "Miss",
+          "verdict": "Miss",
+          "basis": "carried from scorecard"
+        },
+        {
+          "id": 13,
+          "claim": "US net employment impact, 2028",
+          "scorecard_verdict": "Too early",
+          "verdict": "Too early",
+          "basis": "due later"
+        },
+        {
+          "id": 14,
+          "claim": "Technology, 2028",
+          "scorecard_verdict": "Too early",
+          "verdict": "Too early",
+          "basis": "due later"
+        },
+        {
+          "id": 15,
+          "claim": "Information and Professional Services, 2028",
+          "scorecard_verdict": "Too early",
+          "verdict": "Too early",
+          "basis": "due later"
+        }
+      ],
+      "claim_counts": {
+        "Hit": 5,
+        "Miss": 5,
+        "Partial": 2,
+        "Too early": 3
+      },
+      "target_counts": {
+        "Hit": 6,
+        "Partial": 2,
+        "Miss": 4
+      },
+      "robust_target_counts": {
+        "Hit": 4,
+        "Not scoreable": 3,
+        "Miss": 5
+      }
+    },
+    {
       "label": "data-only-2026-12",
       "run_dir": "data/baselines/2026-12-data-only",
       "in_sample": false,
+      "hiring_check": null,
       "data_date": "2026-11",
       "manifest": null,
       "scored_year": 2026,
