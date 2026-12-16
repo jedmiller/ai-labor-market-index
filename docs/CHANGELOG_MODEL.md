@@ -1,0 +1,85 @@
+# Model Changelog
+
+Every run that changes the headline is logged here, so each shift can be attributed to either data or model
+(see `REFRESH_PLAN_2026` principle: old model/old data → old model/new data → new model one change at a time).
+
+Headline = Moderate scenario, **year-one** national projection (`central_projections`, first year). Year one is
+2026 for an August 2025 data date and 2027 for November 2026, because projections start the year after the data.
+"Δ" is the change from the row above, so each row has exactly one cause.
+
+| Step | One change | Year 1 | National | Δ (pts) | Information (yr 1 / current) | Jobs "affected" (current) |
+|---|---|---|---|---|---|---|
+| 0. Published | Oct 2025 as shipped | 2026 | **−8.48%** | | −10.61% / −4.45% | −10,897,629 |
+| s0 | Projections regenerated from the impact output that shipped (inconsistency fix) | 2026 | −7.59% | +0.89 | −10.66% / −4.45% | −10,897,629 |
+| s1 | Pipeline fix: BLS file order (Aug 2025, not Apr 2025, employment) | 2026 | −7.60% | −0.01 | −10.66% / −4.45% | −10,921,531 |
+| s2 | Data: Economic Index June 2026 (May 2026 data) | 2026 | −7.57% | +0.03 | −10.47% / −4.37% | −10,881,757 |
+| **s3** | **Data: BLS CES through Nov 2026** | 2027 | **−7.55%** | +0.02 | −10.47% / −4.37% | −10,919,575 |
+| s4 | Calendar: clock moved from Oct 2025 to Dec 2026 (no data or code change) | 2027 | −6.47% | +1.08 | −5.99% / −2.57% | −9,587,986 |
+
+**s3 is the Phase 1 result** (`data/baselines/2026-12-data-only/`). Total data effect (s1 to s3): **+0.05 pts**.
+s4 is reported but not carried forward: it is an artefact of the code reading the system clock (see Phase 1 notes).
+
+## Step 0: Baseline frozen (16 Dec 2026)
+
+- Tagged `629f70c` as `baseline-2025-10`. The published numbers match this commit, not the earlier `4fe129f`; see
+  `data/baselines/2025-10/README.md`.
+- Actuals for scoring: Total nonfarm Nov 2025 → Nov 2026 +0.5% (scorecard). Information −3.8%.
+
+### The baseline disagrees with itself
+
+The same projection file gives two national 2026 numbers. `central_projections` (Moderate) is −8.48%, but the
+`industry_projections["Total Nonfarm"]` row is −15.6%. For Information, the current-impact figure is −4.45%, while the
+Moderate 2026 projection is −10.6%. The dashboard's −2.7% for Information appears nowhere in this repo's outputs, so it is
+probably derived in the portfolio code. Phase 2 item 5 (the backtest) must record **which** number each claim used.
+
+### Workflow diagnosis
+
+Both scheduled workflows have the state `disabled_inactivity`. GitHub disables cron workflows in a public repo after 60 days
+with no repository activity. The last bot commit was 29 June 2025. The weekly workflow was disabled on 31 August 2025
+(about 60 days later) and the monthly projections workflow at its next scheduled slot, on 7 September 2025. The Actions API
+returns no retained runs, so the July and August logs are gone. Even before they were disabled, the jobs were not producing
+new results: every June 2025 bot commit targeted "2025-5" (the fallback to the latest Anthropic data it could find), and the
+monthly projections workflow last committed on 28 May 2025. The October 2025 run was done by hand, not by CI. Repository
+secrets (`BLS_API_KEY`, `NEWS_API_KEY`, `PAT_TOKEN`) could not be inspected from the agent session, so check before
+re-enabling in Phase 4 that they haven't expired, especially `PAT_TOKEN`.
+
+## Phase 1: Old model, new data (16 Dec 2026)
+
+### Data collected
+- **BLS CES**, 12 supersectors, not seasonally adjusted, through **Nov 2026** (preliminary). YoY Nov 2025 → Nov 2026:
+  total nonfarm +0.49%, Information −3.69%, Financial Activities −1.11%, Manufacturing +0.84%, Construction +1.15%,
+  Education and Health +1.71%. (The scorecard's −3.8% for Information is probably the seasonally adjusted series.
+  Decide which series the backtest uses, and record it.)
+- **Economic Index**, January, March and June 2026 releases (`collect_anthropic_index_v3.py`). US automation share of
+  collaboration: 49.07% (Aug 2025) → 44.92% (Jan 2026 release) → 41.42% (Mar) → 49.59% (Jun). The populations differ
+  (Max plan added in March; Cowork and calendar-month sampling in June), so this is not a clean trend.
+
+### Format finding
+The plan assumed one format change in January 2026. There were two. January and March 2026 use the old "raw facet"
+layout plus new primitive facets, but with **no SOC occupation and no automation/augmentation facet**. June 2026 is a
+new category/metric layout that publishes both. `process_anthropic_index_v3.py` handles both and documents each
+mapping choice in its header. For the raw layout it reproduces Anthropic's own enrichment recipe, checked against
+August 2025 (exact match, `tests/test_anthropic_v3.py`).
+
+### What the attribution shows
+1. **The old model barely responds to data.** A year of BLS data in which employment grew 0.5% and Information shrank
+   3.7% moved the forecast by 0.02 points. In this model employment levels act only as weights; observed changes are
+   never fed back. The Economic Index enters as one number (the US automation share) times fixed SOC multipliers, so
+   the SOC mix hardly matters. The `industry_projections["Total Nonfarm"]` row is the same (−14.48%) in s0 to s3:
+   it doesn't respond to data at all.
+2. **The demand effect is a hard-coded constant.** `load_productivity_data()` looks for an `industries` key that raw BLS
+   files lack, so it always falls back to defaults. No data reaches it.
+3. **The calendar moves the forecast more than the data.** `calculate_market_maturity()` uses `datetime.now().year`, so
+   maturity jumps from 0.5 to 0.8 in 2026 and the year-one forecast improves 1.08 points with nothing else changed.
+   Phase 2 item 2 (lag plus S-curve) should tie maturity to the data date, not the system clock.
+4. **About 0.9 points of the published −8.48% came from projections never being refreshed** after the 16:25 automation
+   update (s0).
+5. **Release choice sensitivity** (s3 with an older release): Jan 2026 −7.74%, Mar 2026 −7.89%, Jun 2026 −7.55%.
+
+### Pipeline fixes (no model logic changed)
+- `process_employment.py`: reads BLS files in date order (the newest wins); accepts `--input-dir/--output-dir`.
+- `process_anthropic_index_v2.py`: trends-building moved into `build_trends()`. Output identical to the original code.
+- `scripts/utils/run_with_clock.py`, `scripts/validation/run_attribution_step.py`: run steps with a frozen clock and seed.
+- Known, not fixed: the orchestrator passes flags some steps reject; 6 tests in `test_projection_realism.py` already
+  failed before these changes; the AI-jobs creation input always falls back to a 3% default (the expected raw files
+  have never existed), in both vintages.

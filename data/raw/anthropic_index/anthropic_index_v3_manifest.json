@@ -1,0 +1,31 @@
+{
+  "releases": {
+    "release_2026_01_15": {
+      "file": "anthropic_index_2026_01_claude_ai_us_subset.csv",
+      "source_file": "release_2026_01_15/data/intermediate/aei_raw_claude_ai_2025-11-13_to_2025-11-20.csv",
+      "layout": "raw_facet",
+      "data_period": "2025-11-13 to 2025-11-20",
+      "rows_source": 458778,
+      "rows_kept": 4768,
+      "collected_at": "2026-12-16T01:23:48.586521"
+    },
+    "release_2026_03_24": {
+      "file": "anthropic_index_2026_03_claude_ai_us_subset.csv",
+      "source_file": "release_2026_03_24/data/aei_raw_claude_ai_2026-02-05_to_2026-02-12.csv",
+      "layout": "raw_facet",
+      "data_period": "2026-02-05 to 2026-02-12",
+      "rows_source": 477717,
+      "rows_kept": 4951,
+      "collected_at": "2026-12-16T01:23:54.232530"
+    },
+    "release_2026_06_26": {
+      "file": "anthropic_index_2026_06_claude_ai_us_subset.csv",
+      "source_file": "release_2026_06_26/data/aei_claude_ai_2026-06-26.csv",
+      "layout": "category_metric",
+      "data_period": "2026-04-01, 2026-05-01",
+      "rows_source": 1636573,
+      "rows_kept": 15479,
+      "collected_at": "2026-12-16T01:24:05.870004"
+    }
+  }
+}

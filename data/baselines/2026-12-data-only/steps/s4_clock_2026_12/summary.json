@@ -1,0 +1,57 @@
+{
+  "label": "s4_clock_2026_12",
+  "inputs": {
+    "bls_file": "data/raw/bls/20261215_bls_employment_batch_0.json",
+    "job_trends": null,
+    "aei_release": "2026_06",
+    "clock": "2026-12-16T12:00:00",
+    "seed": 20251016,
+    "simulations": 500
+  },
+  "impact_date": "2026-11",
+  "current": {
+    "total_impact": -0.05979266185044979,
+    "jobs_affected": -9587986,
+    "jobs_displaced": 13992481,
+    "jobs_created": 3550904,
+    "total_employment": 160354000.0,
+    "market_maturity": 0.8,
+    "information_impact": -0.025700218207585834
+  },
+  "projection_year_1": "2027",
+  "moderate_national": {
+    "2027": -0.06472546583230288,
+    "2028": -0.050545462402595276,
+    "2029": -0.03996388595319367,
+    "2030": -0.02938230950379217,
+    "2031": -0.01880073305439056
+  },
+  "moderate_total_nonfarm_row": {
+    "2027": -0.12526412955337443,
+    "2028": -0.16602418187751797,
+    "2029": -0.18591049920558259,
+    "2030": -0.1931101755410876,
+    "2031": -0.19541414084429168
+  },
+  "moderate_information": {
+    "2027": -0.05986262864218828,
+    "2028": -0.07358118148802512,
+    "2029": -0.07358118148802512,
+    "2030": -0.07348660246844813,
+    "2031": -0.07356552728903053
+  },
+  "by_industry_current": {
+    "Total Nonfarm": -0.06209999999999993,
+    "Mining and Logging": -0.09629999999999994,
+    "Construction": -0.08398405692667987,
+    "Manufacturing": -0.10127778893463202,
+    "Trade, Transportation, and Utilities": -0.0805837701465717,
+    "Information": -0.025700218207585834,
+    "Financial Activities": -0.047384056926679796,
+    "Professional and Business Services": -0.019874675470172076,
+    "Education and Health Services": -0.042263585797251424,
+    "Leisure and Hospitality": -0.07267854421877806,
+    "Other Services": -0.06612374107761976,
+    "Government": -0.059631173437781015
+  }
+}

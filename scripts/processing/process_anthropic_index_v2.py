@@ -291,6 +291,139 @@ class AnthropicIndexProcessorV2:
             logger.error(f"Error extracting tasks from facet file: {e}")
             return []
 
+    def build_trends(self, occupation_data, geo_data, us_specific_data, top_tasks, year=None, month=None):
+        """Turn a SOC distribution and country automation/augmentation rates into the job_trends
+        object the impact calculator reads. Shared with process_anthropic_index_v3.py so both
+        formats feed the model through identical logic."""
+        # Calculate US and global statistics
+        us_stats = geo_data.get("United States", {
+            "automation_pct": 50.0,
+            "augmentation_pct": 50.0
+        })
+
+        # Calculate global average
+        if geo_data:
+            global_automation = sum(d.get("automation_pct", 0) for d in geo_data.values()) / len(geo_data)
+            global_augmentation = sum(d.get("augmentation_pct", 0) for d in geo_data.values()) / len(geo_data)
+        else:
+            global_automation = 50.0
+            global_augmentation = 50.0
+
+        # Calculate industry-level impacts
+        industry_impacts = self.calculate_industry_impacts(occupation_data, geo_data)
+
+
+        # Create synthetic occupation-level data for backward compatibility
+        # Map SOC categories to example occupations
+        soc_to_occupations = {
+            "Computer and Mathematical": ["Software Developers", "Data Scientists", "AI Engineers"],
+            "Business and Financial Operations": ["Financial Analysts", "Business Analysts", "Management Consultants"],
+            "Healthcare Practitioners and Technical": ["Physicians", "Nurses", "Medical Technicians"],
+            "Educational Instruction and Library": ["Teachers", "Professors", "Librarians"],
+            "Office and Administrative Support": ["Administrative Assistants", "Data Entry Clerks", "Receptionists"],
+            "Sales and Related": ["Sales Representatives", "Retail Salespersons", "Account Managers"],
+            "Arts, Design, Entertainment, Sports, and Media": ["Graphic Designers", "Content Writers", "Video Editors"],
+            "Legal": ["Lawyers", "Paralegals", "Legal Assistants"],
+            "Management": ["General Managers", "Operations Managers", "Project Managers"],
+            "Production": ["Assembly Workers", "Quality Control Inspectors", "Machine Operators"]
+        }
+
+        # Generate occupation examples with rates
+        top_augmented = []
+        top_automated = []
+
+        for soc_category, occupations in soc_to_occupations.items():
+            if soc_category in occupation_data:
+                # Use US rates as baseline
+                base_automation = us_stats["automation_pct"]
+                base_augmentation = us_stats["augmentation_pct"]
+
+                # Adjust based on SOC category characteristics
+                if "Computer" in soc_category:
+                    # Tech roles tend to be more augmented
+                    adj_automation = base_automation * 0.5
+                    adj_augmentation = base_augmentation * 1.5
+                elif "Office" in soc_category or "Administrative" in soc_category:
+                    # Admin roles tend to be more automated
+                    adj_automation = base_automation * 1.3
+                    adj_augmentation = base_augmentation * 0.7
+                elif "Healthcare" in soc_category:
+                    # Healthcare tends to be augmented, not automated
+                    adj_automation = base_automation * 0.3
+                    adj_augmentation = base_augmentation * 1.7
+                else:
+                    adj_automation = base_automation
+                    adj_augmentation = base_augmentation
+
+                # Normalize to 100%
+                total = adj_automation + adj_augmentation
+                adj_automation = (adj_automation / total) * 100
+                adj_augmentation = (adj_augmentation / total) * 100
+
+                for occ in occupations[:1]:  # Take first occupation as representative
+                    top_augmented.append({"title": occ, "augmentation_rate": adj_augmentation})
+                    top_automated.append({"title": occ, "automation_rate": adj_automation})
+
+        # Sort by rates
+        top_augmented = sorted(top_augmented, key=lambda x: x["augmentation_rate"], reverse=True)[:10]
+        top_automated = sorted(top_automated, key=lambda x: x["automation_rate"], reverse=True)[:10]
+
+        # Calculate statistics
+        total_occupations = len([k for k in occupation_data.keys() if k != "not_classified"])
+        not_classified_pct = occupation_data.get("not_classified", {}).get("soc_pct", 0)
+        classified_pct = 100 - not_classified_pct
+
+        # Create trends object
+        trends = {
+            "date_analyzed": datetime.now().isoformat(),
+            "source": "Anthropic Economic Index (v2 format)",
+            "source_period": f"{year}-{month:02d}" if year and month else datetime.now().strftime('%Y-%m'),
+            "data_format": "geographic_and_soc_categories",
+            "data_scope": "US-specific" if us_specific_data else "global",
+            "statistics": {
+                "total_soc_categories_analyzed": total_occupations,
+                "classified_percentage": classified_pct,
+                "us_automation_rate": us_stats.get("automation_pct", 50.0),
+                "us_augmentation_rate": us_stats.get("augmentation_pct", 50.0),
+                "global_average_automation": global_automation,
+                "global_average_augmentation": global_augmentation,
+                "countries_analyzed": len(geo_data)
+            },
+            "industry_impacts": industry_impacts,
+            "geographic_coverage": {
+                "total_countries": len(geo_data),
+                "top_automated_countries": sorted(
+                    [(c, d["automation_pct"]) for c, d in geo_data.items()],
+                    key=lambda x: x[1],
+                    reverse=True
+                )[:5],
+                "top_augmented_countries": sorted(
+                    [(c, d["augmentation_pct"]) for c, d in geo_data.items()],
+                    key=lambda x: x[1],
+                    reverse=True
+                )[:5]
+            },
+            "soc_distribution": [
+                {"category": cat, "percentage": data.get("soc_pct", 0)}
+                for cat, data in occupation_data.items()
+                if cat != "not_classified"
+            ],
+            "top_augmented_roles": top_augmented,
+            "top_automated_roles": top_automated,
+            "top_tasks": [
+                {"task": task, "count": count}
+                for task, count in top_tasks
+            ],
+            "notes": [
+                "Data uses new August 2025 format with geographic and SOC category breakdowns",
+                f"{not_classified_pct:.1f}% of data is not classified to specific SOC categories" if not_classified_pct > 0 else "All data classified to SOC categories",
+                "Using US-specific SOC distribution from facet data" if us_specific_data else "Using global SOC distribution",
+                "Occupation-level rates are estimated from SOC category and US geographic data"
+            ]
+        }
+
+        return trends
+
     def process_anthropic_data(self, year=None, month=None):
         """Process new format Anthropic Economic Index data"""
 
@@ -332,137 +465,12 @@ class AnthropicIndexProcessorV2:
                     geo_data = geo_json.get("data", {})
                     logger.info(f"Loaded data for {len(geo_data)} countries")
 
-            # Calculate US and global statistics
-            us_stats = geo_data.get("United States", {
-                "automation_pct": 50.0,
-                "augmentation_pct": 50.0
-            })
-
-            # Calculate global average
-            if geo_data:
-                global_automation = sum(d.get("automation_pct", 0) for d in geo_data.values()) / len(geo_data)
-                global_augmentation = sum(d.get("augmentation_pct", 0) for d in geo_data.values()) / len(geo_data)
-            else:
-                global_automation = 50.0
-                global_augmentation = 50.0
-
-            # Calculate industry-level impacts
-            industry_impacts = self.calculate_industry_impacts(occupation_data, geo_data)
-
             # Extract top tasks if facet file available
             top_tasks = []
             if files['by_facet']:
                 top_tasks = self.extract_top_tasks_from_facet(files['by_facet'])
 
-            # Create synthetic occupation-level data for backward compatibility
-            # Map SOC categories to example occupations
-            soc_to_occupations = {
-                "Computer and Mathematical": ["Software Developers", "Data Scientists", "AI Engineers"],
-                "Business and Financial Operations": ["Financial Analysts", "Business Analysts", "Management Consultants"],
-                "Healthcare Practitioners and Technical": ["Physicians", "Nurses", "Medical Technicians"],
-                "Educational Instruction and Library": ["Teachers", "Professors", "Librarians"],
-                "Office and Administrative Support": ["Administrative Assistants", "Data Entry Clerks", "Receptionists"],
-                "Sales and Related": ["Sales Representatives", "Retail Salespersons", "Account Managers"],
-                "Arts, Design, Entertainment, Sports, and Media": ["Graphic Designers", "Content Writers", "Video Editors"],
-                "Legal": ["Lawyers", "Paralegals", "Legal Assistants"],
-                "Management": ["General Managers", "Operations Managers", "Project Managers"],
-                "Production": ["Assembly Workers", "Quality Control Inspectors", "Machine Operators"]
-            }
-
-            # Generate occupation examples with rates
-            top_augmented = []
-            top_automated = []
-
-            for soc_category, occupations in soc_to_occupations.items():
-                if soc_category in occupation_data:
-                    # Use US rates as baseline
-                    base_automation = us_stats["automation_pct"]
-                    base_augmentation = us_stats["augmentation_pct"]
-
-                    # Adjust based on SOC category characteristics
-                    if "Computer" in soc_category:
-                        # Tech roles tend to be more augmented
-                        adj_automation = base_automation * 0.5
-                        adj_augmentation = base_augmentation * 1.5
-                    elif "Office" in soc_category or "Administrative" in soc_category:
-                        # Admin roles tend to be more automated
-                        adj_automation = base_automation * 1.3
-                        adj_augmentation = base_augmentation * 0.7
-                    elif "Healthcare" in soc_category:
-                        # Healthcare tends to be augmented, not automated
-                        adj_automation = base_automation * 0.3
-                        adj_augmentation = base_augmentation * 1.7
-                    else:
-                        adj_automation = base_automation
-                        adj_augmentation = base_augmentation
-
-                    # Normalize to 100%
-                    total = adj_automation + adj_augmentation
-                    adj_automation = (adj_automation / total) * 100
-                    adj_augmentation = (adj_augmentation / total) * 100
-
-                    for occ in occupations[:1]:  # Take first occupation as representative
-                        top_augmented.append({"title": occ, "augmentation_rate": adj_augmentation})
-                        top_automated.append({"title": occ, "automation_rate": adj_automation})
-
-            # Sort by rates
-            top_augmented = sorted(top_augmented, key=lambda x: x["augmentation_rate"], reverse=True)[:10]
-            top_automated = sorted(top_automated, key=lambda x: x["automation_rate"], reverse=True)[:10]
-
-            # Calculate statistics
-            total_occupations = len([k for k in occupation_data.keys() if k != "not_classified"])
-            not_classified_pct = occupation_data.get("not_classified", {}).get("soc_pct", 0)
-            classified_pct = 100 - not_classified_pct
-
-            # Create trends object
-            trends = {
-                "date_analyzed": datetime.now().isoformat(),
-                "source": "Anthropic Economic Index (v2 format)",
-                "source_period": f"{year}-{month:02d}" if year and month else datetime.now().strftime('%Y-%m'),
-                "data_format": "geographic_and_soc_categories",
-                "data_scope": "US-specific" if us_specific_data else "global",
-                "statistics": {
-                    "total_soc_categories_analyzed": total_occupations,
-                    "classified_percentage": classified_pct,
-                    "us_automation_rate": us_stats.get("automation_pct", 50.0),
-                    "us_augmentation_rate": us_stats.get("augmentation_pct", 50.0),
-                    "global_average_automation": global_automation,
-                    "global_average_augmentation": global_augmentation,
-                    "countries_analyzed": len(geo_data)
-                },
-                "industry_impacts": industry_impacts,
-                "geographic_coverage": {
-                    "total_countries": len(geo_data),
-                    "top_automated_countries": sorted(
-                        [(c, d["automation_pct"]) for c, d in geo_data.items()],
-                        key=lambda x: x[1],
-                        reverse=True
-                    )[:5],
-                    "top_augmented_countries": sorted(
-                        [(c, d["augmentation_pct"]) for c, d in geo_data.items()],
-                        key=lambda x: x[1],
-                        reverse=True
-                    )[:5]
-                },
-                "soc_distribution": [
-                    {"category": cat, "percentage": data.get("soc_pct", 0)}
-                    for cat, data in occupation_data.items()
-                    if cat != "not_classified"
-                ],
-                "top_augmented_roles": top_augmented,
-                "top_automated_roles": top_automated,
-                "top_tasks": [
-                    {"task": task, "count": count}
-                    for task, count in top_tasks
-                ],
-                "notes": [
-                    "Data uses new August 2025 format with geographic and SOC category breakdowns",
-                    f"{not_classified_pct:.1f}% of data is not classified to specific SOC categories" if not_classified_pct > 0 else "All data classified to SOC categories",
-                    "Using US-specific SOC distribution from facet data" if us_specific_data else "Using global SOC distribution",
-                    "Occupation-level rates are estimated from SOC category and US geographic data"
-                ]
-            }
-
+            trends = self.build_trends(occupation_data, geo_data, us_specific_data, top_tasks, year, month)
             # Save output
             date_str = f"{year}{month:02d}" if year and month else datetime.now().strftime('%Y%m%d')
             output_file = os.path.join(self.output_dir, f"job_trends_{date_str}.json")
