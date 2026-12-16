@@ -1,0 +1,434 @@
+{
+  "manifest": {
+    "model_version": "2.0.0+invest",
+    "model_stages": [
+      "port",
+      "split",
+      "lag",
+      "manifest",
+      "hires",
+      "exposure",
+      "invest"
+    ],
+    "parameters": {
+      "lag_months": 24,
+      "s_curve_midpoint": 2024.0
+    },
+    "data_vintage": {
+      "bls_ces_latest_month": "2026-M11",
+      "economic_index_release": "release_2026_06_26",
+      "economic_index_source": "Anthropic Economic Index (v3 processor)",
+      "exposure_file": "data/raw/anthropic_index/labor_market_impacts/2026_12/job_exposure.csv",
+      "oews_file": "data/raw/bls/oews/oews_sector_detailed_may2025.csv"
+    },
+    "run_date": "2026-12-16",
+    "export_date": "2026-12-16",
+    "data_month": "2026-11"
+  },
+  "headline": {
+    "level_pct": -3.633,
+    "net_employment_change": -5825709,
+    "jobs_exposed": 22856364,
+    "exposure_share": 0.14253691208201855,
+    "total_employment": 160354000.0,
+    "effect_next_year_pp": -0.896,
+    "next_year": 2027,
+    "investment_jobs": 360170,
+    "definitions": {
+      "jobs_exposed": "Jobs in tasks Claude is observed performing: sector employment x employment-weighted Anthropic observed exposure (job_exposure.csv) over BLS OEWS occupations. Not a loss estimate.",
+      "net_employment_change": "Modelled jobs relative to a no-AI world: displacement offset by creation and demand."
+    }
+  },
+  "national": {
+    "current_year": 2026,
+    "current_level_pct": -3.633,
+    "scenarios": {
+      "conservative": {
+        "2027": -3.831,
+        "2028": -4.186,
+        "2029": -4.342,
+        "2030": -4.416,
+        "2031": -4.453
+      },
+      "moderate": {
+        "2027": -4.529,
+        "2028": -4.897,
+        "2029": -5.05,
+        "2030": -5.119,
+        "2031": -5.152
+      },
+      "aggressive": {
+        "2027": -5.485,
+        "2028": -5.854,
+        "2029": -5.996,
+        "2030": -6.056,
+        "2031": -6.083
+      }
+    },
+    "annual_effect_pp": {
+      "2026": -1.628,
+      "2027": -0.896,
+      "2028": -0.368,
+      "2029": -0.153,
+      "2030": -0.069,
+      "2031": -0.033
+    }
+  },
+  "sectors": [
+    {
+      "name": "Information",
+      "employment": 2739000,
+      "exposure_share": 0.32355865121582383,
+      "jobs_exposed": 886227,
+      "level_pct": -9.64,
+      "net_employment_change": -264035,
+      "investment_jobs": 0,
+      "effect_next_year_pp": -1.911,
+      "path_pct": {
+        "2027": -11.551,
+        "2028": -11.93,
+        "2029": -11.995,
+        "2030": -12.006,
+        "2031": -12.008
+      },
+      "observed_last_year": {
+        "growth_pct": -3.827,
+        "trend_pct": 1.196,
+        "gap_pp": -5.023
+      },
+      "hires_gap_pp": -0.187,
+      "layoffs_gap_pp": 0.667
+    },
+    {
+      "name": "Financial Activities",
+      "employment": 9100000,
+      "exposure_share": 0.2875277151743603,
+      "jobs_exposed": 2616502,
+      "level_pct": -10.074,
+      "net_employment_change": -916712,
+      "investment_jobs": 0,
+      "effect_next_year_pp": -2.135,
+      "path_pct": {
+        "2027": -12.209,
+        "2028": -12.766,
+        "2029": -12.889,
+        "2030": -12.915,
+        "2031": -12.921
+      },
+      "observed_last_year": {
+        "growth_pct": -1.121,
+        "trend_pct": 1.875,
+        "gap_pp": -2.996
+      },
+      "hires_gap_pp": -0.515,
+      "layoffs_gap_pp": -0.118
+    },
+    {
+      "name": "Professional and Business Services",
+      "employment": 22742000,
+      "exposure_share": 0.225789981130242,
+      "jobs_exposed": 5134915,
+      "level_pct": -4.563,
+      "net_employment_change": -1037629,
+      "investment_jobs": 0,
+      "effect_next_year_pp": -1.473,
+      "path_pct": {
+        "2027": -6.036,
+        "2028": -6.477,
+        "2029": -6.588,
+        "2030": -6.614,
+        "2031": -6.621
+      },
+      "observed_last_year": {
+        "growth_pct": 0.88,
+        "trend_pct": 1.854,
+        "gap_pp": -0.974
+      },
+      "hires_gap_pp": -1.06,
+      "layoffs_gap_pp": -0.037
+    },
+    {
+      "name": "Trade, Transportation, and Utilities",
+      "employment": 29211000,
+      "exposure_share": 0.14708089784599684,
+      "jobs_exposed": 4296380,
+      "level_pct": -5.865,
+      "net_employment_change": -1713174,
+      "investment_jobs": 0,
+      "effect_next_year_pp": -1.043,
+      "path_pct": {
+        "2027": -6.908,
+        "2028": -7.221,
+        "2029": -7.299,
+        "2030": -7.318,
+        "2031": -7.323
+      },
+      "observed_last_year": {
+        "growth_pct": 0.419,
+        "trend_pct": 0.747,
+        "gap_pp": -0.328
+      },
+      "hires_gap_pp": -0.297,
+      "layoffs_gap_pp": -0.115
+    },
+    {
+      "name": "Education and Health Services",
+      "employment": 28306000,
+      "exposure_share": 0.12968941585399152,
+      "jobs_exposed": 3670988,
+      "level_pct": -1.539,
+      "net_employment_change": -435517,
+      "investment_jobs": 0,
+      "effect_next_year_pp": -0.754,
+      "path_pct": {
+        "2027": -2.292,
+        "2028": -2.734,
+        "2029": -2.956,
+        "2030": -3.059,
+        "2031": -3.104
+      },
+      "observed_last_year": {
+        "growth_pct": 1.747,
+        "trend_pct": 2.312,
+        "gap_pp": -0.565
+      },
+      "hires_gap_pp": -0.112,
+      "layoffs_gap_pp": -0.025
+    },
+    {
+      "name": "Government",
+      "employment": 23752000,
+      "exposure_share": 0.1282569499638484,
+      "jobs_exposed": 3046359,
+      "level_pct": -3.299,
+      "net_employment_change": -783564,
+      "investment_jobs": 0,
+      "effect_next_year_pp": -0.728,
+      "path_pct": {
+        "2027": -4.027,
+        "2028": -4.567,
+        "2029": -4.924,
+        "2030": -5.144,
+        "2031": -5.272
+      },
+      "observed_last_year": {
+        "growth_pct": -0.18,
+        "trend_pct": 0.704,
+        "gap_pp": -0.883
+      },
+      "hires_gap_pp": -0.202,
+      "layoffs_gap_pp": -0.148
+    },
+    {
+      "name": "Manufacturing",
+      "employment": 12695000,
+      "exposure_share": 0.08915567642289118,
+      "jobs_exposed": 1131831,
+      "level_pct": -4.521,
+      "net_employment_change": -573922,
+      "investment_jobs": 0,
+      "effect_next_year_pp": -0.403,
+      "path_pct": {
+        "2027": -4.924,
+        "2028": -5.082,
+        "2029": -5.135,
+        "2030": -5.151,
+        "2031": -5.156
+      },
+      "observed_last_year": {
+        "growth_pct": 0.826,
+        "trend_pct": 0.896,
+        "gap_pp": -0.07
+      },
+      "hires_gap_pp": -0.152,
+      "layoffs_gap_pp": -0.102
+    },
+    {
+      "name": "Construction",
+      "employment": 8440000,
+      "exposure_share": 0.08095252717525908,
+      "jobs_exposed": 683239,
+      "level_pct": 1.178,
+      "net_employment_change": 99446,
+      "investment_jobs": 372549,
+      "effect_next_year_pp": -0.43,
+      "path_pct": {
+        "2027": 0.748,
+        "2028": 0.469,
+        "2029": 0.323,
+        "2030": 0.254,
+        "2031": 0.223
+      },
+      "observed_last_year": {
+        "growth_pct": 1.123,
+        "trend_pct": 3.396,
+        "gap_pp": -2.273
+      },
+      "hires_gap_pp": -1.318,
+      "layoffs_gap_pp": -0.855
+    },
+    {
+      "name": "Leisure and Hospitality",
+      "employment": 16722000,
+      "exposure_share": 0.039088338531155745,
+      "jobs_exposed": 653635,
+      "level_pct": 0.051,
+      "net_employment_change": 8578,
+      "investment_jobs": 0,
+      "effect_next_year_pp": -0.143,
+      "path_pct": {
+        "2027": -0.091,
+        "2028": -0.165,
+        "2029": -0.197,
+        "2030": -0.21,
+        "2031": -0.215
+      },
+      "observed_last_year": {
+        "growth_pct": -0.083,
+        "trend_pct": 2.183,
+        "gap_pp": -2.266
+      },
+      "hires_gap_pp": -0.787,
+      "layoffs_gap_pp": -0.405
+    },
+    {
+      "name": "Other Services",
+      "employment": 6037000,
+      "exposure_share": 0.11513236973566818,
+      "jobs_exposed": 695054,
+      "level_pct": -3.126,
+      "net_employment_change": -188702,
+      "investment_jobs": 0,
+      "effect_next_year_pp": -0.838,
+      "path_pct": {
+        "2027": -3.964,
+        "2028": -4.396,
+        "2029": -4.584,
+        "2030": -4.66,
+        "2031": -4.69
+      },
+      "observed_last_year": {
+        "growth_pct": 0.499,
+        "trend_pct": 1.189,
+        "gap_pp": -0.69
+      },
+      "hires_gap_pp": -0.118,
+      "layoffs_gap_pp": -0.353
+    },
+    {
+      "name": "Mining and Logging",
+      "employment": 610000,
+      "exposure_share": 0.06759808557214098,
+      "jobs_exposed": 41234,
+      "level_pct": -3.357,
+      "net_employment_change": -20478,
+      "investment_jobs": 0,
+      "effect_next_year_pp": -0.416,
+      "path_pct": {
+        "2027": -3.773,
+        "2028": -4.049,
+        "2029": -4.208,
+        "2030": -4.293,
+        "2031": -4.336
+      },
+      "observed_last_year": {
+        "growth_pct": 0.331,
+        "trend_pct": -1.698,
+        "gap_pp": 2.029
+      },
+      "hires_gap_pp": -0.577,
+      "layoffs_gap_pp": -0.893
+    }
+  ],
+  "investment": {
+    "counted": {
+      "Construction": {
+        "jobs": 360170,
+        "channel": "data-center structures",
+        "excess_usd_m": 53382,
+        "ttm_usd_m": 65964,
+        "through": "2026Q3",
+        "comp_per_fte": 88927.0
+      },
+      "Manufacturing": {
+        "jobs": 0,
+        "channel": "computers and peripherals x marginal domestic share",
+        "excess_usd_m": 257690,
+        "domestic_share": 0.0,
+        "net_import_change_usd_m": 329068,
+        "through": "2026Q3",
+        "comp_per_fte": 169057.0
+      }
+    },
+    "not_counted": {
+      "power structures": {
+        "sector": "Utilities (in TTU) / Construction",
+        "excess_over_2022_usd_m": 47782,
+        "through": "2026Q3",
+        "counted": false,
+        "why": "AI share not identifiable from these data (grid and clean-energy investment also grew)"
+      },
+      "electrical transmission apparatus": {
+        "sector": "Manufacturing",
+        "excess_over_2022_usd_m": 18420,
+        "through": "2026Q3",
+        "counted": false,
+        "why": "AI share not identifiable from these data (grid and clean-energy investment also grew)"
+      }
+    },
+    "projection": "observed share x A_nat(t) / A_nat(t_obs): capex follows the national adoption curve"
+  },
+  "hiring_method": "Gross displacement goes first through hires not made, up to 12 x the 2015-19 monthly hires rate; any remainder through layoffs. Observed gaps: trailing-12-month JOLTS rate minus 2015-19 average, as of the data month. Lower hiring is partly offset by lower quits, so the observed hires gap is not a net employment effect.",
+  "previous_model": {
+    "model_version": "1.x (October 2025)",
+    "run_date": "2025-10-16",
+    "data_through": "2025-08",
+    "level_2026_pct": -8.48,
+    "current_level_pct": -6.84,
+    "jobs_affected": -10921531
+  },
+  "track_record": {
+    "published_scorecard": {
+      "Miss": 8,
+      "Hit": 2,
+      "Partial": 2,
+      "Too early": 3
+    },
+    "v2_backtest": {
+      "claims": {
+        "Partial": 4,
+        "Hit": 3,
+        "Miss": 5,
+        "Too early": 9
+      },
+      "pattern": {
+        "sectors": 11,
+        "pearson": 0.662,
+        "spearman": 0.345,
+        "mean_abs_error_pp": 1.281,
+        "robust_pearson": 0.895
+      },
+      "in_sample": true
+    },
+    "baseline_rescored": {
+      "claims": {
+        "Partial": 4,
+        "Hit": 2,
+        "Miss": 6,
+        "Too early": 9
+      },
+      "pattern": {
+        "sectors": 11,
+        "pearson": -0.399,
+        "spearman": -0.482,
+        "mean_abs_error_pp": 8.097,
+        "robust_pearson": -0.364
+      }
+    },
+    "url": "https://raw.githubusercontent.com/jedmiller/ai-labor-market-index/main/data/processed/track_record.json"
+  },
+  "parameters": {
+    "lag_months": 24,
+    "s_curve_midpoint": 2024.0
+  }
+}
