@@ -16,6 +16,20 @@ headline logged (docs/CHANGELOG_MODEL.md):
          and net_employment_change = employment x net level (the old
          "jobs_affected"). Headline level unchanged by construction.
 
+  lag    (plan change 2) displacement follows adoption by a lag (default 24
+         months), and the linear maturity ramp is replaced by an S-curve
+         offset by the lag. Maturity is read from the data date, never the
+         clock. Static components become long-run potentials:
+             level_s(t) = (-D_s + C_s) * A_s(t - lag) + demand_s
+             A_s(t) = 1 / (1 + exp(-k_s * (t - MIDPOINT)))
+         k_s = legacy adoption_speed x (1 + scenario implementation_acceleration).
+         MIDPOINT = 2024.0, the middle of the legacy maturity function's
+         "growth stage" (2023-2025), so the curve is not fitted to 2026.
+         Scenarios scale the potential by (1 + adoption_growth) / 1.30, so the
+         moderate potential equals the static components. Sector paths and
+         the national path come from the same formula; national is the
+         employment-weighted sum of sectors.
+
 Later stages are added one commit at a time. `--stage X` runs every stage up to
 and including X.
 
@@ -36,7 +50,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-STAGES = ["port", "split"]
+STAGES = ["port", "split", "lag"]
+LAG_MONTHS = 24
+S_CURVE_MIDPOINT = 2024.0
 NATIONAL = "Total Nonfarm"
 PROJECTION_YEARS = 5
 
@@ -264,6 +280,85 @@ def legacy_sector_paths(by_industry, data_year, scenario):
 
 
 # ----------------------------------------------------------------------------
+# Stage 'lag': S-curve adoption, displacement lagged behind it
+# ----------------------------------------------------------------------------
+def adoption(t, speed):
+    return 1.0 / (1.0 + math.exp(-speed * (t - S_CURVE_MIDPOINT)))
+
+
+def lagged_level(c, speed, t, lag_years, potential_scale=1.0):
+    a = adoption(t - lag_years, speed)
+    return (-c["displacement"] + c["creation"]) * potential_scale * a + c["demand"], a
+
+
+def lag_paths(industries, comps, year, month, lag_months, scenario):
+    """Level paths at the data month of each year, plus Nov-to-Nov annual effects."""
+    s = SCENARIOS[scenario]
+    scale = (1 + s["adoption_growth"]) / (1 + SCENARIOS["moderate"]["adoption_growth"])
+    lag = lag_months / 12.0
+    t_data = year + (month - 0.5) / 12
+    years = list(range(year, year + PROJECTION_YEARS + 1))
+    sectors, nov = {}, {}
+    for ind in industries:
+        speed = INDUSTRY_PARAMS.get(ind, INDUSTRY_PARAMS[NATIONAL])["adoption_speed"] \
+            * (1 + s["implementation_acceleration"])
+        sectors[ind] = {y: lagged_level(comps[ind], speed, t_data + (y - year), lag, scale) for y in years}
+        nov[ind] = {y: lagged_level(comps[ind], speed, y + 10.5 / 12, lag, scale)[0] for y in [year - 1] + years}
+    w = {k: employment_of(v) for k, v in industries.items() if k != NATIONAL}
+    tot = sum(w.values())
+    national = {y: sum(sectors[k][y][0] * w[k] for k in w) / tot for y in years}
+    nat_nov = {y: sum(nov[k][y] * w[k] for k in w) / tot for y in [year - 1] + years}
+    maturity = {y: sum(sectors[k][y][1] * w[k] for k in w) / tot for y in years}
+    annual = {k: {str(y): v[y] - v[y - 1] for y in years} for k, v in nov.items() if k != NATIONAL}
+    annual[NATIONAL] = {str(y): nat_nov[y] - nat_nov[y - 1] for y in years}
+    return sectors, national, maturity, annual
+
+
+def lag_run(impact, industries, comps, year, month, lag_months):
+    """Rebuild the current level and all projections from the lagged S-curve."""
+    sectors, national, maturity, annual = lag_paths(industries, comps, year, month, lag_months, "moderate")
+    for ind, row in impact["by_industry"].items():
+        level, a = sectors[ind][year]
+        c, emp = comps[ind], employment_of(industries[ind]) * 1000
+        row.update({
+            "impact": level, "net_employment_change": int(emp * level), "jobs_affected": int(emp * level),
+            "jobs_displaced": int(emp * c["displacement"] * a), "jobs_created": int(emp * c["creation"] * a),
+            "jobs_demand_effect": int(emp * c["demand"]), "maturity": a,
+            "components": {"displacement_effect": -c["displacement"] * a, "creation_effect": c["creation"] * a,
+                           "demand_effect": c["demand"]},
+            "potential": {"displacement": c["displacement"], "creation": c["creation"], "demand": c["demand"]},
+        })
+    nf = {k: v for k, v in impact["by_industry"].items() if k != NATIONAL}
+    impact["total_impact"] = national[year]
+    for k in ("net_employment_change", "jobs_affected", "jobs_displaced", "jobs_created", "jobs_demand_effect"):
+        impact[k] = sum(v[k] for v in nf.values())
+    if "headline" in impact:
+        impact["headline"].update(net_employment_change=impact["net_employment_change"],
+                                  net_level_pct=impact["total_impact"] * 100)
+    impact["components"].update(market_maturity=maturity[year], adjusted_market_maturity=maturity[year],
+                                displacement_effect=-impact["jobs_displaced"] / impact["total_employment"],
+                                creation_effect_realized=impact["jobs_created"] / impact["total_employment"])
+    impact["lag"] = {"lag_months": lag_months, "s_curve_midpoint": S_CURVE_MIDPOINT,
+                     "maturity_basis": "data date", "annual_effect_nov": annual}
+
+    scenarios = {}
+    for sc in SCENARIOS:
+        sec, nat, mat, ann = lag_paths(industries, comps, year, month, lag_months, sc)
+        future = [y for y in sorted(nat) if y > year]
+        scenarios[sc] = {
+            "central_projections": {str(y): nat[y] for y in future},
+            "component_evolution": {"market_maturity": [mat[y] for y in future]},
+            "industry_projections": {
+                ind: {str(y): {"central": v[y][0], "range": [v[y][0] * 0.8, v[y][0] * 1.2]} for y in future}
+                for ind, v in sec.items()},
+            "annual_effect_nov": ann,
+        }
+    projections = {"base_impact_date": impact["date"], "projection_years": PROJECTION_YEARS,
+                   "lag_months": lag_months, "scenarios": scenarios}
+    return impact, projections
+
+
+# ----------------------------------------------------------------------------
 # Run
 # ----------------------------------------------------------------------------
 def on(stage, name):
@@ -294,7 +389,8 @@ def add_exposure(impact, industries, exposure):
     impact["jobs_affected_note"] = "Deprecated: same number as net_employment_change. Kept for the current dashboard."
 
 
-def run(employment, job_trends, year, month, stage="port", clock_year=None, exposure=None):
+def run(employment, job_trends, year, month, stage="port", clock_year=None, exposure=None,
+        lag_months=LAG_MONTHS):
     if stage not in STAGES:
         raise ValueError(f"unknown stage {stage}; known: {STAGES}")
     industries = employment["industries"]
@@ -309,6 +405,9 @@ def run(employment, job_trends, year, month, stage="port", clock_year=None, expo
             from exposure import supersector_exposure
             exposure = supersector_exposure()
         add_exposure(impact, industries, exposure)
+
+    if on(stage, "lag"):
+        return lag_run(impact, industries, comps, year, month, lag_months)
 
     scenarios = {}
     for sc in SCENARIOS:
@@ -328,10 +427,12 @@ def main():
     ap.add_argument("--month", type=int, required=True)
     ap.add_argument("--stage", default=STAGES[-1], choices=STAGES)
     ap.add_argument("--clock-year", type=int, help="port only: the year the legacy clock-based maturity reads")
+    ap.add_argument("--lag-months", type=int, default=LAG_MONTHS)
     ap.add_argument("--out-dir", required=True)
     a = ap.parse_args()
     impact, projections = run(json.load(open(a.employment)), json.load(open(a.job_trends)),
-                              a.year, a.month, a.stage, a.clock_year)
+                              a.year, a.month, a.stage, a.clock_year,
+                              lag_months=a.lag_months)
     os.makedirs(a.out_dir, exist_ok=True)
     for name, obj in (("ai_labor_impact_latest.json", impact),
                       ("ai_impact_projections_full_latest.json", projections)):

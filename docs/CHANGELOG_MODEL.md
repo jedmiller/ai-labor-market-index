@@ -191,3 +191,41 @@ touches at all: Leisure and Hospitality (−1.37M net vs 0.69M exposed), Constru
 loss rate of any sector after Professional Services. Displacement is driven by generic sector parameters, not by
 exposure. Caveat: the exposure file is from Dec 2026, so on Oct 2025 data `jobs_exposed` uses a later vintage. It is
 reported, not scored.
+
+### Stage `lag` (plan change 2)
+
+Displacement follows adoption by a lag, and the linear maturity ramp (`+0.1 × year`) is replaced by a logistic S-curve
+offset by the lag. Maturity is read from the data date, never the clock (Jed's decision 1). The static components
+become long-run potentials: `level(t) = (−D + C) × A(t − lag) + demand`. Parameter choices, none fitted to 2026:
+- Speed k per sector = the legacy `adoption_speed` × (1 + the scenario's `implementation_acceleration`). These are existing parameters.
+- **Midpoint 2024.0** (new parameter). It is the middle of the legacy maturity function's "growth stage" (2023–2025),
+  so the curve is the smooth version of the legacy model's own step function.
+- Scenarios also scale the potential by (1 + `adoption_growth`)/1.30, which leaves moderate equal to the static components.
+- Sector and national paths now come from one formula. National is the employment-weighted sum of sectors. This removes
+  the legacy defect where sector projections did not join the current sector levels.
+- The model now publishes Nov-to-Nov annual effects (`annual_effect_nov`), the same window as the actuals. The scorer uses them.
+
+Note: the essay's "displacement 18–36 months *before creation*" would need a second lag between displacement and creation.
+The plan specifies only the adoption → displacement lag, so creation rides the same lagged curve. That isn't changed here.
+
+| Oct 2025 data | port | lag 24 (default) | lag 18 | lag 36 |
+|---|---:|---:|---:|---:|
+| Current level | −6.85% | −1.87% | −2.67% | −0.63% |
+| 2026 level | −7.60% | −3.44% | −4.07% | −1.87% |
+| 2030 level | −1.93% | −5.37% | −5.40% | −5.27% |
+| 2026 national AI effect (pp) | −0.75 | −1.51 | −1.24 | −1.39 |
+| Targets: Hit / Partial / Miss | 2 / 1 / 9 | 6 / 2 / 4 | 6 / 2 / 4 | 7 / 1 / 4 |
+| Robust: Hit / Miss (of 9) | 1 / 8 | 4 / 5 | 3 / 6 | 4 / 5 |
+
+(The port's 2026 national effect, −0.75 pp, differs from the published −1.64 pp because the published projection
+file was generated from an earlier impact file than the one shipped beside it. See step s0.)
+
+**The shape of the forecast changes most.** Losses build over 2026–2030 instead of landing in year one and then shrinking.
+The legacy path recovered toward zero because creation grew linearly while displacement didn't. The default stays at 24
+months: 36 scores one target better, but picking it for that reason would be tuning to the backtest.
+
+**Read the score with care.** The improvement is mostly a scale effect. Every sector now gets a similar effect of
+−0.9 to −2.2 pp, and most sectors grew 1–3 pp below their 2015–19 trend for reasons that include more than AI. The trend
+method credits that to AI. The robustness column is less impressed: 4 Hit, 5 Miss. Information, the one real AI signal,
+flips from Hit to Miss (−1.2 pp modelled vs −5.0 pp observed), and Manufacturing and TTU are still predicted to fall when they
+didn't. The sector ranking still comes from the generic legacy sector parameters, not from exposure.

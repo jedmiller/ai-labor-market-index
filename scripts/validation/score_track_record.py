@@ -98,7 +98,11 @@ def level_paths(run_dir, scenario="moderate"):
         for y, cell in sc.get("industry_projections", {}).get(sector, {}).items():
             p[int(y)] = cell["central"] * 100
         paths[sector] = p
-    meta = {"data_date": impact["date"], "data_year": data_year,
+    # Model v2 'lag' and later publish their own Nov-to-Nov annual effects (same window as the actuals).
+    annual = sc.get("annual_effect_nov")
+    if annual:
+        annual = {k: {int(y): v * 100 for y, v in d.items()} for k, d in annual.items()}
+    meta = {"data_date": impact["date"], "data_year": data_year, "annual_effect_nov": annual,
             "manifest": impact.get("manifest") or impact.get("metadata", {}).get("manifest")}
     return paths, meta
 
@@ -134,7 +138,10 @@ def low_exposure_sectors():
 
 def score_run(label, run_dir, in_sample, claims, acts, low, year):
     paths, meta = level_paths(run_dir)
-    effects = {k: annual_effect(p, year) for k, p in paths.items()}
+    if meta["annual_effect_nov"]:
+        effects = {k: meta["annual_effect_nov"].get(k, {}).get(year) for k in paths}
+    else:
+        effects = {k: annual_effect(p, year) for k, p in paths.items()}
     low_obs = [acts[s]["gap_pp"] for s in low if s in acts]
     low_mod = [effects[s] for s in low if effects.get(s) is not None]
     base_obs = sum(low_obs) / len(low_obs) if low_obs else None

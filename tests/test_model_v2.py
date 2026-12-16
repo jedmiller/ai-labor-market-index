@@ -37,3 +37,28 @@ class TestPort(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLag(unittest.TestCase):
+    def setUp(self):
+        inp = os.path.join(ROOT, "data", "model_inputs", "2025-08")
+        self.emp = load(os.path.join(inp, "employment_stats_202508.json"))
+        self.jt = load(os.path.join(inp, "job_trends_202508.json"))
+        self.exp = {"Information": {"exposure_share": 0.3}}
+
+    def test_maturity_reads_data_date_not_clock(self):
+        a, _ = model_v2.run(self.emp, self.jt, 2025, 8, stage="lag", clock_year=2020, exposure=self.exp)
+        b, _ = model_v2.run(self.emp, self.jt, 2025, 8, stage="lag", clock_year=2030, exposure=self.exp)
+        self.assertEqual(a["total_impact"], b["total_impact"])
+
+    def test_national_is_weighted_sum_of_sectors(self):
+        _, p = model_v2.run(self.emp, self.jt, 2025, 8, stage="lag", exposure=self.exp)
+        mod = p["scenarios"]["moderate"]
+        w = {k: model_v2.employment_of(v) for k, v in self.emp["industries"].items() if k != "Total Nonfarm"}
+        nat = sum(mod["industry_projections"][k]["2027"]["central"] * e for k, e in w.items()) / sum(w.values())
+        self.assertAlmostEqual(mod["central_projections"]["2027"], nat, places=12)
+
+    def test_longer_lag_delays_losses(self):
+        a, _ = model_v2.run(self.emp, self.jt, 2025, 8, stage="lag", lag_months=18, exposure=self.exp)
+        b, _ = model_v2.run(self.emp, self.jt, 2025, 8, stage="lag", lag_months=36, exposure=self.exp)
+        self.assertLess(a["total_impact"], b["total_impact"])
