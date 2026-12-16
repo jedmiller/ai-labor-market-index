@@ -487,6 +487,13 @@ def add_exposure(impact, industries, exposure):
 
 def build_manifest(employment, job_trends, stage, lag_months, run_date):
     from exposure import EXPOSURE_FILE, OEWS_FILE
+    extra = {}
+    if on(stage, "hires"):
+        from hiring import DEFAULT_JOLTS
+        extra["jolts_file"] = os.path.relpath(DEFAULT_JOLTS, ROOT_DIR)
+    if on(stage, "invest"):
+        from investment import DEFAULT_BEA
+        extra["bea_file"] = os.path.relpath(DEFAULT_BEA, ROOT_DIR)
     nf = employment["industries"].get(NATIONAL, {})
     aei = job_trends.get("source_release") or job_trends.get("source_period")
     return {
@@ -499,6 +506,7 @@ def build_manifest(employment, job_trends, stage, lag_months, run_date):
             "economic_index_source": job_trends.get("source"),
             "exposure_file": os.path.relpath(EXPOSURE_FILE, ROOT_DIR),
             "oews_file": os.path.relpath(OEWS_FILE, ROOT_DIR),
+            **extra,
         },
         "run_date": run_date,
     }

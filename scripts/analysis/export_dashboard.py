@@ -6,10 +6,16 @@ Everything on the dashboard comes from this file, so the cards can't disagree:
 the headline, the scenario paths, the BLS supersector table, the hiring and
 investment channels, and a summary of the track record.
 
+By default it exports the newest model run (data/forecasts/* and data/model_runs/*, by data month,
+then run date; a frozen forecast wins an exact tie). The frozen forecast being scored is reported separately, so the
+site can say when it was frozen whichever run it shows.
+
 Usage:
+  python scripts/analysis/export_dashboard.py
   python scripts/analysis/export_dashboard.py --run-dir data/forecasts/2027-frozen
 """
 import argparse
+import glob
 import json
 import os
 from datetime import date
@@ -26,16 +32,39 @@ PREVIOUS = {"model_version": "1.x (October 2025)", "run_date": "2025-10-16", "da
             "level_2026_pct": -8.48, "current_level_pct": -6.84, "jobs_affected": -10_921_531}
 
 
+FROZEN_DIR = os.path.join(ROOT, "data", "forecasts", "2027-frozen")
+
+
+def latest_run():
+    """Newest run by data month, then run date. Exact ties go to data/forecasts (frozen, published)."""
+    best = None
+    for rank, pattern in ((1, "data/forecasts/*/"), (0, "data/model_runs/*/")):
+        for d in glob.glob(os.path.join(ROOT, pattern)):
+            f = os.path.join(d, "ai_labor_impact_latest.json")
+            if not os.path.exists(f):
+                continue
+            imp = json.load(open(f))
+            if "manifest" not in imp or "annual_effect_nov" not in json.load(
+                    open(os.path.join(d, "ai_impact_projections_full_latest.json")))["scenarios"]["moderate"]:
+                continue
+            key = (imp["date"], imp["manifest"].get("run_date", ""), rank)
+            if best is None or key > best[0]:
+                best = (key, os.path.normpath(d))
+    return best[1] if best else FROZEN_DIR
+
+
 def pct(x):
     return None if x is None else round(x * 100, 3)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-dir", default=os.path.join(ROOT, "data", "forecasts", "2027-frozen"))
+    ap.add_argument("--run-dir", default=None, help="default: the newest run (see latest_run)")
     ap.add_argument("--track-record", default=os.path.join(ROOT, "data", "processed", "track_record.json"))
     ap.add_argument("--out", default=os.path.join(ROOT, "data", "exports", "dashboard_v2.json"))
     a = ap.parse_args()
+    a.run_dir = a.run_dir or latest_run()
+    frozen = json.load(open(os.path.join(FROZEN_DIR, "ai_labor_impact_latest.json")))
 
     imp = json.load(open(os.path.join(a.run_dir, "ai_labor_impact_latest.json")))
     proj = json.load(open(os.path.join(a.run_dir, "ai_impact_projections_full_latest.json")))
@@ -73,7 +102,10 @@ def main():
     v2_run = next((r for r in tr["runs"] if r["label"].startswith("v2")), None)
     base_run = next((r for r in tr["runs"] if r["label"].startswith("baseline")), None)
     out = {
-        "manifest": {**imp["manifest"], "export_date": date.today().isoformat(), "data_month": imp["date"]},
+        "manifest": {**imp["manifest"], "export_date": date.today().isoformat(), "data_month": imp["date"],
+                     "run_dir": os.path.relpath(a.run_dir, ROOT)},
+        "frozen_forecast": {"run_dir": os.path.relpath(FROZEN_DIR, ROOT), "run_date": frozen["manifest"]["run_date"],
+                            "data_month": frozen["date"], "scored_in": "December 2027"},
         "headline": {
             "level_pct": pct(imp["total_impact"]),
             "net_employment_change": imp["net_employment_change"],

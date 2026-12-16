@@ -23,12 +23,17 @@ Choices
   4. The score is unweighted by automation vs augmentation beyond what Anthropic's measure contains.
 """
 import os
+import sys
 
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-EXPOSURE_FILE = os.path.join(ROOT, "data", "raw", "anthropic_index", "labor_market_impacts", "2026_12", "job_exposure.csv")
-OEWS_FILE = os.path.join(ROOT, "data", "raw", "bls", "oews", "oews_sector_detailed_may2025.csv")
+sys.path.insert(0, os.path.join(ROOT, "scripts", "utils"))
+import latest_inputs  # noqa: E402
+
+# Newest vintage on disk; each model run records the files it used in its manifest.
+EXPOSURE_FILE = latest_inputs.exposure()
+OEWS_FILE = latest_inputs.oews()
 
 NAICS_TO_SUPERSECTOR = {
     "21": "Mining and Logging", "22": "Trade, Transportation, and Utilities", "23": "Construction",

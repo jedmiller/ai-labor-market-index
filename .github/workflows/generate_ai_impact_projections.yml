@@ -1,9 +1,8 @@
 name: Generate AI Impact Projections
 
+# Legacy (model v1) projections. Manual only since Phase 4 of the 2026 refresh; the scheduled
+# update is scheduled_update_v2.yml.
 on:
-  schedule:
-    # Run on the 7th of each month at 6 AM UTC (gives time for previous month's data)
-    - cron: '0 6 7 * *'
   workflow_dispatch:
     inputs:
       force_run:

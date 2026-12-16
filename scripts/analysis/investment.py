@@ -25,9 +25,13 @@ Channels:
 """
 import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DEFAULT_BEA = os.path.join(ROOT, "data", "raw", "bea", "bea_ai_investment_20261216.json")
+sys.path.insert(0, os.path.join(ROOT, "scripts", "utils"))
+import latest_inputs  # noqa: E402
+
+DEFAULT_BEA = latest_inputs.bea_investment()  # newest pull; published_quarters() cuts at the data month
 BASE_YEAR = "2022"
 LABOR_SHARE = 0.6  # legacy DEFAULTS["labor_share"]
 

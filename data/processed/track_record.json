@@ -1,11 +1,15 @@
 {
   "manifest": {
-    "scorer_version": "1.0.0",
+    "scorer_version": "1.1.0",
     "run_date": "2026-12-16",
     "data_vintage": {
       "ces_sa": "bls_ces_sa_20261215.json",
       "through": "2026-11"
-    }
+    },
+    "scored_years": [
+      2026
+    ],
+    "table_year": 2026
   },
   "method": {
     "official": "AI effect vs trend: model level(Y)-level(Y-1) vs SA growth Nov(Y-1)->Nov(Y) minus 2015-19 trend",
@@ -118,6 +122,94 @@
       "growth_pct": -0.18,
       "trend_pct": 0.704,
       "gap_pp": -0.883
+    }
+  },
+  "actuals_by_year": {
+    "2026": {
+      "Total Nonfarm": {
+        "start": 158449.0,
+        "end": 159209.0,
+        "growth_pct": 0.48,
+        "trend_pct": 1.516,
+        "gap_pp": -1.036
+      },
+      "Mining and Logging": {
+        "start": 605.0,
+        "end": 607.0,
+        "growth_pct": 0.331,
+        "trend_pct": -1.698,
+        "gap_pp": 2.029
+      },
+      "Construction": {
+        "start": 8279.0,
+        "end": 8372.0,
+        "growth_pct": 1.123,
+        "trend_pct": 3.396,
+        "gap_pp": -2.273
+      },
+      "Manufacturing": {
+        "start": 12593.0,
+        "end": 12697.0,
+        "growth_pct": 0.826,
+        "trend_pct": 0.896,
+        "gap_pp": -0.07
+      },
+      "Trade, Transportation, and Utilities": {
+        "start": 28649.0,
+        "end": 28769.0,
+        "growth_pct": 0.419,
+        "trend_pct": 0.747,
+        "gap_pp": -0.328
+      },
+      "Information": {
+        "start": 2848.0,
+        "end": 2739.0,
+        "growth_pct": -3.827,
+        "trend_pct": 1.196,
+        "gap_pp": -5.023
+      },
+      "Financial Activities": {
+        "start": 9185.0,
+        "end": 9082.0,
+        "growth_pct": -1.121,
+        "trend_pct": 1.875,
+        "gap_pp": -2.996
+      },
+      "Professional and Business Services": {
+        "start": 22391.0,
+        "end": 22588.0,
+        "growth_pct": 0.88,
+        "trend_pct": 1.854,
+        "gap_pp": -0.974
+      },
+      "Education and Health Services": {
+        "start": 27589.0,
+        "end": 28071.0,
+        "growth_pct": 1.747,
+        "trend_pct": 2.312,
+        "gap_pp": -0.565
+      },
+      "Leisure and Hospitality": {
+        "start": 16936.0,
+        "end": 16922.0,
+        "growth_pct": -0.083,
+        "trend_pct": 2.183,
+        "gap_pp": -2.266
+      },
+      "Other Services": {
+        "start": 6015.0,
+        "end": 6045.0,
+        "growth_pct": 0.499,
+        "trend_pct": 1.189,
+        "gap_pp": -0.69
+      },
+      "Government": {
+        "start": 23359.0,
+        "end": 23317.0,
+        "growth_pct": -0.18,
+        "trend_pct": 0.704,
+        "gap_pp": -0.883
+      }
     }
   },
   "runs": [
@@ -451,7 +543,7 @@
           "origin": "scorecard_2026-12",
           "projected": "-5.95%",
           "actual": "Score in 2028",
-          "as_of": "2026-11",
+          "as_of": "2028-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -464,7 +556,7 @@
           "origin": "scorecard_2026-12",
           "projected": "-12.3% (peak year)",
           "actual": "Score in 2028",
-          "as_of": "2026-11",
+          "as_of": "2028-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -477,7 +569,7 @@
           "origin": "scorecard_2026-12",
           "projected": "Further -0.60 to -0.66 pp",
           "actual": "Score in 2028",
-          "as_of": "2026-11",
+          "as_of": "2028-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -490,8 +582,10 @@
           "origin": "frozen_2027",
           "projected": "-0.90 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -503,8 +597,10 @@
           "origin": "frozen_2027",
           "projected": "-1.91 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -516,8 +612,10 @@
           "origin": "frozen_2027",
           "projected": "-2.14 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -529,8 +627,10 @@
           "origin": "frozen_2027",
           "projected": "-1.47 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -542,8 +642,10 @@
           "origin": "frozen_2027",
           "projected": "-0.40 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -555,8 +657,10 @@
           "origin": "frozen_2027",
           "projected": "-1.04 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         }
@@ -1007,7 +1111,7 @@
           "origin": "scorecard_2026-12",
           "projected": "-5.95%",
           "actual": "Score in 2028",
-          "as_of": "2026-11",
+          "as_of": "2028-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1020,7 +1124,7 @@
           "origin": "scorecard_2026-12",
           "projected": "-12.3% (peak year)",
           "actual": "Score in 2028",
-          "as_of": "2026-11",
+          "as_of": "2028-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1033,7 +1137,7 @@
           "origin": "scorecard_2026-12",
           "projected": "Further -0.60 to -0.66 pp",
           "actual": "Score in 2028",
-          "as_of": "2026-11",
+          "as_of": "2028-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1046,8 +1150,10 @@
           "origin": "frozen_2027",
           "projected": "-0.90 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -1059,8 +1165,10 @@
           "origin": "frozen_2027",
           "projected": "-1.91 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -1072,8 +1180,10 @@
           "origin": "frozen_2027",
           "projected": "-2.14 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -1085,8 +1195,10 @@
           "origin": "frozen_2027",
           "projected": "-1.47 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -1098,8 +1210,10 @@
           "origin": "frozen_2027",
           "projected": "-0.40 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -1111,8 +1225,10 @@
           "origin": "frozen_2027",
           "projected": "-1.04 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         }
@@ -1459,7 +1575,7 @@
           "origin": "scorecard_2026-12",
           "projected": "-5.95%",
           "actual": "Score in 2028",
-          "as_of": "2026-11",
+          "as_of": "2028-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1472,7 +1588,7 @@
           "origin": "scorecard_2026-12",
           "projected": "-12.3% (peak year)",
           "actual": "Score in 2028",
-          "as_of": "2026-11",
+          "as_of": "2028-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1485,7 +1601,7 @@
           "origin": "scorecard_2026-12",
           "projected": "Further -0.60 to -0.66 pp",
           "actual": "Score in 2028",
-          "as_of": "2026-11",
+          "as_of": "2028-11",
           "scorecard_verdict": "Too early",
           "verdict": "Too early",
           "basis": "due later"
@@ -1498,8 +1614,10 @@
           "origin": "frozen_2027",
           "projected": "-0.90 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -1511,8 +1629,10 @@
           "origin": "frozen_2027",
           "projected": "-1.91 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -1524,8 +1644,10 @@
           "origin": "frozen_2027",
           "projected": "-2.14 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -1537,8 +1659,10 @@
           "origin": "frozen_2027",
           "projected": "-1.47 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -1550,8 +1674,10 @@
           "origin": "frozen_2027",
           "projected": "-0.40 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         },
@@ -1563,8 +1689,10 @@
           "origin": "frozen_2027",
           "projected": "-1.04 pp AI effect, Nov 2026 to Nov 2027 (moderate)",
           "actual": "Score in Dec 2027 against Nov 2027 payrolls",
-          "as_of": "2026-11",
+          "as_of": "2027-11",
           "scorecard_verdict": "Too early",
+          "frozen_run": "data/forecasts/2027-frozen",
+          "frozen_on": "2026-12-16",
           "verdict": "Too early",
           "basis": "due later"
         }
